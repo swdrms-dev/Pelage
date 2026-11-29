@@ -15,6 +15,7 @@ Site statique (HTML + JS + CSS, pas de build), pensé pour un hébergement simpl
 | Fichier            | Rôle                                                          |
 |--------------------|---------------------------------------------------------------|
 | `index.html`       | Recherche d'un toiletteur · carte France, géoloc, filtres     |
+| `toiletteurs.html` | Page de présentation pour les toiletteurs (vidéo, tarifs, FAQ) → inscription |
 | `connexion.html`   | Inscription/connexion par email, code parrainage   |
 | `pro.html`         | Dashboard toiletteur (agenda, clients, prestations, parrainage, abo) |
 | `admin.html`       | Dashboard admin plateforme (MRR, inscrits, courbe, top parrains) |

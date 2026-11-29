@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelage · L'agenda des toiletteurs</title>
+<meta name="description" content="Pelage, l'agenda en ligne des toiletteurs : réservation, rappels « prochaine coupe » par SMS, acompte anti-lapins. 30 jours gratuits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6F0}
+a{color:#4F6E55}a:hover{color:#2E2A26}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.burger,.mmenu,.mcta{display:none}
+@media (max-width:760px){
+.navlinks{display:none!important}
+.burger,.mmenu,.mcta{display:flex!important}
+.pad{padding-top:56px!important;padding-bottom:56px!important}
+.hero{padding-top:36px!important;padding-bottom:56px!important;gap:36px!important}
+.feat{flex-direction:column!important;gap:24px!important}
+.feat>div{flex:0 0 auto!important;align-self:stretch;min-width:0;max-width:100%;box-sizing:border-box}
+.foot{padding-bottom:104px!important}
+}
+</style>
+<style>html{scroll-behavior:smooth}#app{min-height:100vh;background:#FAF6F0}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+<div style="font-family: Inter, system-ui, sans-serif; color: #2E2A26; background: #FAF6F0; font-size: 17px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(250,246,240,0.94); border-bottom: 1px solid #E8DFD2">
+<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2E2A26">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="{{accent}}"></circle><g fill="#FAF6F0"><ellipse cx="17" cy="21" rx="6" ry="5"></ellipse><circle cx="10.5" cy="14" r="2.4"></circle><circle cx="14.5" cy="10.5" r="2.4"></circle><circle cx="19.5" cy="10.5" r="2.4"></circle><circle cx="23.5" cy="14" r="2.4"></circle></g></svg>
+<span style="font-family: Nunito, sans-serif; font-weight: 800; font-size: 24px">Pelage</span>
+</a>
+<nav class="navlinks" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="text-decoration: none; color: #2E2A26">Trouver un toiletteur</a>
+<a href="#fonctionnalites" style="text-decoration: none; color: #2E2A26">Fonctionnalités</a>
+<a href="#tarifs" style="text-decoration: none; color: #2E2A26">Tarifs</a>
+<a href="#faq" style="text-decoration: none; color: #2E2A26">FAQ</a>
+<a href="connexion.html" style="text-decoration: none; color: #2E2A26">Se connecter</a>
+<a href="connexion.html?mode=signup&amp;role=toiletteur" data-cta style="text-decoration: none; background: {{accent}}; color: #FFFFFF; padding: 11px 20px; border-radius: 999px; font-weight: 600">Essayer gratuitement</a>
+</nav>
+<button class="burger" onClick="{{toggleMenu}}" aria-label="Menu" style="border: 0; background: transparent; cursor: pointer; width: 44px; height: 44px; align-items: center; justify-content: center; color: #2E2A26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{burgerIcon}}"></path></svg></button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="mmenu" style="flex-direction: column; gap: 2px; padding: 4px 24px 20px; border-top: 1px solid #E8DFD2">
+<a href="index.html" style="text-decoration: none; color: #2E2A26; padding: 13px 0; font-weight: 600">Trouver un toiletteur</a>
+<a href="#fonctionnalites" onClick="{{closeMenu}}" style="text-decoration: none; color: #2E2A26; padding: 13px 0; font-weight: 600">Fonctionnalités</a>
+<a href="#tarifs" onClick="{{closeMenu}}" style="text-decoration: none; color: #2E2A26; padding: 13px 0; font-weight: 600">Tarifs</a>
+<a href="#faq" onClick="{{closeMenu}}" style="text-decoration: none; color: #2E2A26; padding: 13px 0; font-weight: 600">FAQ</a>
+<a href="connexion.html" style="text-decoration: none; color: #2E2A26; padding: 13px 0; font-weight: 600">Se connecter</a>
+<a href="connexion.html?mode=signup&amp;role=toiletteur" data-cta style="margin-top: 8px; text-align: center; text-decoration: none; background: {{accent}}; color: #FFFFFF; padding: 14px; border-radius: 999px; font-weight: 600">Essayer gratuitement</a>
+</div>
+</sc-if>
+</header>
+
+<div style="display: flex; justify-content: center; padding: 14px 16px 0">
+<div role="navigation" aria-label="Choisir mon espace" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F1E8DC; border: 1px solid #E3D8C8">
+<a href="index.html" style="text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; background: transparent; color: #2E2A26">Je cherche un toiletteur</a>
+<a href="toiletteurs.html" style="text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #2E2A26; color: #FFFFFF">Je suis toiletteur</a>
+</div>
+</div>
+<section id="top" class="hero" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 18px; display: inline-block; background: #F1E8DC; color: #8A4B2E; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px">Fait pour les toiletteurs, en salon ou en camion</p>
+<h1 style="margin: 0; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(36px, 7vw, 56px); line-height: 1.08; letter-spacing: -0.5px">Chaque chien mérite toute ton attention. <span style="color: {{accent}}">L'agenda, c'est pour nous.</span></h1>
+<p style="margin: 22px 0 0; font-size: 19px; color: #5A524A; max-width: 520px">Tes clients réservent en ligne, reçoivent leurs rappels et reviennent pour la prochaine coupe. Toi, tu restes concentré sur le chien sur ta table.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a href="#essai" style="text-decoration: none; background: {{accent}}; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px">Essayer gratuitement</a>
+<button onClick="{{openDemo}}" style="cursor: pointer; background: transparent; color: #2E2A26; padding: 15px 24px; border-radius: 999px; font: 600 17px Inter, sans-serif; border: 1.5px solid #D9CDBD">Voir la vidéo (35 s)</button>
+<a href="pro.html" style="color: #2E2A26; font-weight: 600; font-size: 15px">Déjà inscrit ? Mon espace</a>
+</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #6E655B">30 jours gratuits · Sans carte bancaire · SMS inclus</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; justify-content: center">
+<button onClick="{{openDemo}}" aria-label="Lire la vidéo de présentation" style="position: relative; width: 100%; max-width: 560px; padding: 0; border: 3px solid #2E2A26; border-radius: 28px; overflow: hidden; cursor: pointer; background: #F1E8DC; box-shadow: 0 24px 50px rgba(46,42,38,0.16)">
+<img src="assets/hero.jpg" alt="Une toiletteuse souriante et un caniche fraîchement toiletté sur la table de toilettage" style="display: block; width: 100%; height: auto">
+<span style="position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; background: rgba(250,246,240,0.95); border: 2px solid #2E2A26; color: #2E2A26; padding: 10px 18px 10px 12px; border-radius: 999px; font: 600 15px Inter, sans-serif"><span style="width: 34px; height: 34px; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="#FFFFFF"></path></svg></span>Voir la vidéo · 35 s</span>
+</button>
+</div>
+</section>
+
+<section class="pad" style="background: #F1E8DC; padding: 80px 24px">
+<div style="max-width: 1160px; margin: 0 auto">
+<h2 style="margin: 0 0 40px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 38px); line-height: 1.15; text-align: center">Tu connais ces journées-là ?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{problemes}}" as="p" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 28px">
+<p style="margin: 0 0 8px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 21px">{{p.t}}</p>
+<p style="margin: 0; color: #5A524A; font-size: 16px">{{p.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="pad" id="fonctionnalites" style="max-width: 1160px; margin: 0 auto; padding: 96px 24px 40px">
+<h2 style="margin: 0 auto 64px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 38px); line-height: 1.15; text-align: center; max-width: 720px">Trois outils qui te rendent du temps pour les chiens</h2>
+<div style="display: flex; flex-direction: column; gap: 72px">
+<sc-for list="{{vedettes}}" as="v" hint-placeholder-count="3">
+<div class="feat" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; flex-direction: {{v.dir}}">
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #8A4B2E; text-transform: uppercase; letter-spacing: 1px">{{v.k}}</p>
+<h3 style="margin: 0 0 14px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(24px, 4.5vw, 32px); line-height: 1.2">{{v.t}}</h3>
+<p style="margin: 0; color: #5A524A; font-size: 18px">{{v.d}}</p>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E8DFD2; border-radius: 24px; padding: 28px">
+<sc-if value="{{v.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{v.img}}" alt="{{v.alt}}" style="display: block; width: calc(100% + 56px); margin: -28px -28px 20px; height: auto; border-radius: 24px 24px 0 0; border-bottom: 1px solid #E8DFD2"></sc-if>
+<p style="margin: 0 0 6px; font-size: 13px; color: #6E655B">{{v.mk}}</p>
+<p style="margin: 0 0 18px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 20px">{{v.mt}}</p>
+<sc-for list="{{v.lignes}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #F1E8DC; font-size: 15px"><span>{{l.a}}</span><span style="font-weight: 600; color: {{accent}}">{{l.b}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="pad" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 96px">
+<h2 style="margin: 0 0 36px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 30px; text-align: center">Et tout le reste, simplement</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
+<sc-for list="{{autres}}" as="a" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #E8DFD2; border-radius: 18px; padding: 22px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+<p style="margin: 10px 0 4px; font-weight: 600; font-size: 17px">{{a.t}}</p>
+<p style="margin: 0; color: #5A524A; font-size: 15px">{{a.d}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="pad" style="background: #F1E8DC; padding: 88px 24px">
+<div style="max-width: 1160px; margin: 0 auto">
+<h2 style="margin: 0 0 44px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 38px); text-align: center">Prêt en 10 minutes</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+<sc-for list="{{etapes}}" as="e" hint-placeholder-count="3">
+<div>
+<div style="width: 48px; height: 48px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Nunito, sans-serif; font-weight: 800; font-size: 22px">{{e.n}}</div>
+<p style="margin: 16px 0 6px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 21px">{{e.t}}</p>
+<p style="margin: 0; color: #5A524A; font-size: 16px">{{e.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="pad" style="max-width: 860px; margin: 0 auto; padding: 88px 24px; text-align: center">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #8A4B2E; text-transform: uppercase; letter-spacing: 1px">Construit avec des toiletteurs</p>
+<h2 style="margin: 0 0 16px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(26px, 5vw, 34px); line-height: 1.2">47 toiletteurs testent déjà Pelage et nous aident à le façonner</h2>
+<p style="margin: 0; color: #5A524A; font-size: 17px">[Emplacement pour 2 ou 3 vrais témoignages de premiers clients, avec photo de leur salon.]</p>
+</section>
+
+<section class="pad" id="tarifs" style="background: #FFFFFF; padding: 96px 24px">
+<div style="max-width: 900px; margin: 0 auto">
+<h2 style="margin: 0 0 10px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 38px); text-align: center">Des prix simples, SMS inclus</h2>
+<p style="margin: 0 0 40px; text-align: center; color: #5A524A">Sans engagement. Pas de crédits SMS cachés.</p>
+<div style="background: #F1E8DC; border-radius: 18px; padding: 18px 22px; margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
+<span style="font-weight: 600">Offre Fondateur : 19 € HT/mois à vie pour les 50 premiers inscrits</span>
+<span style="font-size: 14px; color: #8A4B2E; font-weight: 600">13 places restantes</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px">
+<sc-for list="{{formules}}" as="f" hint-placeholder-count="2">
+<div style="border-radius: 24px; padding: 32px; border: {{f.border}}; background: #FAF6F0; display: flex; flex-direction: column">
+<sc-if value="{{f.top}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-bottom: 12px; background: {{accent}}; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px">La plus choisie</span></sc-if>
+<p style="margin: 0; font-family: Nunito, sans-serif; font-weight: 800; font-size: 24px">{{f.nom}}</p>
+<p style="margin: 4px 0 18px; color: #5A524A; font-size: 15px">{{f.pour}}</p>
+<p style="margin: 0 0 20px"><span style="font-family: Nunito, sans-serif; font-weight: 800; font-size: 46px">{{f.prix}}</span><span style="color: #5A524A"> HT/mois</span></p>
+<sc-for list="{{f.items}}" as="i" hint-placeholder-count="4">
+<p style="margin: 0 0 9px; font-size: 15px; display: flex; gap: 10px"><span style="color: {{accent}}; font-weight: 700">✓</span>{{i}}</p>
+</sc-for>
+<a href="#essai" style="margin-top: 18px; text-align: center; text-decoration: none; background: {{accent}}; color: #FFFFFF; padding: 14px; border-radius: 999px; font-weight: 600">Essayer gratuitement</a>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="pad" id="faq" style="max-width: 780px; margin: 0 auto; padding: 96px 24px">
+<h2 style="margin: 0 0 32px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 38px); text-align: center">Tes questions</h2>
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
+<details style="border-bottom: 1px solid #E8DFD2; padding: 20px 0">
+<summary style="display: flex; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 18px">{{q.q}}<span class="plus" style="color: {{accent}}; font-size: 24px; line-height: 1; transition: transform .2s">+</span></summary>
+<p style="margin: 12px 0 0; color: #5A524A; font-size: 16px">{{q.r}}</p>
+</details>
+</sc-for>
+</section>
+
+<section style="padding: 0 24px 72px">
+<div style="max-width: 1160px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E8DFD2; border-radius: 32px; padding: 40px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #8A4B2E; text-transform: uppercase; letter-spacing: 1px">Pour les propriétaires de chiens</p>
+<h2 style="margin: 0 0 10px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 34px); line-height: 1.15">Tu cherches un toiletteur près de chez toi ?</h2>
+<p style="margin: 0; color: #5A524A; font-size: 17px">Trouve les salons de toilettage autour de chez toi sur une carte, avec leur adresse, leur téléphone et l'itinéraire.</p>
+</div>
+<div style="flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<div style="display: flex; padding-left: 10px"><img src="assets/head_chihuahua.png" alt="" style="width: 64px; height: 64px; margin-left: -10px"><img src="assets/head_caniche.png" alt="" style="width: 64px; height: 64px; margin-left: -10px"><img src="assets/head_golden.png" alt="" style="width: 64px; height: 64px; margin-left: -10px"><img src="assets/head_yorkshire.png" alt="" style="width: 64px; height: 64px; margin-left: -10px"><img src="assets/head_bichon.png" alt="" style="width: 64px; height: 64px; margin-left: -10px"></div>
+<a href="index.html" style="text-decoration: none; background: #2E2A26; color: #FFFFFF; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px">Trouver un toiletteur</a>
+</div>
+</div>
+</section>
+
+<section id="essai" style="padding: 0 24px 96px">
+<div style="max-width: 1160px; margin: 0 auto; background: {{accent}}; border-radius: 32px; padding: 64px 32px; text-align: center; color: #FFFFFF">
+<h2 style="margin: 0 0 14px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 6vw, 40px); line-height: 1.15">Ton prochain chien réserve déjà en ligne ?</h2>
+<p style="margin: 0 0 30px; font-size: 18px; opacity: 0.92">Crée ton compte, ajoute tes prestations, partage ton lien.</p>
+<a href="connexion.html?mode=signup&amp;role=toiletteur" data-cta style="display: inline-block; text-decoration: none; background: #FFFFFF; color: #2E2A26; padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: 17px">Essayer 30 jours gratuitement</a>
+</div>
+</section>
+
+<footer class="foot" style="border-top: 1px solid #E8DFD2; padding: 32px 24px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6E655B">
+<span>© 2026 Pelage</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><sc-for list="{{legal}}" as="l" hint-placeholder-count="5"><button onClick="{{l.open}}" style="border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; color: #4F6E55; text-decoration: underline">{{l.t}}</button></sc-for></div>
+</div>
+</footer>
+<sc-if value="{{hasLegal}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 40; background: rgba(46,42,38,0.45); display: flex; align-items: center; justify-content: center; padding: 16px">
+<div style="width: 100%; max-width: 460px; background: #FFFFFF; border-radius: 22px; padding: 28px; box-sizing: border-box">
+<p style="margin: 0 0 10px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 24px">{{legalTitle}}</p>
+<p style="margin: 0 0 20px; color: #5A524A; font-size: 16px">{{legalText}}</p>
+<button onClick="{{closeLegal}}" style="border: 0; background: {{accent}}; color: #FFFFFF; cursor: pointer; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 600">Fermer</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{demoOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; background: rgba(30,27,24,0.82); display: flex; align-items: center; justify-content: center; padding: 16px">
+<div style="position: relative; width: {{videoW}}; max-width: 100%">
+<button onClick="{{closeDemo}}" aria-label="Fermer la vidéo" style="position: absolute; right: 0; top: -54px; width: 44px; height: 44px; border-radius: 999px; border: 0; cursor: pointer; background: #FAF6F0; color: #2E2A26; font: 700 22px Inter, sans-serif">×</button>
+<sc-if value="{{mob}}" hint-placeholder-val="{{ false }}"><video src="assets/demo_9x16.mp4" poster="assets/poster_9x16.jpg" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; max-height: 80vh; border-radius: 20px; background: #000"></video></sc-if>
+<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}"><video src="assets/demo_16x9.mp4" poster="assets/poster_16x9.jpg" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; border-radius: 20px; background: #000"></video></sc-if>
+</div>
+</div>
+</sc-if>
+<div class="mcta" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 12px 16px; background: rgba(250,246,240,0.96); border-top: 1px solid #E8DFD2">
+<a href="connexion.html?mode=signup&amp;role=toiletteur" data-cta style="flex: 1; text-align: center; text-decoration: none; background: {{accent}}; color: #FFFFFF; padding: 15px; border-radius: 999px; font-weight: 600; font-size: 16px">Essayer gratuitement · 30 jours</a>
+</div>
+
+</div>
+</template>
+<script type="module">
+import { DCLogic, mount } from './dc-lite.js?v=1';
+
+class Component extends DCLogic {
+renderVals() {
+const border = '1.5px solid #E8DFD2';
+const open = !!this.state?.menu;
+return {
+accent: this.props.accent ?? '#4F6E55',
+menuOpen: open,
+demoOpen: !!this.state?.demo,
+mob: !!this.state?.demo && !!this.state?.mob,
+desk: !!this.state?.demo && !this.state?.mob,
+videoW: this.state?.mob ? '360px' : '960px',
+openDemo: () => { let m = false; try { m = window.matchMedia('(max-width: 760px)').matches; } catch (e) {} this.setState({ demo: true, mob: m, menu: false }); },
+closeDemo: () => this.setState({ demo: false }),
+legal: [['Mentions légales', 'Éditeur, hébergeur et numéro SIRET : page à rédiger avant le lancement.'], ['CGV', 'Conditions générales de vente : formules, résiliation sans engagement, remboursement des acomptes. À rédiger avant le lancement.'], ['Confidentialité', 'Données des toiletteurs et de leurs clients hébergées en France, conformément au RGPD. Politique complète à rédiger.'], ['Contact', 'Écris-nous à bonjour@pelage.fr, réponse sous 24 h. (Adresse provisoire)'], ['Instagram', 'Le compte @pelage.app arrive bientôt. (Nom de compte provisoire)']].map(([t, d]) => ({ t, open: () => this.setState({ legal: { t, d } }) })),
+hasLegal: !!this.state?.legal,
+legalTitle: this.state?.legal?.t ?? '',
+legalText: this.state?.legal?.d ?? '',
+closeLegal: () => this.setState({ legal: null }),
+toggleMenu: () => this.setState({ menu: !open }),
+closeMenu: () => this.setState({ menu: false }),
+burgerIcon: open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16',
+rdv: [
+{ h: '9:00', chien: 'Moka · Caniche', presta: 'Coupe ciseaux · 1 h 30', tag: 'Acompte ✓', tagc: '#4F6E55', bg: '#EEF3EE' },
+{ h: '10:45', chien: 'Ulysse · Golden', presta: 'Bain + démêlage · 2 h', tag: 'Rappel envoyé', tagc: '#8A4B2E', bg: '#FBF1EA' },
+{ h: '13:30', chien: 'Pixel · Yorkshire', presta: 'Coupe complète · 1 h', tag: 'Nouveau', tagc: '#4F6E55', bg: '#EEF3EE' },
+{ h: '15:00', chien: 'Rosa · Bichon', presta: 'Toilettage · 1 h 15', tag: 'Acompte ✓', tagc: '#4F6E55', bg: '#F6F1EA' }
+],
+problemes: [
+{ t: 'Le téléphone sonne pendant un toilettage', d: 'Tu as les mains dans le chien, tu ne peux pas décrocher, et le client appelle ailleurs.' },
+{ t: 'Les lapins qui coûtent une demi-journée', d: 'Un rendez-vous oublié, c\'est un créneau perdu que personne ne rembourse.' },
+{ t: 'Les clients qu\'on ne revoit plus', d: 'Sans relance, beaucoup oublient de revenir avant que le poil soit tout emmêlé.' }
+],
+vedettes: [
+{ dir: 'row', hasImg: true, img: 'assets/durees.jpg', alt: 'Un chihuahua, un caniche et un golden sur la table de toilettage', k: 'Réservation en ligne', t: 'La bonne durée, sans y penser', d: 'Ton client choisit la prestation, la race et la taille de son chien. Pelage calcule tout seul la durée du créneau, du chihuahua au caniche emmêlé.', mk: 'Calcul automatique', mt: 'Durée selon le chien', lignes: [{ a: 'Chihuahua · coupe', b: '45 min' }, { a: 'Caniche · coupe ciseaux', b: '1 h 30' }, { a: 'Golden · bain + démêlage', b: '2 h' }] },
+{ dir: 'row-reverse', k: 'Relance « prochaine coupe »', t: 'Tes clients reviennent sans que tu y penses', d: 'Six à huit semaines après le passage, selon la race, Pelage envoie un SMS avec ton lien de réservation. Ton agenda se remplit avant même que tu ouvres le salon.', mk: 'Relances de la semaine', mt: '12 SMS envoyés, 9 rendez-vous pris', lignes: [{ a: 'Moka · caniche', b: 'Réservé' }, { a: 'Pixel · yorkshire', b: 'Réservé' }, { a: 'Oslo · berger', b: 'Envoyé' }] },
+{ dir: 'row', k: 'Acompte anti-lapins', t: 'Fini les rendez-vous oubliés', d: 'Un petit acompte en ligne à la réservation, un rappel SMS la veille. Ceux qui réservent viennent vraiment, et tu choisis le montant.', mk: 'Ce mois-ci', mt: 'Rendez-vous sécurisés', lignes: [{ a: 'Acomptes encaissés', b: '128' }, { a: 'Rappels envoyés la veille', b: '342' }, { a: 'Montant de l\'acompte', b: 'Réglable' }] }
+],
+autres: [
+{ t: 'Fiche chien', d: 'Race, poids, coupe habituelle, caractère, allergies, photos avant/après.' },
+{ t: 'Ton agenda sur mobile', d: 'La journée d\'un coup d\'œil, un rendez-vous ajouté en trois touches.' },
+{ t: 'Facturation', d: 'Factures, encaissements, export pour ton comptable. Prêt pour la facture électronique.' },
+{ t: 'Rappels SMS inclus', d: 'Pas de crédits à acheter en plus : les SMS sont compris dans ta formule.' },
+{ t: 'Ton lien de réservation', d: 'À mettre sur Google, Instagram et Facebook. Tes clients réservent 24 h/24.' },
+{ t: 'Import de ton fichier', d: 'Envoie-nous ton fichier clients, on l\'importe pour toi.' }
+],
+etapes: [
+{ n: '1', t: 'Crée ton compte', d: 'Deux minutes, sans carte bancaire.' },
+{ n: '2', t: 'Ajoute tes prestations', d: 'Tes tarifs et tes durées par type de chien.' },
+{ n: '3', t: 'Partage ton lien', d: 'Sur Google, Instagram et par SMS à tes habitués.' }
+],
+formules: [
+{ nom: 'Solo', pour: 'Toiletteur seul, en salon ou en camion', prix: '29 €', top: false, border: border, items: ['1 agenda', 'Réservation en ligne', 'Rappels et relances « prochaine coupe »', '200 SMS inclus par mois', 'Facturation'] },
+{ nom: 'Salon', pour: 'Salon de 2 à 3 personnes', prix: '49 €', top: true, border: '2px solid ' + (this.props.accent ?? '#4F6E55'), items: ['Jusqu\'à 3 agendas', 'Tout ce qu\'il y a dans Solo', 'Acompte en ligne', '500 SMS inclus par mois', 'Statistiques'] }
+],
+faq: [
+{ q: 'Mes clients doivent-ils télécharger une appli ?', r: 'Non. Ils réservent depuis un simple lien, sur leur téléphone ou leur ordinateur.' },
+{ q: 'Les SMS sont-ils vraiment inclus ?', r: 'Oui : 200 SMS par mois dans Solo, 500 dans Salon, sans crédits à racheter.' },
+{ q: 'Puis-je importer mon fichier clients ?', r: 'Oui. Envoie-nous ton fichier Excel ou ton carnet exporté, on s\'occupe de l\'import.' },
+{ q: 'Est-ce conforme à la facture électronique ?', r: 'Les factures sont prévues pour l\'obligation de facturation électronique de septembre 2027.' },
+{ q: 'Puis-je arrêter quand je veux ?', r: 'Oui, sans engagement. Tu peux exporter tes données à tout moment.' },
+{ q: 'Ça marche pour un toiletteur mobile ?', r: 'Oui. Un mode tournée avec zones de déplacement arrive dans une prochaine version.' }
+]
+};
+}
+}
+
+const root = document.getElementById('app');
+let logged = false;
+function fixCtas() {
+  if (!logged) return;
+  root.querySelectorAll('a[data-cta]').forEach(a => { a.href = 'pro.html'; });
+  root.querySelectorAll('a[href="connexion.html"]').forEach(a => { a.href = 'pro.html'; a.textContent = 'Mon espace'; });
+}
+root.addEventListener('dc:render', fixCtas);
+mount(root, document.getElementById('dc').innerHTML, Component, { accent: '#4F6E55' });
+import('./shared.js?v=5').then(({ sb }) => sb.auth.getSession()).then(({ data }) => { logged = !!data.session; fixCtas(); }).catch(() => {});
+</script>
+</body>
+</html>
