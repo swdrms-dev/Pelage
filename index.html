@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelage · Trouver un toiletteur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leaflet.css">
+<style id="base"></style>
+<style>
+.hero{padding:30px 0 10px}
+.search{display:grid;grid-template-columns:1fr 160px 160px auto;gap:10px;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:18px;padding:12px;margin-top:18px}
+.search .suggs{position:absolute;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:12px;margin-top:4px;max-height:260px;overflow-y:auto;z-index:10;box-shadow:0 10px 24px rgba(0,0,0,.08);width:calc(100% - 24px)}
+.search .suggs > div{padding:10px 14px;cursor:pointer;font-size:14px;border-bottom:1px solid #F1E8DC}
+.search .suggs > div:hover{background:#F6F1EA}
+.search .suggs > div b{color:#4F6E55}
+.search label{margin-bottom:2px;font-size:11.5px}
+.ctl{display:flex;flex-direction:column;position:relative}
+.ctl .btn.small{padding:4px 10px;font-size:11.5px;min-height:28px;background:#F1E8DC;color:#5A524A;position:absolute;right:8px;top:4px}
+.ctl .btn.small:hover{background:#EEE2CB}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;padding:20px 0 40px;max-width:1160px;margin:0 auto}
+.list{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 290px);overflow-y:auto;padding-right:4px}
+.count{color:#5A524A;font-size:14px;margin:0 0 8px}.count b{color:#2E2A26}
+.item{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:18px;padding:14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.item:hover{border-color:#D9CDBD}
+.item.sel{border-color:#4F6E55;box-shadow:0 0 0 3px #EEF3EE}
+.num{width:34px;height:34px;border-radius:999px;background:#4F6E55;color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px Nunito,sans-serif}
+.item.sel .num{background:#8A4B2E}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.name{margin:0;font:800 17px/1.2 Nunito,sans-serif}
+.dist{font-weight:600;font-size:13.5px;color:#4F6E55}
+.addr{margin:2px 0 0;font-size:13.5px;color:#5A524A}
+.stars{color:#D98E6B;font-size:13px;margin-right:4px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{min-height:34px;padding:6px 12px;font-size:13px}
+.mapwrap{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid #E8DFD2;height:calc(100vh - 260px);min-height:520px;background:#EEEFEA}
+#map{position:absolute;inset:0}
+.leaflet-container{font-family:Inter,sans-serif}
+.empty{background:#FFFFFF;border:1.5px dashed #E8DFD2;border-radius:18px;padding:24px;text-align:center;color:#6E655B}
+@media(max-width:860px){
+  .search{grid-template-columns:1fr 1fr}
+  main{grid-template-columns:minmax(0,1fr);padding:16px}
+  .wrap{padding:0 16px}
+  .mapwrap{height:50vh;min-height:320px;order:-1}
+  .list{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="hwrap">
+    <a class="logo" href="index.html" id="logo"></a>
+    <nav class="navlinks">
+      <a href="pro.html">Je suis toiletteur</a>
+      <a href="connexion.html" class="btn ghost">Se connecter</a>
+    </nav>
+  </div>
+</header>
+<section class="wrap hero">
+  <h1>Trouve un toiletteur près de chez toi</h1>
+  <p style="color:#5A524A;margin:8px 0 0;font-size:17px;max-width:70ch">Partout en France. Géolocalisation ou code postal, à toi de choisir.</p>
+  <div class="search">
+    <div class="ctl">
+      <label>Où ?</label>
+      <input id="q" autocomplete="off" placeholder="Ville, adresse ou code postal">
+      <button class="btn small" id="geoloc" type="button">📍 Me géolocaliser</button>
+      <div class="suggs" id="suggs" hidden></div>
+    </div>
+    <div class="ctl">
+      <label>Rayon</label>
+      <select id="rad"><option value="5">5 km</option><option value="10">10 km</option><option value="25" selected>25 km</option><option value="50">50 km</option><option value="100">100 km</option></select>
+    </div>
+    <div class="ctl">
+      <label>Filtrer</label>
+      <select id="filt"><option value="all">Tous les salons</option><option value="pelage">Sur Pelage seulement</option></select>
+    </div>
+    <div class="ctl" style="justify-content:flex-end"><button class="btn" id="go">Rechercher</button></div>
+  </div>
+</section>
+<main>
+  <div>
+    <p class="count" id="count">Choisis un lieu pour voir les salons autour.</p>
+    <div class="list" id="list"></div>
+  </div>
+  <div class="mapwrap"><div id="map"></div></div>
+</main>
+<script type="module">
+import { sb, toast, km, kmStr, esc, CSS, LOGO_SVG } from './shared.js';
+import * as L from 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/+esm';
+document.getElementById('base').textContent = CSS;
+document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage</span>';
+
+const $ = (id) => document.getElementById(id);
+let origin = null, radius = 25, salons = [], selected = null, pins = [], meMarker, circle;
+
+const map = L.map('map', { zoomControl: true }).setView([46.6, 2.5], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap', maxZoom: 19
+}).addTo(map);
+
+async function geocode(q) {
+  const r = await fetch('https://api-adresse.data.gouv.fr/search/?limit=6&q=' + encodeURIComponent(q));
+  const d = await r.json();
+  return d.features.map(f => ({ label: f.properties.label, cp: f.properties.postcode, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }));
+}
+
+let sugT;
+$('q').addEventListener('input', e => {
+  clearTimeout(sugT);
+  const v = e.target.value.trim();
+  if (v.length < 2) { $('suggs').hidden = true; return; }
+  sugT = setTimeout(async () => {
+    const res = await geocode(v);
+    $('suggs').innerHTML = res.map(r => `<div data-lat="${r.lat}" data-lng="${r.lng}"><b>${esc(r.label)}</b></div>`).join('') || '<div style="padding:12px;color:#8A857D">Aucun résultat</div>';
+    $('suggs').hidden = false;
+  }, 220);
+});
+$('suggs').addEventListener('click', e => {
+  const d = e.target.closest('[data-lat]'); if (!d) return;
+  origin = { lat: +d.dataset.lat, lng: +d.dataset.lng, label: d.querySelector('b').textContent };
+  $('q').value = origin.label;
+  $('suggs').hidden = true;
+  rechercher();
+});
+document.addEventListener('click', e => { if (!e.target.closest('.ctl')) $('suggs').hidden = true; });
+
+$('geoloc').addEventListener('click', () => {
+  if (!navigator.geolocation) { toast('Géolocalisation non disponible'); return; }
+  toast('Géolocalisation…');
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const r = await fetch(`https://api-adresse.data.gouv.fr/reverse/?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
+    const d = await r.json();
+    const label = d.features?.[0]?.properties?.label || 'Ma position';
+    origin = { lat: pos.coords.latitude, lng: pos.coords.longitude, label };
+    $('q').value = label;
+    rechercher();
+  }, () => toast('Impossible de récupérer ta position'));
+});
+
+$('go').addEventListener('click', rechercher);
+$('rad').addEventListener('change', () => { if (origin) rechercher(); });
+$('filt').addEventListener('change', () => { if (origin) rechercher(); });
+
+async function rechercher() {
+  if (!origin) { toast('Choisis un lieu d\'abord'); return; }
+  radius = +$('rad').value;
+  const latD = radius / 111, lngD = radius / (111 * Math.cos(origin.lat * Math.PI / 180));
+  let q = sb.from('salons_publics')
+    .select('*')
+    .gte('latitude', origin.lat - latD).lte('latitude', origin.lat + latD)
+    .gte('longitude', origin.lng - lngD).lte('longitude', origin.lng + lngD);
+  if ($('filt').value === 'pelage') q = q.eq('pelage', true);
+  const { data, error } = await q;
+  if (error) { console.error(error); toast('Erreur chargement'); return; }
+  salons = (data || []).map(s => ({ ...s, dist: km(origin, { lat: s.latitude, lng: s.longitude }) }))
+    .filter(s => s.dist <= radius)
+    .sort((a, b) => a.dist - b.dist);
+  render();
+}
+
+function render() {
+  // Carte
+  pins.forEach(m => map.removeLayer(m)); pins = [];
+  if (meMarker) map.removeLayer(meMarker);
+  if (circle) map.removeLayer(circle);
+  if (origin) {
+    meMarker = L.circleMarker([origin.lat, origin.lng], { radius: 7, color: '#fff', weight: 3, fillColor: '#3F6B78', fillOpacity: 1 }).addTo(map);
+    circle = L.circle([origin.lat, origin.lng], { radius: radius * 1000, color: '#4F6E55', weight: 1.4, dashArray: '6 6', fillColor: '#4F6E55', fillOpacity: 0.05 }).addTo(map);
+  }
+  salons.forEach((s, i) => {
+    const sel = selected === i;
+    const html = `<div style="width:30px;height:38px;position:relative"><svg viewBox="0 0 30 38" width="30" height="38"><path d="M15 37C9 28 2 23 2 14a13 13 0 0 1 26 0c0 9-7 14-13 23z" fill="${sel ? '#8A4B2E' : (s.pelage ? '#4F6E55' : '#8E9E89')}" stroke="#fff" stroke-width="2"/></svg><span style="position:absolute;left:0;right:0;top:5px;text-align:center;color:#fff;font:700 12px Inter,sans-serif">${i + 1}</span></div>`;
+    const icon = L.divIcon({ className: '', html, iconSize: [30, 38], iconAnchor: [15, 37], popupAnchor: [0, -34] });
+    const m = L.marker([s.latitude, s.longitude], { icon }).addTo(map);
+    m.bindPopup(`<b style="font:800 15px Nunito">${esc(s.nom)}</b><br>${esc(s.adresse || '')}<br>${esc(s.ville)} ${esc(s.cp)}<br>${kmStr(s.dist)}${s.tel ? ' · ' + esc(s.tel) : ''}${s.pelage ? '<br><span style="color:#4F6E55;font-weight:600">✓ Sur Pelage</span>' : ''}`);
+    m.on('click', () => { selected = i; render(); scrollToItem(i); });
+    pins.push(m);
+  });
+  if (origin) {
+    const b = salons.length ? L.latLngBounds([[origin.lat, origin.lng], ...salons.map(s => [s.latitude, s.longitude])]) : L.latLng(origin.lat, origin.lng).toBounds(radius * 2000);
+    map.flyToBounds(b, { padding: [40, 40], maxZoom: 14, duration: 0.8 });
+  }
+
+  // Liste
+  if (!salons.length) {
+    $('count').textContent = 'Aucun salon dans ce rayon.';
+    $('list').innerHTML = '<div class="empty">Essaie un rayon plus grand ou une autre adresse.</div>';
+    return;
+  }
+  $('count').innerHTML = `<b>${salons.length} salon${salons.length > 1 ? 's' : ''}</b> autour de <b>${esc(origin.label)}</b>`;
+  $('list').innerHTML = salons.map((s, i) => `
+    <article class="item ${selected === i ? 'sel' : ''}" data-i="${i}" tabindex="0">
+      <div class="num">${i + 1}</div>
+      <div>
+        <div class="row"><p class="name">${esc(s.nom)}</p><span class="dist">${kmStr(s.dist)}</span></div>
+        <p class="addr">${esc(s.adresse || '')}, ${esc(s.cp)} ${esc(s.ville)}</p>
+        ${s.tel ? `<p class="addr">Tél. ${esc(s.tel)}</p>` : ''}
+        <div class="acts">
+          <span class="pill ${s.pelage ? 'on' : ''}">${s.pelage ? '✓ Sur Pelage' : 'Pas encore sur Pelage'}</span>
+          ${s.avis_moyenne ? `<span class="pill"><span class="stars">★</span>${s.avis_moyenne} (${s.avis_nombre})</span>` : ''}
+          <a class="btn ghost" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.nom + ' ' + (s.adresse || '') + ' ' + s.cp + ' ' + s.ville)}">Itinéraire</a>
+          ${s.tel ? `<a class="btn ghost" href="tel:${esc(s.tel.replace(/\s/g, ''))}">Appeler</a>` : ''}
+          ${s.pelage ? `<a class="btn" href="salon.html?id=${s.id}">Réserver</a>` : ''}
+        </div>
+      </div>
+    </article>`).join('');
+  $('list').querySelectorAll('.item').forEach(el => el.addEventListener('click', () => { selected = +el.dataset.i; render(); const pin = pins[selected]; if (pin) pin.openPopup(); }));
+}
+function scrollToItem(i) { const el = $('list').querySelector(`[data-i="${i}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+
+// Essai auto-géoloc au chargement si l'utilisateur l'a déjà accepté une fois
+if ('permissions' in navigator) {
+  navigator.permissions.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') $('geoloc').click(); });
+}
+</script>
+</body>
+</html>

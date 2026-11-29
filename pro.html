@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelage · Mon salon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="base"></style>
+<style>
+.hd{padding:24px 0 8px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hd h1{font-size:26px}
+.hd p{color:#6E655B;margin:6px 0 0;font-size:14px}
+.tabs{display:flex;gap:6px;padding:5px;background:#F1E8DC;border-radius:999px;margin:18px 0 20px;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font:600 14px Inter,sans-serif;color:#2E2A26;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#2E2A26;color:#FAF6F0}
+.pane{display:none}.pane.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+.kpi{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:16px;padding:14px 16px}
+.kpi .l{font-size:12px;color:#6E655B;font-weight:600;text-transform:uppercase}
+.kpi .v{font:800 26px Nunito;margin-top:4px}
+.block{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:20px;margin-bottom:16px}
+.block h2{font:800 17px Nunito;margin:0 0 12px}
+/* Parrainage */
+.ref-card{background:linear-gradient(135deg,#4F6E55 0%,#3E5C44 100%);color:#FAF6F0;border-radius:24px;padding:28px 26px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;position:relative;overflow:hidden;margin-bottom:18px}
+.ref-card::before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:rgba(255,255,255,.06);border-radius:999px}
+.ref-card::after{content:"";position:absolute;right:50px;bottom:-40px;width:100px;height:100px;background:rgba(255,255,255,.08);border-radius:999px}
+.ref-card h2{font:800 22px Nunito;margin:0 0 6px}
+.ref-card p{opacity:.9;font-size:14.5px;line-height:1.5;margin:0 0 16px}
+.ref-code{background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.4);border-radius:18px;padding:18px;text-align:center;position:relative;z-index:1}
+.ref-code .lbl{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px}
+.ref-code .code{font:900 32px/1 Nunito;letter-spacing:4px}
+.ref-code .copy{margin-top:12px;background:#FAF6F0;color:#2E2A26;border:0;border-radius:999px;padding:9px 20px;font:600 13px Inter;cursor:pointer}
+.ref-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#F6F1EA;border-radius:16px;padding:14px;margin-top:14px}
+.ref-stats > div{text-align:center}
+.ref-stats .v{font:800 22px Nunito;color:#4F6E55}
+.ref-stats .l{font-size:11px;color:#6E655B;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.share a{background:#FFFFFF;color:#2E2A26;border:1.5px solid #E8DFD2;padding:8px 14px;border-radius:999px;text-decoration:none;font:600 13px Inter;display:inline-flex;align-items:center;gap:6px}
+.share a:hover{background:#F6F1EA}
+.fils{display:flex;flex-direction:column;gap:2px}
+.fils .f{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #F1E8DC;font-size:14px}
+.fils .f:last-child{border-bottom:0}
+.fils .av{width:36px;height:36px;border-radius:999px;background:#F1E8DC;display:flex;align-items:center;justify-content:center;font:800 13px Nunito;color:#4F6E55}
+.fils .tag{margin-left:auto;font-size:12px;color:#8A857D}
+.fils .tag.on{color:#4F6E55;font-weight:600}
+@media(max-width:700px){.ref-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="hwrap">
+    <a class="logo" href="index.html" id="logo"></a>
+    <nav class="navlinks">
+      <a href="index.html">Site public</a>
+      <button class="btn ghost" id="logout">Déconnexion</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hd">
+    <div><h1 id="hi">Mon salon Pelage</h1><p id="status">Chargement…</p></div>
+    <a class="btn" href="#parrainage" onclick="document.querySelector('[data-tab=parrainage]').click()">🎁 Parrainer un toiletteur</a>
+  </div>
+  <div class="tabs">
+    <button class="on" data-tab="accueil">Accueil</button>
+    <button data-tab="agenda">Agenda</button>
+    <button data-tab="clients">Clients</button>
+    <button data-tab="prestations">Prestations</button>
+    <button data-tab="parrainage">Parrainage</button>
+    <button data-tab="abo">Abonnement</button>
+  </div>
+
+  <section class="pane on" id="p-accueil">
+    <div class="kpis">
+      <div class="kpi"><div class="l">RDV cette semaine</div><div class="v" id="k-sem">—</div></div>
+      <div class="kpi"><div class="l">Revenus du mois</div><div class="v" id="k-rev">—</div></div>
+      <div class="kpi"><div class="l">Clients fidèles</div><div class="v" id="k-cli">—</div></div>
+      <div class="kpi"><div class="l">Note moyenne</div><div class="v" id="k-note">—</div></div>
+    </div>
+    <div class="block">
+      <h2>Mes 3 prochains RDV</h2>
+      <div id="next" style="color:#6E655B">Aucun rendez-vous pour le moment.</div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-agenda"><div class="block"><h2>Agenda</h2><p style="color:#6E655B">Vue semaine, drag-and-drop, synchro Google Calendar à venir.</p></div></section>
+  <section class="pane" id="p-clients"><div class="block"><h2>Clients et chiens</h2><p style="color:#6E655B">Fiche par chien avec race, taille, allergies.</p></div></section>
+  <section class="pane" id="p-prestations"><div class="block"><h2>Mes prestations</h2><div id="prestList"></div></div></section>
+
+  <section class="pane" id="p-parrainage">
+    <div class="ref-card">
+      <div>
+        <h2>Gagne 1 mois offert à chaque toiletteur parrainé</h2>
+        <p>Parraine un collègue toiletteur : il obtient <b>60 jours gratuits</b> au lieu de 30, et tu reçois <b>1 mois d'abonnement offert</b> dès son inscription validée.</p>
+        <div class="share">
+          <a href="#" id="s-sms">📱 Envoyer par SMS</a>
+          <a href="#" id="s-mail">✉️ Envoyer par email</a>
+          <a href="#" id="s-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div class="ref-code">
+        <div class="lbl">Ton code à partager</div>
+        <div class="code" id="ref-code">—</div>
+        <button class="copy" id="copyCode">📋 Copier le code</button>
+      </div>
+    </div>
+    <div class="ref-stats">
+      <div><div class="v" id="r-tot">—</div><div class="l">Filleuls</div></div>
+      <div><div class="v" id="r-act">—</div><div class="l">Inscrits</div></div>
+      <div><div class="v" id="r-gift">—</div><div class="l">Jours gagnés</div></div>
+    </div>
+    <div class="block" style="margin-top:14px">
+      <h2>Mes filleuls</h2>
+      <div class="fils" id="fils">Aucun filleul pour l'instant. Partage ton code !</div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-abo">
+    <div class="block">
+      <h2>Mon abonnement</h2>
+      <div id="abo">Chargement…</div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { sb, toast, esc, CSS, LOGO_SVG } from './shared.js';
+document.getElementById('base').textContent = CSS;
+document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage · Pro</span>';
+const $ = (id) => document.getElementById(id);
+
+const { data: { user } } = await sb.auth.getUser();
+if (!user) { location.href = 'connexion.html'; throw 0; }
+const { data: profile } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+$('hi').textContent = profile?.prenom ? 'Salon de ' + profile.prenom : 'Mon salon Pelage';
+$('ref-code').textContent = profile?.code_parrainage || '—';
+$('status').innerHTML = `Code de parrainage <b>${profile?.code_parrainage || '—'}</b> · <a href="#parrainage" onclick="document.querySelector('[data-tab=parrainage]').click()">partager</a>`;
+
+$('logout').onclick = async () => { await sb.auth.signOut(); location.href = 'index.html'; };
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab));
+});
+
+// KPIs basiques (si salon associé)
+const { data: salon } = await sb.from('salons').select('*').eq('owner_id', user.id).maybeSingle();
+if (salon) {
+  const { count: nRes } = await sb.from('reservations').select('id', { count: 'exact', head: true }).eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 7 * 86400000).toISOString());
+  $('k-sem').textContent = nRes || 0;
+  const { data: avgM } = await sb.from('reservations').select('prix_cts.sum()').eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 30 * 86400000).toISOString());
+  $('k-rev').textContent = ((avgM?.[0]?.sum || 0) / 100).toFixed(0) + ' €';
+  const { count: nCli } = await sb.from('reservations').select('client_id', { count: 'exact', head: true }).eq('salon_id', salon.id);
+  $('k-cli').textContent = nCli || 0;
+  $('k-note').textContent = salon.avis_moyenne ? salon.avis_moyenne + ' ★' : '—';
+}
+
+// Parrainage
+if (profile?.code_parrainage) {
+  const url = location.origin + '/connexion.html?code=' + profile.code_parrainage;
+  const msg = encodeURIComponent(`Je t'ouvre Pelage, l'agenda pour les toiletteurs. Avec mon code ${profile.code_parrainage} tu as 60 jours gratuits au lieu de 30. Lien : ${url}`);
+  $('s-sms').href = `sms:?body=${msg}`;
+  $('s-mail').href = `mailto:?subject=${encodeURIComponent('Essaie Pelage')}&body=${msg}`;
+  $('s-wa').href = `https://wa.me/?text=${msg}`;
+  $('copyCode').onclick = () => { navigator.clipboard.writeText(profile.code_parrainage); toast('Code copié !'); };
+
+  const { data: fils } = await sb.from('profiles').select('id,prenom,nom,cree_le,role').eq('parraine_par', profile.id);
+  const nF = fils?.length || 0;
+  const nAct = fils?.filter(f => f.role === 'toiletteur').length || 0;
+  $('r-tot').textContent = nF;
+  $('r-act').textContent = nAct;
+  $('r-gift').textContent = nAct * 30 + ' j';
+  $('fils').innerHTML = nF ? fils.map(f => `<div class="f"><div class="av">${(f.prenom || '?')[0].toUpperCase()}</div><div><b>${esc(f.prenom || 'Filleul')}</b><br><span style="color:#8A857D;font-size:12.5px">Inscrit le ${new Date(f.cree_le).toLocaleDateString('fr-FR')}</span></div><div class="tag ${f.role === 'toiletteur' ? 'on' : ''}">${f.role === 'toiletteur' ? '✓ Inscrit toiletteur' : 'En attente'}</div></div>`).join('') : '<p style="color:#8A857D">Aucun filleul pour l\'instant. Partage ton code !</p>';
+}
+
+// Abonnement
+const { data: abo } = await sb.from('abonnements').select('*').eq('salon_id', salon?.id).maybeSingle();
+$('abo').innerHTML = abo ? `
+  <p style="font-size:15px">Plan <b>${abo.plan}</b> · Statut <b style="color:${abo.statut === 'active' ? '#4F6E55' : '#8A4B2E'}">${abo.statut}</b></p>
+  ${abo.essai_jusqu_au ? `<p style="color:#6E655B">Essai gratuit jusqu'au ${new Date(abo.essai_jusqu_au).toLocaleDateString('fr-FR')}</p>` : ''}
+  ${abo.jours_offerts ? `<p style="color:#4F6E55;font-weight:600">🎁 ${abo.jours_offerts} jours offerts grâce au parrainage !</p>` : ''}
+  <a class="btn ghost" href="#" style="margin-top:8px">Gérer ma facturation</a>` : `
+  <p style="color:#6E655B">Pas d'abonnement actif. Finalise ton inscription pour activer tes 30 jours gratuits.</p>
+  <a class="btn" href="#">Activer mon essai</a>`;
+</script>
+</body>
+</html>

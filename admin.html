@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelage · Dashboard admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="base"></style>
+<style>
+.pageh{padding:24px 0 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.pageh h1{font-size:28px}
+.pageh p{color:#6E655B;font-size:14px;margin:4px 0 0}
+.period{display:flex;gap:4px;padding:4px;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:999px}
+.period button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font:600 13px Inter,sans-serif;color:#2E2A26;cursor:pointer}
+.period button.on{background:#2E2A26;color:#FAF6F0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 28px}
+.kpi{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}
+.kpi .label{font-size:12.5px;color:#6E655B;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.kpi .val{font:800 32px/1.1 Nunito,sans-serif;color:#2E2A26;margin:6px 0 2px;letter-spacing:-.5px}
+.kpi .delta{font-size:12.5px;font-weight:600}
+.kpi .delta.up{color:#4F6E55}
+.kpi .delta.down{color:#8A4B2E}
+.kpi.green{background:linear-gradient(135deg,#4F6E55 0%,#3E5C44 100%);color:#FAF6F0;border-color:#3E5C44}
+.kpi.green .label{color:rgba(250,246,240,.75)}
+.kpi.green .val{color:#FAF6F0}
+.grid-2{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px}
+.block{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:20px}
+.block h2{font:800 17px Nunito,sans-serif;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
+.block h2 small{font:500 12px Inter,sans-serif;color:#6E655B}
+#chart{width:100%;height:220px}
+.feed{display:flex;flex-direction:column;gap:2px;max-height:360px;overflow-y:auto;margin:0 -20px -20px;padding:0 20px 20px}
+.ev{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F1E8DC;font-size:13.5px;align-items:center}
+.ev:last-child{border-bottom:0}
+.ev .dot{width:8px;height:8px;border-radius:999px;background:#4F6E55;flex-shrink:0}
+.ev .dot.b{background:#D98E6B}
+.ev .dot.c{background:#8A4B2E}
+.ev .t{color:#8A857D;font-size:12px;margin-left:auto;white-space:nowrap}
+.tabl{width:100%;border-collapse:collapse;font-size:14px}
+.tabl th{text-align:left;color:#6E655B;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;padding:8px 8px;border-bottom:1.5px solid #E8DFD2}
+.tabl td{padding:12px 8px;border-bottom:1px solid #F1E8DC}
+.tabl tr:last-child td{border-bottom:0}
+.tabl tr:hover td{background:#FBF7EF}
+.tabl .pel{color:#4F6E55;font-weight:600}
+@media(max-width:860px){.grid-2{grid-template-columns:1fr}.pageh{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="hwrap">
+    <a class="logo" href="index.html" id="logo"></a>
+    <nav class="navlinks">
+      <a href="salons-admin.html">Salons</a>
+      <a href="index.html">Site public</a>
+      <button class="btn ghost" id="logout">Déconnexion</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="pageh">
+    <div>
+      <h1>Pilote Pelage</h1>
+      <p>Tableau de bord temps réel · <span id="hello"></span></p>
+    </div>
+    <div class="period" id="period">
+      <button data-d="7">7 j</button>
+      <button data-d="30" class="on">30 j</button>
+      <button data-d="90">90 j</button>
+      <button data-d="365">1 an</button>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi green"><div class="label">MRR estimé</div><div class="val" id="mrr">—</div><div class="delta up" id="mrrDelta">—</div></div>
+    <div class="kpi"><div class="label">Salons sur Pelage</div><div class="val" id="paying">—</div><div class="delta" id="payingDelta">—</div></div>
+    <div class="kpi"><div class="label">Salons référencés</div><div class="val" id="total">—</div><div class="delta" id="totalDelta">—</div></div>
+    <div class="kpi"><div class="label">Réservations période</div><div class="val" id="resas">—</div><div class="delta" id="resasDelta">—</div></div>
+    <div class="kpi"><div class="label">Taux de conversion</div><div class="val" id="conv">—</div><div class="delta" id="convSub">—</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="block">
+      <h2>Croissance des inscriptions <small id="chartSub"></small></h2>
+      <canvas id="chart"></canvas>
+    </div>
+    <div class="block">
+      <h2>Activité en direct <small>live</small></h2>
+      <div class="feed" id="feed"></div>
+    </div>
+  </div>
+
+  <div class="block" style="margin-bottom:28px">
+    <h2>Derniers salons inscrits <small><a href="salons-admin.html">Tout voir →</a></small></h2>
+    <div style="overflow-x:auto">
+      <table class="tabl">
+        <thead><tr><th>Salon</th><th>Ville</th><th>Statut</th><th>Téléphone</th><th>Inscrit</th></tr></thead>
+        <tbody id="lastRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="block">
+      <h2>Top villes</h2>
+      <div id="topVilles"></div>
+    </div>
+    <div class="block">
+      <h2>Top parrains</h2>
+      <div id="topParrains"></div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { sb, toast, CSS, LOGO_SVG } from './shared.js';
+document.getElementById('base').textContent = CSS;
+document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage · Admin</span>';
+const $ = (id) => document.getElementById(id);
+const PRICE_CTS = 2900; // 29 €/mois par défaut
+let days = 30;
+
+const { data: { user } } = await sb.auth.getUser();
+if (!user) { location.href = 'connexion.html'; throw 0; }
+const { data: profile } = await sb.from('profiles').select('role,prenom').eq('id', user.id).maybeSingle();
+if (!profile || profile.role !== 'admin') {
+  // mode démo si pas encore admin : on affiche quand même les chiffres publics
+  $('hello').textContent = 'Mode démo (connecte-toi en tant qu\'admin pour tout voir)';
+} else {
+  $('hello').textContent = 'Salut ' + (profile.prenom || 'patron') + ' 👋';
+}
+
+$('logout').onclick = async () => { await sb.auth.signOut(); location.href = 'connexion.html'; };
+$('period').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; days = +b.dataset.d; document.querySelectorAll('#period button').forEach(x => x.classList.toggle('on', x === b)); load(); };
+
+async function load() {
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  const prevSince = new Date(Date.now() - 2 * days * 86400000).toISOString();
+
+  // KPIs
+  const [t, p, r, pPrev, rPrev] = await Promise.all([
+    sb.from('salons').select('id', { count: 'exact', head: true }),
+    sb.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true),
+    sb.from('salons').select('id', { count: 'exact', head: true }).gte('cree_le', since),
+    sb.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true).lt('cree_le', since).gte('cree_le', prevSince),
+    sb.from('salons').select('id', { count: 'exact', head: true }).lt('cree_le', since).gte('cree_le', prevSince),
+  ]);
+  const mrr = (p.count || 0) * PRICE_CTS;
+  $('mrr').textContent = (mrr / 100).toLocaleString('fr-FR', { minimumFractionDigits: 0 }) + ' €';
+  $('mrrDelta').textContent = `base d'abonnements`;
+  $('paying').textContent = p.count || 0;
+  $('payingDelta').textContent = ((t.count ? (100 * p.count / t.count) : 0).toFixed(0)) + '% des salons';
+  $('total').textContent = t.count || 0;
+  $('totalDelta').textContent = '+' + (r.count || 0) + ' sur ' + days + ' j';
+  // Réservations (fictif sur schéma pas encore peuplé — sinon depuis table reservations)
+  const { count: nRes } = await sb.from('reservations').select('id', { count: 'exact', head: true }).gte('cree_le', since);
+  $('resas').textContent = nRes || 0;
+  $('resasDelta').textContent = nRes ? '+' + nRes + ' en ' + days + ' j' : 'aucune encore';
+  const conv = t.count ? (100 * p.count / t.count) : 0;
+  $('conv').textContent = conv.toFixed(1) + '%';
+  $('convSub').textContent = 'salons inscrits → payants';
+
+  // Graph croissance
+  const { data: growth } = await sb.from('salons').select('cree_le,pelage').gte('cree_le', new Date(Date.now() - days * 86400000).toISOString()).order('cree_le');
+  drawChart(growth || []);
+  $('chartSub').textContent = days + ' derniers jours';
+
+  // Derniers inscrits
+  const { data: last } = await sb.from('salons').select('nom,ville,cp,tel,pelage,cree_le').order('cree_le', { ascending: false }).limit(8);
+  $('lastRows').innerHTML = (last || []).map(s => `
+    <tr>
+      <td><b>${s.nom}</b></td>
+      <td>${s.ville || ''} <span style="color:#8A857D">${s.cp || ''}</span></td>
+      <td>${s.pelage ? '<span class="pel">✓ Sur Pelage</span>' : '<span style="color:#8A857D">Référencé</span>'}</td>
+      <td style="color:#5A524A">${s.tel || '—'}</td>
+      <td style="color:#8A857D">${timeAgo(s.cree_le)}</td>
+    </tr>`).join('');
+
+  // Feed
+  const { data: ev } = await sb.from('events').select('*').order('cree_le', { ascending: false }).limit(20);
+  $('feed').innerHTML = (ev || []).length ? ev.map(e => `
+    <div class="ev"><span class="dot ${e.type.includes('resa') ? 'b' : e.type.includes('canc') ? 'c' : ''}"></span>
+      <span>${labelEvent(e)}</span>
+      <span class="t">${timeAgo(e.cree_le)}</span>
+    </div>`).join('') : '<p style="color:#8A857D;font-size:13px">Pas d\'activité récente.</p>';
+
+  // Top villes
+  const { data: villes } = await sb.rpc('top_villes').select ? { data: null } : await sb.from('salons').select('ville, cree_le');
+  const byV = {};
+  (villes || []).forEach(s => { byV[s.ville] = (byV[s.ville] || 0) + 1; });
+  const top = Object.entries(byV).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const maxV = top[0]?.[1] || 1;
+  $('topVilles').innerHTML = top.map(([v, n]) => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:3px"><b>${v}</b><span style="color:#8A857D">${n} salons</span></div><div style="height:6px;background:#F1E8DC;border-radius:999px;overflow:hidden"><div style="height:100%;width:${100 * n / maxV}%;background:#4F6E55"></div></div></div>`).join('') || '<p style="color:#8A857D">—</p>';
+
+  // Top parrains
+  const { data: parr } = await sb.from('parrainages').select('parrain_id, utilise_le, parrain:parrain_id(prenom,nom,code_parrainage)').not('utilise_le', 'is', null);
+  const byP = {};
+  (parr || []).forEach(p => {
+    const k = p.parrain?.code_parrainage || p.parrain_id;
+    byP[k] = byP[k] || { n: 0, label: p.parrain ? (p.parrain.prenom || '') + ' ' + (p.parrain.nom || '') + ' · ' + p.parrain.code_parrainage : k };
+    byP[k].n++;
+  });
+  const tp = Object.values(byP).sort((a, b) => b.n - a.n).slice(0, 6);
+  $('topParrains').innerHTML = tp.length ? tp.map(p => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F1E8DC;font-size:13.5px"><span>${p.label}</span><b style="color:#4F6E55">${p.n} filleul${p.n > 1 ? 's' : ''}</b></div>`).join('') : '<p style="color:#8A857D">Aucun parrainage utilisé pour l\'instant.</p>';
+}
+
+function labelEvent(e) {
+  const m = { signup: 'Nouveau compte', salon_create: 'Nouveau salon', subscription_start: 'Nouvel abonnement 💚', subscription_cancel: 'Désabonnement', reservation: 'Réservation', parrainage_used: 'Parrainage utilisé' };
+  return (m[e.type] || e.type) + (e.meta?.nom ? ' — ' + e.meta.nom : '');
+}
+function timeAgo(d) {
+  const s = (Date.now() - new Date(d).getTime()) / 1000;
+  if (s < 60) return 'à l\'instant';
+  if (s < 3600) return Math.floor(s / 60) + ' min';
+  if (s < 86400) return Math.floor(s / 3600) + ' h';
+  if (s < 2592000) return Math.floor(s / 86400) + ' j';
+  return new Date(d).toLocaleDateString('fr-FR');
+}
+function drawChart(data) {
+  const c = document.getElementById('chart');
+  const dpr = devicePixelRatio || 1;
+  c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
+  const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+  const W = c.clientWidth, H = c.clientHeight;
+  ctx.clearRect(0, 0, W, H);
+  // Bucket par jour
+  const buckets = new Array(days).fill(0).map((_, i) => ({ d: new Date(Date.now() - (days - 1 - i) * 86400000).toISOString().slice(0, 10), n: 0, pel: 0 }));
+  data.forEach(s => { const k = s.cree_le.slice(0, 10); const b = buckets.find(x => x.d === k); if (b) { b.n++; if (s.pelage) b.pel++; } });
+  const cum = []; let acc = 0, accP = 0;
+  buckets.forEach(b => { acc += b.n; accP += b.pel; cum.push({ ...b, acc, accP }); });
+  const max = Math.max(1, ...cum.map(x => x.acc)) * 1.1;
+  // Axes
+  ctx.strokeStyle = '#E8DFD2'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = H - 20 - (H - 40) * i / 4; ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(W - 10, y); ctx.stroke(); ctx.fillStyle = '#8A857D'; ctx.font = '10px Inter'; ctx.fillText(Math.round(max * i / 4), 2, y + 3); }
+  // Ligne totale
+  function line(key, color, fill) {
+    ctx.beginPath();
+    cum.forEach((b, i) => { const x = 30 + (W - 40) * i / (cum.length - 1 || 1); const y = H - 20 - (H - 40) * (b[key] / max); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    if (fill) { ctx.lineTo(W - 10, H - 20); ctx.lineTo(30, H - 20); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.beginPath(); cum.forEach((b, i) => { const x = 30 + (W - 40) * i / (cum.length - 1 || 1); const y = H - 20 - (H - 40) * (b[key] / max); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); }
+    ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.stroke();
+  }
+  line('acc', '#4F6E55', '#EEF3EE');
+  line('accP', '#8A4B2E', null);
+  // Légende
+  ctx.font = '11px Inter'; ctx.fillStyle = '#4F6E55'; ctx.fillText('● Référencés', W - 160, 14); ctx.fillStyle = '#8A4B2E'; ctx.fillText('● Sur Pelage', W - 75, 14);
+}
+window.addEventListener('resize', load);
+load();
+// Realtime : rafraîchit sur ajout de salon
+sb.channel('salons').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'salons' }, () => load()).subscribe();
+sb.channel('events').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'events' }, () => load()).subscribe();
+</script>
+</body>
+</html>
