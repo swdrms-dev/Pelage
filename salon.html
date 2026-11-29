@@ -6,7 +6,7 @@
 <title>Pelage · Réserver</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=5">
+<link rel="stylesheet" href="base.css?v=6">
 <style>
 .hero{padding:26px 0 12px}
 .breadcrumb{color:#8A857D;font-size:13.5px;margin-bottom:10px}
@@ -38,6 +38,7 @@
 .taille b{display:block;font:800 16px Nunito}
 .taille span{display:block;font-size:11.5px;color:#6E655B;margin-top:2px}
 .taille.sel span{color:#4F6E55}
+.taille.off{opacity:.35;cursor:not-allowed;background:#F6F1EA}
 .dates{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:0 -4px 14px}
 .day{flex-shrink:0;border:1.5px solid #E8DFD2;border-radius:14px;padding:10px 12px;text-align:center;cursor:pointer;background:#FFFFFF;min-width:62px;transition:all .15s}
 .day:hover{background:#FBF7EF}
@@ -207,27 +208,33 @@ if (!salon.pelage) {
 
 // Charger prestations
 const { data: prests } = await sb.from('pelage_prestations').select('*').eq('salon_id', salonId).order('ordre');
+function prix(c) { return (c / 100).toLocaleString('fr-FR', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; }
+function dureeStr(m) { return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : m + ' min'; }
 let state = { prest: null, taille: null, date: null, slot: null, chien: null };
 
 $('prests').innerHTML = (prests || []).map(p => `
   <div class="prest" data-id="${p.id}">
     <h3>${esc(p.nom)}</h3>
     <p>${esc(p.description || '')}</p>
-    <div class="price-row"><span>S · ${p.duree_s} min</span><b>${(p.prix_s_cts/100).toFixed(0)} €</b></div>
-    <div class="price-row"><span>M · ${p.duree_m} min</span><b>${(p.prix_m_cts/100).toFixed(0)} €</b></div>
-    <div class="price-row"><span>L · ${p.duree_l} min</span><b>${(p.prix_l_cts/100).toFixed(0)} €</b></div>
-  </div>`).join('') || '<p style="color:#8A857D">Aucune prestation disponible.</p>';
+    ${['s','m','l'].filter(z => p['prix_' + z + '_cts'] != null).map(z => `<div class="price-row"><span>${z.toUpperCase()} · ${dureeStr(p['duree_' + z])}</span><b>${prix(p['prix_' + z + '_cts'])}</b></div>`).join('')}
+  </div>`).join('') || '<p style="color:#5A524A">Ce salon n\'a pas encore publié ses prestations et ses tarifs. Reviens bientôt, ou contacte-le directement' + (salon.tel ? ' au <b>' + esc(salon.tel) + '</b>' : '') + '.</p>';
 
 $('prests').onclick = (e) => {
   const c = e.target.closest('.prest'); if (!c) return;
   state.prest = prests.find(p => p.id === c.dataset.id);
   document.querySelectorAll('.prest').forEach(x => x.classList.toggle('sel', x === c));
   $('rPrest').textContent = state.prest.nom;
+  document.querySelectorAll('.taille').forEach(t => {
+    const ok = state.prest['prix_' + t.dataset.t.toLowerCase() + '_cts'] != null;
+    t.classList.toggle('off', !ok); t.title = ok ? '' : 'Pas proposé pour cette prestation';
+    if (!ok && state.taille === t.dataset.t) { state.taille = null; t.classList.remove('sel'); $('rTaille').textContent = '—'; $('stepSlot').hidden = true; }
+  });
   $('stepTaille').hidden = false;
   updateUI();
 };
 
 document.querySelectorAll('.taille').forEach(t => t.onclick = () => {
+  if (t.classList.contains('off')) return toast('Ce salon ne propose pas cette taille pour cette prestation');
   state.taille = t.dataset.t;
   document.querySelectorAll('.taille').forEach(x => x.classList.toggle('sel', x === t));
   $('rTaille').textContent = state.taille;
@@ -316,7 +323,7 @@ $('cSave').onclick = async () => {
 function updateUI() {
   if (state.prest && state.taille) {
     const prix = state.prest['prix_' + state.taille.toLowerCase() + '_cts'];
-    $('rTotal').textContent = (prix / 100).toFixed(0) + ' €';
+    $('rTotal').textContent = prix != null ? (prix / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €' : '—';
   }
   const ok = state.prest && state.taille && state.date && state.slot && (user ? state.chien : true);
   $('confirm').disabled = !ok;

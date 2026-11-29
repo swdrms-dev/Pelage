@@ -6,7 +6,7 @@
 <title>Pelage · Mon salon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=5">
+<link rel="stylesheet" href="base.css?v=6">
 <style>
 .hd{padding:26px 0 6px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
 .hd h1{font-size:28px}
@@ -50,6 +50,16 @@
 .tbl3{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;align-items:center}
 .tbl3 .hd3{font-size:12px;font-weight:600;color:#6E655B;text-transform:uppercase}
 .tbl3 .tl{font:800 15px Nunito,sans-serif;color:#4F6E55}
+.tbl4{display:grid;grid-template-columns:22px 110px 1fr 1fr;gap:8px 10px;align-items:center}
+.tbl4 .hd3{font-size:12px;font-weight:600;color:#6E655B;text-transform:uppercase}
+.tbl4 .tl{font:800 15px Nunito,sans-serif;color:#4F6E55;margin:0;cursor:pointer}
+.tbl4 .tl small{font:500 11.5px Inter,sans-serif;color:#8A857D;display:block}
+.tbl4 input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:#4F6E55;cursor:pointer}
+.tbl4 input:disabled{background:#F6F1EA;color:#C9BFB2}
+.setup{background:#FFFFFF;border:2px dashed #4F6E55;border-radius:20px;padding:22px;margin:16px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.setup h2{font:800 19px Nunito,sans-serif;margin:0 0 4px}
+.setup p{margin:0;color:#5A524A;font-size:14.5px}
+.setup .btn{margin-left:auto}
 .modal-bg{position:fixed;inset:0;background:rgba(46,42,38,.45);display:none;align-items:center;justify-content:center;z-index:3000;padding:16px}
 .modal-bg.on{display:flex}
 .modal{background:#FAF6F0;border-radius:22px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto}
@@ -106,6 +116,10 @@
     <a class="btn" href="#" data-goto="parrainage">🎁 Parrainer un toiletteur</a>
   </div>
   <div class="trial" id="trial" hidden></div>
+  <div class="setup" id="setup" hidden>
+    <div><h2>Dernière étape : mets tes tarifs</h2><p>Ajoute tes prestations avec <b>tes durées et tes prix</b>. Ta page n'est réservable qu'à partir de ta première prestation.</p></div>
+    <button class="btn" type="button" id="setupBtn">+ Ajouter ma première prestation</button>
+  </div>
   <div class="tabs" id="tabs">
     <button class="on" data-tab="accueil">Accueil</button>
     <button data-tab="agenda">Agenda</button>
@@ -178,12 +192,14 @@
       <div class="full"><label for="pmNom">Nom</label><input id="pmNom" required placeholder="Ex. Toilettage complet"></div>
       <div class="full"><label for="pmDesc">Description</label><input id="pmDesc" placeholder="Bain, coupe, griffes…"></div>
     </div>
-    <div class="tbl3">
-      <span></span><span class="hd3">Durée (min)</span><span class="hd3">Prix (€)</span>
-      <span class="tl">S</span><input type="number" min="10" step="5" id="pmDs" required><input type="number" min="0" step="1" id="pmPs" required>
-      <span class="tl">M</span><input type="number" min="10" step="5" id="pmDm" required><input type="number" min="0" step="1" id="pmPm" required>
-      <span class="tl">L</span><input type="number" min="10" step="5" id="pmDl" required><input type="number" min="0" step="1" id="pmPl" required>
+    <p class="muted" style="margin:0 0 10px;font-size:13.5px">Coche les tailles de chien que tu acceptes pour cette prestation, puis indique ta durée et ton prix. Laisse décoché ce que tu ne fais pas.</p>
+    <div class="tbl4">
+      <span></span><span class="hd3">Taille</span><span class="hd3">Durée (min)</span><span class="hd3">Prix (€)</span>
+      <input type="checkbox" class="sz" data-s="s" id="pmOs"><label for="pmOs" class="tl">S <small>&lt; 10 kg</small></label><input type="number" min="5" step="5" id="pmDs" placeholder="—" disabled><input type="number" min="0" step="0.5" id="pmPs" placeholder="—" disabled>
+      <input type="checkbox" class="sz" data-s="m" id="pmOm"><label for="pmOm" class="tl">M <small>10–25 kg</small></label><input type="number" min="5" step="5" id="pmDm" placeholder="—" disabled><input type="number" min="0" step="0.5" id="pmPm" placeholder="—" disabled>
+      <input type="checkbox" class="sz" data-s="l" id="pmOl"><label for="pmOl" class="tl">L <small>&gt; 25 kg</small></label><input type="number" min="5" step="5" id="pmDl" placeholder="—" disabled><input type="number" min="0" step="0.5" id="pmPl" placeholder="—" disabled>
     </div>
+    <p class="muted" id="pmErr" style="color:#8A4B2E;margin:10px 0 0;font-size:13.5px"></p>
     <div style="display:flex;gap:8px;justify-content:space-between;margin-top:20px;flex-wrap:wrap">
       <button class="btn danger" type="button" id="pmDel" hidden>Supprimer</button>
       <span style="display:flex;gap:8px;margin-left:auto"><button class="btn ghost" type="button" id="pmCancel">Annuler</button><button class="btn" type="submit">Enregistrer</button></span>
@@ -308,11 +324,14 @@ async function loadAgenda() {
 }
 
 // Prestations
+function prix(c) { return (c / 100).toLocaleString('fr-FR', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; }
+function renderSetup() { const none = !D.prestations.length; $('setup').hidden = !none; $('setupBtn').onclick = () => { tab('prestations'); openPrest(null); }; }
 function renderPrest() {
+  renderSetup();
   $('prestList').innerHTML = D.prestations.length ? D.prestations.map(p => `
     <div class="prest"><div><b>${esc(p.nom)}</b><div class="muted">${esc(p.description || '')}</div>
-      <div class="grid3"><span>S · ${p.duree_s} min · <b>${euros(p.prix_s_cts)}</b></span><span>M · ${p.duree_m} min · <b>${euros(p.prix_m_cts)}</b></span><span>L · ${p.duree_l} min · <b>${euros(p.prix_l_cts)}</b></span></div></div>
-      <button class="btn ghost" data-edit="${p.id}" type="button">Modifier</button></div>`).join('') : '<p class="muted">Aucune prestation. Ajoute ta première formule.</p>';
+      <div class="grid3">${['s','m','l'].map(z => p['prix_' + z + '_cts'] != null ? `<span>${z.toUpperCase()} · ${p['duree_' + z]} min · <b>${prix(p['prix_' + z + '_cts'])}</b></span>` : `<span style="color:#C9BFB2">${z.toUpperCase()} · non proposé</span>`).join('')}</div></div>
+      <button class="btn ghost" data-edit="${p.id}" type="button">Modifier</button></div>`).join('') : '<p class="muted">Aucune prestation pour l\'instant. Tes clients ne peuvent pas encore réserver : ajoute ta première formule avec tes propres prix.</p>';
   $('prestList').onclick = (e) => { const b = e.target.closest('[data-edit]'); if (b) openPrest(D.prestations.find(p => p.id === b.dataset.edit)); };
   $('addPrest').onclick = () => openPrest(null);
 }
@@ -322,17 +341,35 @@ function openPrest(p) {
   $('pmTitle').textContent = p ? 'Modifier la prestation' : 'Nouvelle prestation';
   $('pmDel').hidden = !p;
   $('pmNom').value = p?.nom || ''; $('pmDesc').value = p?.description || '';
-  $('pmDs').value = p?.duree_s ?? 60; $('pmDm').value = p?.duree_m ?? 90; $('pmDl').value = p?.duree_l ?? 120;
-  $('pmPs').value = p ? p.prix_s_cts / 100 : 45; $('pmPm').value = p ? p.prix_m_cts / 100 : 55; $('pmPl').value = p ? p.prix_l_cts / 100 : 70;
+  $('pmErr').textContent = '';
+  ['s', 'm', 'l'].forEach(z => {
+    const on = !!p && p['prix_' + z + '_cts'] != null;
+    $('pmO' + z).checked = on;
+    $('pmD' + z).value = on ? p['duree_' + z] : '';
+    $('pmP' + z).value = on ? p['prix_' + z + '_cts'] / 100 : '';
+    $('pmD' + z).disabled = $('pmP' + z).disabled = !on;
+  });
   $('pmBg').classList.add('on'); $('pmNom').focus();
 }
 $('pmCancel').onclick = () => $('pmBg').classList.remove('on');
 $('pmBg').onclick = (e) => { if (e.target === $('pmBg')) $('pmBg').classList.remove('on'); };
+document.querySelectorAll('.sz').forEach(cb => cb.onchange = () => {
+  const z = cb.dataset.s; $('pmD' + z).disabled = $('pmP' + z).disabled = !cb.checked;
+  if (cb.checked) $('pmD' + z).focus(); else { $('pmD' + z).value = ''; $('pmP' + z).value = ''; }
+});
 $('pmForm').onsubmit = async (e) => {
   e.preventDefault();
-  const c = (id) => Math.round(parseFloat($(id).value) * 100);
-  const { error } = await sb.rpc('pelage_save_prestation', { p: { id: editing?.id || '', nom: $('pmNom').value.trim(), description: $('pmDesc').value.trim(), duree_s: +$('pmDs').value, duree_m: +$('pmDm').value, duree_l: +$('pmDl').value, prix_s_cts: c('pmPs'), prix_m_cts: c('pmPm'), prix_l_cts: c('pmPl') } });
-  if (error) return toast(error.message);
+  const body = { id: editing?.id || '', nom: $('pmNom').value.trim(), description: $('pmDesc').value.trim() };
+  let any = false;
+  for (const z of ['s', 'm', 'l']) {
+    if (!$('pmO' + z).checked) { body['duree_' + z] = ''; body['prix_' + z + '_cts'] = ''; continue; }
+    const d = parseInt($('pmD' + z).value, 10), pr = parseFloat(String($('pmP' + z).value).replace(',', '.'));
+    if (!(d > 0) || !(pr >= 0)) { $('pmErr').textContent = 'Taille ' + z.toUpperCase() + ' : indique la durée et le prix.'; return; }
+    body['duree_' + z] = d; body['prix_' + z + '_cts'] = Math.round(pr * 100); any = true;
+  }
+  if (!any) { $('pmErr').textContent = 'Coche au moins une taille de chien.'; return; }
+  const { error } = await sb.rpc('pelage_save_prestation', { p: body });
+  if (error) { $('pmErr').textContent = error.message; return; }
   $('pmBg').classList.remove('on'); toast('Prestation enregistrée'); await refresh(); tab('prestations');
 };
 $('pmDel').onclick = async () => {
