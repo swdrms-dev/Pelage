@@ -2,7 +2,7 @@
 
 **L'agenda des toiletteurs.** Chaque chien mérite toute ton attention, l'agenda c'est pour nous.
 
-Site de réservation en ligne pour salons de toilettage canin, avec carte France, dashboard toiletteur, dashboard admin, système de parrainage et connexion Google.
+Site de réservation en ligne pour salons de toilettage canin, avec carte France, dashboard toiletteur, dashboard admin et système de parrainage.
 
 ## 🚀 Démo en ligne
 
@@ -15,7 +15,7 @@ Site statique (HTML + JS + CSS, pas de build), pensé pour un hébergement simpl
 | Fichier            | Rôle                                                          |
 |--------------------|---------------------------------------------------------------|
 | `index.html`       | Recherche d'un toiletteur · carte France, géoloc, filtres     |
-| `connexion.html`   | Inscription/connexion email + Google OAuth, code parrainage   |
+| `connexion.html`   | Inscription/connexion par email, code parrainage   |
 | `pro.html`         | Dashboard toiletteur (agenda, clients, prestations, parrainage, abo) |
 | `admin.html`       | Dashboard admin plateforme (MRR, inscrits, courbe, top parrains) |
 | `cgu.html`         | CGU + CGV + mentions légales + RGPD + cookies                 |
@@ -36,28 +36,9 @@ Site statique (HTML + JS + CSS, pas de build), pensé pour un hébergement simpl
 3. **Branch** : `main` / `/ (root)` → **Save**
 4. Attendre 1 minute → l'URL `https://swdrms-dev.github.io/pelage/` s'affiche
 
-## 🔐 Configurer l'authentification Google
+## 🔐 Authentification
 
-### Dans Google Cloud Console
-
-1. [console.cloud.google.com](https://console.cloud.google.com) → nouveau projet "Pelage"
-2. **APIs & Services → Credentials → Create credentials → OAuth client ID**
-3. Type : **Web application**
-4. **Authorized redirect URIs** → ajouter :
-   ```
-   https://cncjihvrhkprqwbbyxst.supabase.co/auth/v1/callback
-   ```
-5. Noter **Client ID** et **Client Secret**
-
-### Dans Supabase
-
-6. [Dashboard Supabase](https://supabase.com/dashboard/project/cncjihvrhkprqwbbyxst) → **Authentication → Providers → Google** → Enable
-7. Coller Client ID + Client Secret → **Save**
-8. **Authentication → URL Configuration → Redirect URLs** → ajouter :
-   ```
-   https://swdrms-dev.github.io/pelage/**
-   https://swdrms-dev.github.io/pelage/connexion.html
-   ```
+Connexion par email et mot de passe (Supabase Auth). Dans Supabase → Authentication → URL Configuration, mettre **Site URL** = `https://swdrms-dev.github.io/Pelage/` pour que les liens de confirmation et de mot de passe oublié pointent vers le site.
 
 ## 💳 Configurer Stripe (quand prêt)
 
