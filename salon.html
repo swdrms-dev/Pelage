@@ -6,7 +6,7 @@
 <title>Pelage · Réserver</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=6">
+<link rel="stylesheet" href="base.css?v=7">
 <style>
 .hero{padding:26px 0 12px}
 .breadcrumb{color:#8A857D;font-size:13.5px;margin-bottom:10px}
@@ -181,7 +181,7 @@
   </div>
 </main>
 <script type="module">
-import { sb, toast, esc, headerCompte } from './shared.js?v=5';
+import { sb, toast, esc, headerCompte } from './shared.js?v=7';
 const $ = (id) => document.getElementById(id);
 
 const salonId = new URLSearchParams(location.search).get('id');
@@ -200,6 +200,14 @@ $('crumbNom').textContent = salon.nom;
 $('rSalon').textContent = salon.nom;
 if (salon.pelage) $('pelageBadge').hidden = false;
 if (salon.avis_moyenne) { $('avis').hidden = false; $('avis').textContent = `★ ${salon.avis_moyenne} (${salon.avis_nombre} avis)`; }
+if (salon.pelage) {
+  const a = document.createElement('a');
+  a.className = 'btn'; a.href = 'messages.html?salon=' + salon.id; a.textContent = '💬 Envoyer un message';
+  a.style.cssText = 'min-height:36px;padding:7px 16px;font-size:13.5px';
+  if (!user) a.href = 'connexion.html?after=' + encodeURIComponent('messages.html?salon=' + salon.id);
+  if (user && user.id === salon.owner_id) a.hidden = true;
+  document.querySelector('.salon-hd .meta').appendChild(a);
+}
 if (salon.tel) { $('telPill').hidden = false; $('telPill').innerHTML = `☎ <a href="tel:${esc(salon.tel.replace(/\s/g,''))}" style="color:inherit;text-decoration:none">${esc(salon.tel)}</a>`; }
 if (!salon.pelage) {
   document.querySelector('.layout > div').innerHTML = `<div class="step"><h2>Ce salon n'est pas encore sur Pelage</h2><p style="color:#5A524A">La réservation en ligne n'est pas encore disponible ici. Contacte-les directement par téléphone${salon.tel ? ` au <b>${esc(salon.tel)}</b>` : ''}, ou consulte d'autres toiletteurs sur Pelage.</p><a class="btn" href="index.html">Voir d'autres salons</a></div>`;

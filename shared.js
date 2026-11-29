@@ -32,7 +32,14 @@ export async function headerCompte(elId = 'compte') {
   if (!p) { el.innerHTML = '<a class="btn ghost" href="connexion.html">Se connecter</a>'; return null; }
   const dest = p.role === 'admin' ? 'admin.html' : p.role === 'toiletteur' ? 'pro.html' : 'compte.html';
   const nom = p.prenom || (p.email || '').split('@')[0];
-  el.innerHTML = `<a class="user-chip" href="${dest}"><span class="av">${esc((nom[0] || '?').toUpperCase())}</span>${esc(nom)}</a>`;
+  el.style.display = 'inline-flex'; el.style.gap = '14px'; el.style.alignItems = 'center';
+  el.innerHTML = `<a class="msg-link" href="messages.html">Messages<span class="badge-n" hidden></span></a><a class="user-chip" href="${dest}"><span class="av">${esc((nom[0] || '?').toUpperCase())}</span>${esc(nom)}</a>`;
+  const upd = async () => {
+    const { data } = await sb.rpc('pelage_non_lus');
+    const b = el.querySelector('.badge-n'); if (!b) return;
+    b.hidden = !data; b.textContent = data > 9 ? '9+' : data;
+  };
+  upd(); setInterval(() => { if (!document.hidden) upd(); }, 30000);
   return p;
 }
 export async function logout() { await sb.auth.signOut(); location.href = 'index.html'; }

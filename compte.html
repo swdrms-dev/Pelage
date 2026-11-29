@@ -6,7 +6,7 @@
 <title>Pelage · Mon compte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=6">
+<link rel="stylesheet" href="base.css?v=7">
 <style>
 .hd{padding:26px 0 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end}
 .hd h1{font-size:28px}
@@ -42,7 +42,7 @@
   </div>
 </main>
 <script type="module">
-import { sb, toast, esc, euros, headerCompte, logout } from './shared.js?v=5';
+import { sb, toast, esc, euros, headerCompte, logout } from './shared.js?v=7';
 const $ = (id) => document.getElementById(id);
 $('logout').onclick = logout;
 const me = await headerCompte();

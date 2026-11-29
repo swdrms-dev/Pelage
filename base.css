@@ -32,3 +32,5 @@ label{font-size:13px;font-weight:600;color:#6E655B;display:block;margin-bottom:4
 .skeleton{background:linear-gradient(90deg,#F1E8DC 0%,#F8F2E8 50%,#F1E8DC 100%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;color:transparent!important}
 @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media(max-width:700px){.hwrap{padding:10px 16px}.navlinks{gap:10px}.wrap{padding:0 16px}}
+.msg-link{position:relative;text-decoration:none;color:#2E2A26;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.badge-n{background:#8A4B2E;color:#FFFFFF;border-radius:999px;font:700 11px Inter,sans-serif;min-width:18px;height:18px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center}

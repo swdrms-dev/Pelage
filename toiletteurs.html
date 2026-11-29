@@ -321,7 +321,7 @@ function fixCtas() {
 }
 root.addEventListener('dc:render', fixCtas);
 mount(root, document.getElementById('dc').innerHTML, Component, { accent: '#4F6E55' });
-import('./shared.js?v=5').then(({ sb }) => sb.auth.getSession()).then(({ data }) => { logged = !!data.session; fixCtas(); }).catch(() => {});
+import('./shared.js?v=7').then(({ sb }) => sb.auth.getSession()).then(({ data }) => { logged = !!data.session; fixCtas(); }).catch(() => {});
 </script>
 </body>
 </html>
