@@ -124,14 +124,14 @@
   </section>
 </main>
 <script type="module">
-import { sb, toast, esc, CSS, LOGO_SVG } from './shared.js';
+import { sb, sbp, toast, esc, CSS, LOGO_SVG } from './shared.js';
 document.getElementById('base').textContent = CSS;
 document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage · Pro</span>';
 const $ = (id) => document.getElementById(id);
 
 const { data: { user } } = await sb.auth.getUser();
 if (!user) { location.href = 'connexion.html'; throw 0; }
-const { data: profile } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+const { data: profile } = await sbp.from('profiles').select('*').eq('id', user.id).maybeSingle();
 $('hi').textContent = profile?.prenom ? 'Salon de ' + profile.prenom : 'Mon salon Pelage';
 $('ref-code').textContent = profile?.code_parrainage || '—';
 $('status').innerHTML = `Code de parrainage <b>${profile?.code_parrainage || '—'}</b> · <a href="#parrainage" onclick="document.querySelector('[data-tab=parrainage]').click()">partager</a>`;
@@ -143,13 +143,13 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 });
 
 // KPIs basiques (si salon associé)
-const { data: salon } = await sb.from('salons').select('*').eq('owner_id', user.id).maybeSingle();
+const { data: salon } = await sbp.from('salons').select('*').eq('owner_id', user.id).maybeSingle();
 if (salon) {
-  const { count: nRes } = await sb.from('reservations').select('id', { count: 'exact', head: true }).eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 7 * 86400000).toISOString());
+  const { count: nRes } = await sbp.from('reservations').select('id', { count: 'exact', head: true }).eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 7 * 86400000).toISOString());
   $('k-sem').textContent = nRes || 0;
-  const { data: avgM } = await sb.from('reservations').select('prix_cts.sum()').eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 30 * 86400000).toISOString());
+  const { data: avgM } = await sbp.from('reservations').select('prix_cts.sum()').eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 30 * 86400000).toISOString());
   $('k-rev').textContent = ((avgM?.[0]?.sum || 0) / 100).toFixed(0) + ' €';
-  const { count: nCli } = await sb.from('reservations').select('client_id', { count: 'exact', head: true }).eq('salon_id', salon.id);
+  const { count: nCli } = await sbp.from('reservations').select('client_id', { count: 'exact', head: true }).eq('salon_id', salon.id);
   $('k-cli').textContent = nCli || 0;
   $('k-note').textContent = salon.avis_moyenne ? salon.avis_moyenne + ' ★' : '—';
 }
@@ -163,7 +163,7 @@ if (profile?.code_parrainage) {
   $('s-wa').href = `https://wa.me/?text=${msg}`;
   $('copyCode').onclick = () => { navigator.clipboard.writeText(profile.code_parrainage); toast('Code copié !'); };
 
-  const { data: fils } = await sb.from('profiles').select('id,prenom,nom,cree_le,role').eq('parraine_par', profile.id);
+  const { data: fils } = await sbp.from('profiles').select('id,prenom,nom,cree_le,role').eq('parraine_par', profile.id);
   const nF = fils?.length || 0;
   const nAct = fils?.filter(f => f.role === 'toiletteur').length || 0;
   $('r-tot').textContent = nF;
@@ -173,7 +173,7 @@ if (profile?.code_parrainage) {
 }
 
 // Abonnement
-const { data: abo } = await sb.from('abonnements').select('*').eq('salon_id', salon?.id).maybeSingle();
+const { data: abo } = await sbp.from('abonnements').select('*').eq('salon_id', salon?.id).maybeSingle();
 $('abo').innerHTML = abo ? `
   <p style="font-size:15px">Plan <b>${abo.plan}</b> · Statut <b style="color:${abo.statut === 'active' ? '#4F6E55' : '#8A4B2E'}">${abo.statut}</b></p>
   ${abo.essai_jusqu_au ? `<p style="color:#6E655B">Essai gratuit jusqu'au ${new Date(abo.essai_jusqu_au).toLocaleDateString('fr-FR')}</p>` : ''}

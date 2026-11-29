@@ -111,7 +111,7 @@
   </div>
 </main>
 <script type="module">
-import { sb, toast, CSS, LOGO_SVG } from './shared.js';
+import { sb, sbp, toast, CSS, LOGO_SVG } from './shared.js';
 document.getElementById('base').textContent = CSS;
 document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage · Admin</span>';
 const $ = (id) => document.getElementById(id);
@@ -120,7 +120,7 @@ let days = 30;
 
 const { data: { user } } = await sb.auth.getUser();
 if (!user) { location.href = 'connexion.html'; throw 0; }
-const { data: profile } = await sb.from('profiles').select('role,prenom').eq('id', user.id).maybeSingle();
+const { data: profile } = await sbp.from('profiles').select('role,prenom').eq('id', user.id).maybeSingle();
 if (!profile || profile.role !== 'admin') {
   // mode démo si pas encore admin : on affiche quand même les chiffres publics
   $('hello').textContent = 'Mode démo (connecte-toi en tant qu\'admin pour tout voir)';
@@ -137,11 +137,11 @@ async function load() {
 
   // KPIs
   const [t, p, r, pPrev, rPrev] = await Promise.all([
-    sb.from('salons').select('id', { count: 'exact', head: true }),
-    sb.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true),
-    sb.from('salons').select('id', { count: 'exact', head: true }).gte('cree_le', since),
-    sb.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true).lt('cree_le', since).gte('cree_le', prevSince),
-    sb.from('salons').select('id', { count: 'exact', head: true }).lt('cree_le', since).gte('cree_le', prevSince),
+    sbp.from('salons').select('id', { count: 'exact', head: true }),
+    sbp.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true),
+    sbp.from('salons').select('id', { count: 'exact', head: true }).gte('cree_le', since),
+    sbp.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true).lt('cree_le', since).gte('cree_le', prevSince),
+    sbp.from('salons').select('id', { count: 'exact', head: true }).lt('cree_le', since).gte('cree_le', prevSince),
   ]);
   const mrr = (p.count || 0) * PRICE_CTS;
   $('mrr').textContent = (mrr / 100).toLocaleString('fr-FR', { minimumFractionDigits: 0 }) + ' €';
@@ -151,7 +151,7 @@ async function load() {
   $('total').textContent = t.count || 0;
   $('totalDelta').textContent = '+' + (r.count || 0) + ' sur ' + days + ' j';
   // Réservations (fictif sur schéma pas encore peuplé — sinon depuis table reservations)
-  const { count: nRes } = await sb.from('reservations').select('id', { count: 'exact', head: true }).gte('cree_le', since);
+  const { count: nRes } = await sbp.from('reservations').select('id', { count: 'exact', head: true }).gte('cree_le', since);
   $('resas').textContent = nRes || 0;
   $('resasDelta').textContent = nRes ? '+' + nRes + ' en ' + days + ' j' : 'aucune encore';
   const conv = t.count ? (100 * p.count / t.count) : 0;
@@ -159,12 +159,12 @@ async function load() {
   $('convSub').textContent = 'salons inscrits → payants';
 
   // Graph croissance
-  const { data: growth } = await sb.from('salons').select('cree_le,pelage').gte('cree_le', new Date(Date.now() - days * 86400000).toISOString()).order('cree_le');
+  const { data: growth } = await sbp.from('salons').select('cree_le,pelage').gte('cree_le', new Date(Date.now() - days * 86400000).toISOString()).order('cree_le');
   drawChart(growth || []);
   $('chartSub').textContent = days + ' derniers jours';
 
   // Derniers inscrits
-  const { data: last } = await sb.from('salons').select('nom,ville,cp,tel,pelage,cree_le').order('cree_le', { ascending: false }).limit(8);
+  const { data: last } = await sbp.from('salons').select('nom,ville,cp,tel,pelage,cree_le').order('cree_le', { ascending: false }).limit(8);
   $('lastRows').innerHTML = (last || []).map(s => `
     <tr>
       <td><b>${s.nom}</b></td>
@@ -175,7 +175,7 @@ async function load() {
     </tr>`).join('');
 
   // Feed
-  const { data: ev } = await sb.from('events').select('*').order('cree_le', { ascending: false }).limit(20);
+  const { data: ev } = await sbp.from('events').select('*').order('cree_le', { ascending: false }).limit(20);
   $('feed').innerHTML = (ev || []).length ? ev.map(e => `
     <div class="ev"><span class="dot ${e.type.includes('resa') ? 'b' : e.type.includes('canc') ? 'c' : ''}"></span>
       <span>${labelEvent(e)}</span>
@@ -183,7 +183,7 @@ async function load() {
     </div>`).join('') : '<p style="color:#8A857D;font-size:13px">Pas d\'activité récente.</p>';
 
   // Top villes
-  const { data: villes } = await sb.rpc('top_villes').select ? { data: null } : await sb.from('salons').select('ville, cree_le');
+  const { data: villes } = await sbp.rpc('top_villes').select ? { data: null } : await sbp.from('salons').select('ville, cree_le');
   const byV = {};
   (villes || []).forEach(s => { byV[s.ville] = (byV[s.ville] || 0) + 1; });
   const top = Object.entries(byV).sort((a, b) => b[1] - a[1]).slice(0, 8);
@@ -191,7 +191,7 @@ async function load() {
   $('topVilles').innerHTML = top.map(([v, n]) => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:3px"><b>${v}</b><span style="color:#8A857D">${n} salons</span></div><div style="height:6px;background:#F1E8DC;border-radius:999px;overflow:hidden"><div style="height:100%;width:${100 * n / maxV}%;background:#4F6E55"></div></div></div>`).join('') || '<p style="color:#8A857D">—</p>';
 
   // Top parrains
-  const { data: parr } = await sb.from('parrainages').select('parrain_id, utilise_le, parrain:parrain_id(prenom,nom,code_parrainage)').not('utilise_le', 'is', null);
+  const { data: parr } = await sbp.from('parrainages').select('parrain_id, utilise_le, parrain:parrain_id(prenom,nom,code_parrainage)').not('utilise_le', 'is', null);
   const byP = {};
   (parr || []).forEach(p => {
     const k = p.parrain?.code_parrainage || p.parrain_id;
@@ -245,8 +245,8 @@ function drawChart(data) {
 window.addEventListener('resize', load);
 load();
 // Realtime : rafraîchit sur ajout de salon
-sb.channel('salons').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'salons' }, () => load()).subscribe();
-sb.channel('events').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'events' }, () => load()).subscribe();
+sbp.channel('salons').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'salons' }, () => load()).subscribe();
+sbp.channel('events').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'events' }, () => load()).subscribe();
 </script>
 </body>
 </html>

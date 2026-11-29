@@ -146,7 +146,7 @@ async function rechercher() {
   if (!origin) { toast('Choisis un lieu d\'abord'); return; }
   radius = +$('rad').value;
   const latD = radius / 111, lngD = radius / (111 * Math.cos(origin.lat * Math.PI / 180));
-  let q = sb.from('salons_publics')
+  let q = sb.from('pelage_salons')
     .select('*')
     .gte('latitude', origin.lat - latD).lte('latitude', origin.lat + latD)
     .gte('longitude', origin.lng - lngD).lte('longitude', origin.lng + lngD);

@@ -2,7 +2,12 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 export const SUPA_URL = 'https://cncjihvrhkprqwbbyxst.supabase.co';
 export const SUPA_KEY = 'sb_publishable_jzmmlSZU0-2JFxh299FJdw_VdzCAaJ3';
+// Client principal (schéma public) — utilisé par la recherche publique
 export const sb = createClient(SUPA_URL, SUPA_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+});
+// Client sur le schéma pelage (admin, pro, écritures authentifiées)
+export const sbp = createClient(SUPA_URL, SUPA_KEY, {
   db: { schema: 'pelage' },
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
 });
