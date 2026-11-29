@@ -6,181 +6,373 @@
 <title>Pelage · Mon salon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style id="base"></style>
+<link rel="stylesheet" href="base.css?v=5">
 <style>
-.hd{padding:24px 0 8px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.hd h1{font-size:26px}
-.hd p{color:#6E655B;margin:6px 0 0;font-size:14px}
-.tabs{display:flex;gap:6px;padding:5px;background:#F1E8DC;border-radius:999px;margin:18px 0 20px;overflow-x:auto}
+.hd{padding:26px 0 6px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.hd h1{font-size:28px}
+.hd p{color:#6E655B;margin:6px 0 0;font-size:14.5px}
+.trial{background:#EEF3EE;border:1px solid #D7E2D8;color:#3E5C44;border-radius:14px;padding:12px 16px;font-size:14px;margin:14px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trial b{color:#2E2A26}
+.tabs{display:flex;gap:4px;padding:5px;background:#F1E8DC;border-radius:999px;margin:18px 0 20px;overflow-x:auto;scrollbar-width:none}
 .tabs button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font:600 14px Inter,sans-serif;color:#2E2A26;cursor:pointer;white-space:nowrap}
 .tabs button.on{background:#2E2A26;color:#FAF6F0}
-.pane{display:none}.pane.on{display:block}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}
-.kpi{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:16px;padding:14px 16px}
-.kpi .l{font-size:12px;color:#6E655B;font-weight:600;text-transform:uppercase}
-.kpi .v{font:800 26px Nunito;margin-top:4px}
+.pane{display:none;padding-bottom:40px}.pane.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:18px;padding:16px 18px}
+.kpi .l{font-size:12px;color:#6E655B;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.kpi .v{font:800 28px/1.15 Nunito,sans-serif;margin-top:6px;color:#2E2A26}
+.kpi.green{background:#4F6E55;border-color:#4F6E55}.kpi.green .l{color:rgba(250,246,240,.8)}.kpi.green .v{color:#FAF6F0}
 .block{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:20px;margin-bottom:16px}
-.block h2{font:800 17px Nunito;margin:0 0 12px}
-/* Parrainage */
-.ref-card{background:linear-gradient(135deg,#4F6E55 0%,#3E5C44 100%);color:#FAF6F0;border-radius:24px;padding:28px 26px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;position:relative;overflow:hidden;margin-bottom:18px}
-.ref-card::before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:rgba(255,255,255,.06);border-radius:999px}
-.ref-card::after{content:"";position:absolute;right:50px;bottom:-40px;width:100px;height:100px;background:rgba(255,255,255,.08);border-radius:999px}
-.ref-card h2{font:800 22px Nunito;margin:0 0 6px}
-.ref-card p{opacity:.9;font-size:14.5px;line-height:1.5;margin:0 0 16px}
-.ref-code{background:rgba(255,255,255,.14);border:1.5px dashed rgba(255,255,255,.4);border-radius:18px;padding:18px;text-align:center;position:relative;z-index:1}
-.ref-code .lbl{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px}
-.ref-code .code{font:900 32px/1 Nunito;letter-spacing:4px}
-.ref-code .copy{margin-top:12px;background:#FAF6F0;color:#2E2A26;border:0;border-radius:999px;padding:9px 20px;font:600 13px Inter;cursor:pointer}
-.ref-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#F6F1EA;border-radius:16px;padding:14px;margin-top:14px}
-.ref-stats > div{text-align:center}
-.ref-stats .v{font:800 22px Nunito;color:#4F6E55}
-.ref-stats .l{font-size:11px;color:#6E655B;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
-.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.share a{background:#FFFFFF;color:#2E2A26;border:1.5px solid #E8DFD2;padding:8px 14px;border-radius:999px;text-decoration:none;font:600 13px Inter;display:inline-flex;align-items:center;gap:6px}
-.share a:hover{background:#F6F1EA}
-.fils{display:flex;flex-direction:column;gap:2px}
-.fils .f{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #F1E8DC;font-size:14px}
-.fils .f:last-child{border-bottom:0}
-.fils .av{width:36px;height:36px;border-radius:999px;background:#F1E8DC;display:flex;align-items:center;justify-content:center;font:800 13px Nunito;color:#4F6E55}
-.fils .tag{margin-left:auto;font-size:12px;color:#8A857D}
-.fils .tag.on{color:#4F6E55;font-weight:600}
-@media(max-width:700px){.ref-card{grid-template-columns:1fr}}
+.block h2{font:800 18px Nunito,sans-serif;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:#6E655B;font-size:14px}
+.rdv{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #F1E8DC}
+.rdv:last-child{border-bottom:0}
+.rdv .h{font:800 18px Nunito,sans-serif;color:#4F6E55}
+.rdv .h small{display:block;font:600 11.5px Inter,sans-serif;color:#8A857D;text-transform:uppercase}
+.rdv b{font:800 15px Nunito,sans-serif}
+.rdv .d{color:#6E655B;font-size:13.5px}
+.rdv .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rdv .acts button{border:1.5px solid #E8DFD2;background:#FFFFFF;border-radius:999px;padding:6px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;color:#2E2A26}
+.rdv .acts button:hover{background:#F6F1EA}
+.st{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.st.confirmee{background:#EEF3EE;color:#4F6E55}.st.terminee{background:#F1E8DC;color:#5A524A}.st.annulee,.st.no_show{background:#FBF1EA;color:#8A4B2E}
+.weeknav{display:flex;gap:8px;align-items:center}
+.weeknav button{border:1.5px solid #E8DFD2;background:#FFFFFF;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:16px}
+.dayhead{font:800 14px Nunito,sans-serif;color:#2E2A26;margin:16px 0 4px;text-transform:capitalize;display:flex;gap:8px;align-items:center}
+.dayhead span{font:600 12px Inter,sans-serif;color:#8A857D}
+.prest{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid #F1E8DC;align-items:center}
+.prest:last-child{border-bottom:0}
+.prest b{font:800 16px Nunito,sans-serif}
+.prest .grid3{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:#5A524A}
+.prest .grid3 span b{font:700 13px Inter,sans-serif;color:#4F6E55}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.tbl3{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;align-items:center}
+.tbl3 .hd3{font-size:12px;font-weight:600;color:#6E655B;text-transform:uppercase}
+.tbl3 .tl{font:800 15px Nunito,sans-serif;color:#4F6E55}
+.modal-bg{position:fixed;inset:0;background:rgba(46,42,38,.45);display:none;align-items:center;justify-content:center;z-index:3000;padding:16px}
+.modal-bg.on{display:flex}
+.modal{background:#FAF6F0;border-radius:22px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h3{font:800 20px Nunito,sans-serif;margin:0 0 16px}
+.suggs{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:12px;margin-top:4px;max-height:220px;overflow-y:auto}
+.suggs div{padding:10px 14px;cursor:pointer;font-size:14px;border-bottom:1px solid #F1E8DC}
+.suggs div:hover{background:#F6F1EA}
+.ref-card{background:linear-gradient(135deg,#4F6E55 0%,#3E5C44 100%);color:#FAF6F0;border-radius:24px;padding:28px 26px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-bottom:16px}
+.ref-card h2{font:800 22px Nunito,sans-serif;margin:0 0 8px;color:#FAF6F0}
+.ref-card p{opacity:.92;font-size:14.5px;line-height:1.55;margin:0 0 16px}
+.ref-code{background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.45);border-radius:18px;padding:18px;text-align:center}
+.ref-code .lbl{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px}
+.ref-code .code{font:800 32px/1 Nunito,sans-serif;letter-spacing:4px}
+.ref-code button{margin-top:12px;background:#FAF6F0;color:#2E2A26;border:0;border-radius:999px;padding:9px 18px;font:600 13px Inter,sans-serif;cursor:pointer}
+.share{display:flex;gap:8px;flex-wrap:wrap}
+.share a{background:#FAF6F0;color:#2E2A26;padding:8px 14px;border-radius:999px;text-decoration:none;font:600 13px Inter,sans-serif}
+.onboard{max-width:620px;margin:30px auto 60px}
+.onboard h1{margin-bottom:8px}
+@media(max-width:700px){.ref-card,.form-grid{grid-template-columns:1fr}.rdv{grid-template-columns:56px 1fr}.rdv .acts{grid-column:1/-1;justify-content:flex-start}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="hwrap">
-    <a class="logo" href="index.html" id="logo"></a>
-    <nav class="navlinks">
-      <a href="index.html">Site public</a>
-      <button class="btn ghost" id="logout">Déconnexion</button>
-    </nav>
+<header class="topbar"><div class="hwrap">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#4F6E55"/><g fill="#FAF6F0"><ellipse cx="17" cy="21" rx="6" ry="5"/><circle cx="10.5" cy="14" r="2.4"/><circle cx="14.5" cy="10.5" r="2.4"/><circle cx="19.5" cy="10.5" r="2.4"/><circle cx="23.5" cy="14" r="2.4"/></g></svg><span>Pelage <span style="font-weight:600;color:#6E655B;font-size:15px">Pro</span></span></a>
+  <nav class="navlinks"><a href="#" id="voirPage" hidden>Ma page publique</a><span id="compte"></span><button class="btn ghost" id="logout" type="button">Déconnexion</button></nav>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="hd"><div><h1><span class="skeleton">Chargement du salon</span></h1></div></div>
+</main>
+
+<!-- Onboarding : créer son salon -->
+<template id="tplOnboard">
+  <div class="onboard">
+    <h1>Bienvenue sur Pelage ✂️</h1>
+    <p class="muted" style="font-size:16px;margin:0 0 20px">Crée ton salon en 1 minute. Tu commences avec <b id="obJours">30 jours</b> gratuits, sans carte bancaire.</p>
+    <form class="block" id="obForm">
+      <div class="form-grid">
+        <div class="full"><label for="obNom">Nom du salon</label><input id="obNom" required placeholder="Ex. Toutou Tounet"></div>
+        <div class="full" style="position:relative"><label for="obAdr">Adresse</label><input id="obAdr" required placeholder="Commence à taper l'adresse…" autocomplete="off"><div class="suggs" id="obSuggs" hidden></div></div>
+        <div><label for="obTel">Téléphone</label><input id="obTel" placeholder="06 12 34 56 78"></div>
+        <div><label for="obVille">Ville</label><input id="obVille" readonly placeholder="Rempli automatiquement"></div>
+        <div class="full"><label for="obDesc">Présentation (optionnel)</label><textarea id="obDesc" rows="3" placeholder="Ton salon en deux phrases"></textarea></div>
+      </div>
+      <button class="btn" style="margin-top:16px;width:100%;min-height:48px" type="submit">Créer mon salon</button>
+    </form>
   </div>
-</header>
-<main class="wrap">
+</template>
+
+<!-- Dashboard -->
+<template id="tplDash">
   <div class="hd">
-    <div><h1 id="hi">Mon salon Pelage</h1><p id="status">Chargement…</p></div>
-    <a class="btn" href="#parrainage" onclick="document.querySelector('[data-tab=parrainage]').click()">🎁 Parrainer un toiletteur</a>
+    <div><h1 id="hNom"></h1><p id="hAdr"></p></div>
+    <a class="btn" href="#" data-goto="parrainage">🎁 Parrainer un toiletteur</a>
   </div>
-  <div class="tabs">
+  <div class="trial" id="trial" hidden></div>
+  <div class="tabs" id="tabs">
     <button class="on" data-tab="accueil">Accueil</button>
     <button data-tab="agenda">Agenda</button>
-    <button data-tab="clients">Clients</button>
     <button data-tab="prestations">Prestations</button>
     <button data-tab="parrainage">Parrainage</button>
-    <button data-tab="abo">Abonnement</button>
+    <button data-tab="salon">Mon salon</button>
   </div>
 
   <section class="pane on" id="p-accueil">
     <div class="kpis">
-      <div class="kpi"><div class="l">RDV cette semaine</div><div class="v" id="k-sem">—</div></div>
-      <div class="kpi"><div class="l">Revenus du mois</div><div class="v" id="k-rev">—</div></div>
-      <div class="kpi"><div class="l">Clients fidèles</div><div class="v" id="k-cli">—</div></div>
-      <div class="kpi"><div class="l">Note moyenne</div><div class="v" id="k-note">—</div></div>
+      <div class="kpi green"><div class="l">RDV cette semaine</div><div class="v" id="kSem">0</div></div>
+      <div class="kpi"><div class="l">Chiffre du mois</div><div class="v" id="kRev">0 €</div></div>
+      <div class="kpi"><div class="l">Clients</div><div class="v" id="kCli">0</div></div>
+      <div class="kpi"><div class="l">Note moyenne</div><div class="v" id="kNote">—</div></div>
     </div>
+    <div class="block"><h2>Prochains rendez-vous <a href="#" data-goto="agenda" style="font:600 13px Inter">Voir l'agenda →</a></h2><div id="next"></div></div>
+  </section>
+
+  <section class="pane" id="p-agenda">
     <div class="block">
-      <h2>Mes 3 prochains RDV</h2>
-      <div id="next" style="color:#6E655B">Aucun rendez-vous pour le moment.</div>
+      <h2><span id="wkLabel">Semaine</span><span class="weeknav"><button id="wkPrev" type="button" aria-label="Semaine précédente">‹</button><button id="wkToday" type="button" style="width:auto;padding:0 14px;font:600 13px Inter">Aujourd'hui</button><button id="wkNext" type="button" aria-label="Semaine suivante">›</button></span></h2>
+      <div id="agenda"></div>
     </div>
   </section>
 
-  <section class="pane" id="p-agenda"><div class="block"><h2>Agenda</h2><p style="color:#6E655B">Vue semaine, drag-and-drop, synchro Google Calendar à venir.</p></div></section>
-  <section class="pane" id="p-clients"><div class="block"><h2>Clients et chiens</h2><p style="color:#6E655B">Fiche par chien avec race, taille, allergies.</p></div></section>
-  <section class="pane" id="p-prestations"><div class="block"><h2>Mes prestations</h2><div id="prestList"></div></div></section>
+  <section class="pane" id="p-prestations">
+    <div class="block">
+      <h2>Mes prestations <button class="btn" id="addPrest" type="button">+ Ajouter</button></h2>
+      <p class="muted" style="margin-top:-4px">Durée et prix par taille de chien : S (&lt; 10 kg), M (10–25 kg), L (&gt; 25 kg).</p>
+      <div id="prestList"></div>
+    </div>
+  </section>
 
   <section class="pane" id="p-parrainage">
     <div class="ref-card">
       <div>
-        <h2>Gagne 1 mois offert à chaque toiletteur parrainé</h2>
-        <p>Parraine un collègue toiletteur : il obtient <b>60 jours gratuits</b> au lieu de 30, et tu reçois <b>1 mois d'abonnement offert</b> dès son inscription validée.</p>
-        <div class="share">
-          <a href="#" id="s-sms">📱 Envoyer par SMS</a>
-          <a href="#" id="s-mail">✉️ Envoyer par email</a>
-          <a href="#" id="s-wa">💬 WhatsApp</a>
-        </div>
+        <h2>1 mois offert par toiletteur parrainé</h2>
+        <p>Ton collègue obtient <b>60 jours gratuits</b> au lieu de 30. Toi, tu gagnes <b>1 mois d'abonnement offert</b> dès qu'il passe à l'abonnement payant.</p>
+        <div class="share"><a href="#" id="sSms">📱 SMS</a><a href="#" id="sMail">✉️ Email</a><a href="#" id="sWa" target="_blank" rel="noopener">💬 WhatsApp</a></div>
       </div>
-      <div class="ref-code">
-        <div class="lbl">Ton code à partager</div>
-        <div class="code" id="ref-code">—</div>
-        <button class="copy" id="copyCode">📋 Copier le code</button>
-      </div>
+      <div class="ref-code"><div class="lbl">Ton code</div><div class="code" id="refCode">—</div><button id="copyCode" type="button">Copier le lien d'invitation</button></div>
     </div>
-    <div class="ref-stats">
-      <div><div class="v" id="r-tot">—</div><div class="l">Filleuls</div></div>
-      <div><div class="v" id="r-act">—</div><div class="l">Inscrits</div></div>
-      <div><div class="v" id="r-gift">—</div><div class="l">Jours gagnés</div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Filleuls</div><div class="v" id="rTot">0</div></div>
+      <div class="kpi"><div class="l">Toiletteurs inscrits</div><div class="v" id="rAct">0</div></div>
+      <div class="kpi"><div class="l">Jours gagnés</div><div class="v" id="rGift">0</div></div>
     </div>
-    <div class="block" style="margin-top:14px">
-      <h2>Mes filleuls</h2>
-      <div class="fils" id="fils">Aucun filleul pour l'instant. Partage ton code !</div>
-    </div>
+    <div class="block"><h2>Mes filleuls</h2><div id="fils"></div></div>
   </section>
 
-  <section class="pane" id="p-abo">
-    <div class="block">
-      <h2>Mon abonnement</h2>
-      <div id="abo">Chargement…</div>
-    </div>
+  <section class="pane" id="p-salon">
+    <form class="block" id="salonForm">
+      <h2>Infos du salon</h2>
+      <div class="form-grid">
+        <div class="full"><label for="sNom">Nom</label><input id="sNom" required></div>
+        <div><label for="sTel">Téléphone</label><input id="sTel"></div>
+        <div><label>Adresse</label><input id="sAdr" readonly></div>
+        <div class="full"><label for="sDesc">Présentation</label><textarea id="sDesc" rows="3"></textarea></div>
+      </div>
+      <button class="btn" style="margin-top:14px" type="submit">Enregistrer</button>
+    </form>
   </section>
-</main>
+</template>
+
+<!-- Modale prestation -->
+<div class="modal-bg" id="pmBg">
+  <form class="modal" id="pmForm">
+    <h3 id="pmTitle">Nouvelle prestation</h3>
+    <div class="form-grid" style="margin-bottom:14px">
+      <div class="full"><label for="pmNom">Nom</label><input id="pmNom" required placeholder="Ex. Toilettage complet"></div>
+      <div class="full"><label for="pmDesc">Description</label><input id="pmDesc" placeholder="Bain, coupe, griffes…"></div>
+    </div>
+    <div class="tbl3">
+      <span></span><span class="hd3">Durée (min)</span><span class="hd3">Prix (€)</span>
+      <span class="tl">S</span><input type="number" min="10" step="5" id="pmDs" required><input type="number" min="0" step="1" id="pmPs" required>
+      <span class="tl">M</span><input type="number" min="10" step="5" id="pmDm" required><input type="number" min="0" step="1" id="pmPm" required>
+      <span class="tl">L</span><input type="number" min="10" step="5" id="pmDl" required><input type="number" min="0" step="1" id="pmPl" required>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:space-between;margin-top:20px;flex-wrap:wrap">
+      <button class="btn danger" type="button" id="pmDel" hidden>Supprimer</button>
+      <span style="display:flex;gap:8px;margin-left:auto"><button class="btn ghost" type="button" id="pmCancel">Annuler</button><button class="btn" type="submit">Enregistrer</button></span>
+    </div>
+  </form>
+</div>
+
 <script type="module">
-import { sb, sbp, toast, esc, CSS, LOGO_SVG } from './shared.js';
-document.getElementById('base').textContent = CSS;
-document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage · Pro</span>';
+import { sb, toast, esc, euros, headerCompte, logout } from './shared.js?v=5';
 const $ = (id) => document.getElementById(id);
+$('logout').onclick = logout;
 
-const { data: { user } } = await sb.auth.getUser();
-if (!user) { location.href = 'connexion.html'; throw 0; }
-const { data: profile } = await sbp.from('profiles').select('*').eq('id', user.id).maybeSingle();
-$('hi').textContent = profile?.prenom ? 'Salon de ' + profile.prenom : 'Mon salon Pelage';
-$('ref-code').textContent = profile?.code_parrainage || '—';
-$('status').innerHTML = `Code de parrainage <b>${profile?.code_parrainage || '—'}</b> · <a href="#parrainage" onclick="document.querySelector('[data-tab=parrainage]').click()">partager</a>`;
+const me = await headerCompte();
+if (!me) { location.href = 'connexion.html?after=' + encodeURIComponent(location.pathname); throw 0; }
 
-$('logout').onclick = async () => { await sb.auth.signOut(); location.href = 'index.html'; };
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab));
-});
-
-// KPIs basiques (si salon associé)
-const { data: salon } = await sbp.from('salons').select('*').eq('owner_id', user.id).maybeSingle();
-if (salon) {
-  const { count: nRes } = await sbp.from('reservations').select('id', { count: 'exact', head: true }).eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 7 * 86400000).toISOString());
-  $('k-sem').textContent = nRes || 0;
-  const { data: avgM } = await sbp.from('reservations').select('prix_cts.sum()').eq('salon_id', salon.id).gte('debut', new Date(Date.now() - 30 * 86400000).toISOString());
-  $('k-rev').textContent = ((avgM?.[0]?.sum || 0) / 100).toFixed(0) + ' €';
-  const { count: nCli } = await sbp.from('reservations').select('client_id', { count: 'exact', head: true }).eq('salon_id', salon.id);
-  $('k-cli').textContent = nCli || 0;
-  $('k-note').textContent = salon.avis_moyenne ? salon.avis_moyenne + ' ★' : '—';
+let D = null;
+async function loadDash() {
+  const { data, error } = await sb.rpc('pelage_pro_dashboard');
+  if (error) { $('app').innerHTML = `<div class="block" style="margin-top:30px">Erreur de chargement : ${esc(error.message)}</div>`; throw error; }
+  D = data;
+  if (!D.salon) return renderOnboard();
+  renderDash();
 }
+
+// ---------- Onboarding ----------
+function renderOnboard() {
+  $('app').innerHTML = $('tplOnboard').innerHTML;
+  if (me.parraine_par) $('obJours').textContent = '60 jours';
+  let place = null, t;
+  $('obAdr').oninput = (e) => {
+    clearTimeout(t); place = null; $('obVille').value = '';
+    const v = e.target.value.trim(); if (v.length < 4) { $('obSuggs').hidden = true; return; }
+    t = setTimeout(async () => {
+      const r = await fetch('https://api-adresse.data.gouv.fr/search/?limit=5&type=housenumber&q=' + encodeURIComponent(v)).then(r => r.json()).catch(() => ({ features: [] }));
+      $('obSuggs').innerHTML = r.features.map((f, i) => `<div data-i="${i}">${esc(f.properties.label)}</div>`).join('') || '<div>Aucune adresse trouvée</div>';
+      $('obSuggs').hidden = false;
+      $('obSuggs').onclick = (ev) => {
+        const d = ev.target.closest('[data-i]'); if (!d) return;
+        const f = r.features[+d.dataset.i];
+        place = { adresse: f.properties.name, cp: f.properties.postcode, ville: f.properties.city, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] };
+        $('obAdr').value = f.properties.label; $('obVille').value = place.cp + ' ' + place.ville; $('obSuggs').hidden = true;
+      };
+    }, 250);
+  };
+  $('obForm').onsubmit = async (e) => {
+    e.preventDefault();
+    if (!place) return toast("Choisis l'adresse dans la liste");
+    const { error } = await sb.rpc('pelage_create_salon', { p_nom: $('obNom').value.trim(), p_adresse: place.adresse, p_cp: place.cp, p_ville: place.ville, p_lat: place.lat, p_lng: place.lng, p_tel: $('obTel').value.trim() || null, p_description: $('obDesc').value.trim() || null });
+    if (error) return toast(error.message);
+    toast('Salon créé 🎉'); loadDash();
+  };
+}
+
+// ---------- Dashboard ----------
+function renderDash() {
+  $('app').innerHTML = $('tplDash').innerHTML;
+  const s = D.salon;
+  $('hNom').textContent = s.nom;
+  $('hAdr').textContent = [s.adresse, s.cp, s.ville].filter(Boolean).join(', ');
+  $('voirPage').hidden = false; $('voirPage').href = 'salon.html?id=' + s.id;
+  const ab = D.abonnement;
+  if (ab && ab.statut === 'trial' && ab.essai_jusqu_au) {
+    const j = Math.max(0, Math.ceil((new Date(ab.essai_jusqu_au) - Date.now()) / 86400000));
+    $('trial').hidden = false;
+    $('trial').innerHTML = `🎁 Essai gratuit : <b>${j} jour${j > 1 ? 's' : ''} restant${j > 1 ? 's' : ''}</b> (jusqu'au ${new Date(ab.essai_jusqu_au).toLocaleDateString('fr-FR')}). Aucune carte bancaire demandée pendant l'essai.`;
+  }
+  $('kSem').textContent = D.rdv_semaine; $('kRev').textContent = euros(D.revenu_mois_cts); $('kCli').textContent = D.clients;
+  $('kNote').textContent = s.avis_moyenne ? s.avis_moyenne + ' ★' : '—';
+  $('next').innerHTML = D.prochains.length ? D.prochains.map(rdvRow).join('') : '<p class="muted">Aucun rendez-vous à venir. Partage le lien de ta page pour recevoir tes premières réservations.</p>';
+
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
+  document.querySelectorAll('[data-goto]').forEach(a => a.onclick = (e) => { e.preventDefault(); tab(a.dataset.goto); });
+  renderPrest(); renderParrain(); renderSalonForm();
+  $('wkPrev').onclick = () => { wk.setDate(wk.getDate() - 7); loadAgenda(); };
+  $('wkNext').onclick = () => { wk.setDate(wk.getDate() + 7); loadAgenda(); };
+  $('wkToday').onclick = () => { wk = monday(new Date()); loadAgenda(); };
+  loadAgenda();
+}
+function tab(t) {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function hm(d) { return new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+function rdvRow(r, withActs) {
+  const d = new Date(r.debut);
+  return `<div class="rdv">
+    <div class="h">${hm(d)}<small>${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}</small></div>
+    <div><b>${esc(r.chien || 'Chien')}</b> <span class="muted">· ${esc(r.prestation || '')} · ${r.taille || ''}</span>
+      <div class="d">${esc(r.client || 'Client')}${r.client_tel ? ' · ' + esc(r.client_tel) : ''}${r.allergies ? ' · ⚠️ ' + esc(r.allergies) : ''} · ${euros(r.prix_cts)}</div></div>
+    <div class="acts">${withActs ? (r.statut === 'confirmee'
+      ? `<button data-st="terminee" data-id="${r.id}">✓ Terminé</button><button data-st="no_show" data-id="${r.id}">Absent</button><button data-st="annulee" data-id="${r.id}">Annuler</button>`
+      : `<span class="st ${r.statut}">${({ terminee: 'Terminé', annulee: 'Annulé', no_show: 'Absent', confirmee: 'Confirmé' })[r.statut]}</span>`) : ''}</div>
+  </div>`;
+}
+
+// Agenda
+function monday(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+let wk = monday(new Date());
+async function loadAgenda() {
+  const end = new Date(wk); end.setDate(end.getDate() + 7);
+  const last = new Date(end); last.setDate(last.getDate() - 1);
+  $('wkLabel').textContent = `Semaine du ${wk.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} au ${last.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`;
+  const { data, error } = await sb.rpc('pelage_pro_agenda', { p_from: wk.toISOString(), p_to: end.toISOString() });
+  if (error) { $('agenda').innerHTML = '<p class="muted">Erreur : ' + esc(error.message) + '</p>'; return; }
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const day = new Date(wk); day.setDate(day.getDate() + i);
+    const list = data.filter(r => new Date(r.debut).toDateString() === day.toDateString());
+    if (!list.length && day.getDay() === 0) continue;
+    html += `<div class="dayhead">${day.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} <span>${list.length ? list.length + ' RDV' : 'libre'}</span></div>`;
+    html += list.map(r => rdvRow(r, true)).join('');
+  }
+  $('agenda').innerHTML = html;
+  $('agenda').onclick = async (e) => {
+    const b = e.target.closest('[data-st]'); if (!b) return;
+    if (b.dataset.st === 'annulee' && !confirm('Annuler ce rendez-vous ?')) return;
+    const { error } = await sb.rpc('pelage_resa_statut', { p_id: b.dataset.id, p_statut: b.dataset.st });
+    if (error) return toast(error.message);
+    toast('Mis à jour'); loadAgenda();
+  };
+}
+
+// Prestations
+function renderPrest() {
+  $('prestList').innerHTML = D.prestations.length ? D.prestations.map(p => `
+    <div class="prest"><div><b>${esc(p.nom)}</b><div class="muted">${esc(p.description || '')}</div>
+      <div class="grid3"><span>S · ${p.duree_s} min · <b>${euros(p.prix_s_cts)}</b></span><span>M · ${p.duree_m} min · <b>${euros(p.prix_m_cts)}</b></span><span>L · ${p.duree_l} min · <b>${euros(p.prix_l_cts)}</b></span></div></div>
+      <button class="btn ghost" data-edit="${p.id}" type="button">Modifier</button></div>`).join('') : '<p class="muted">Aucune prestation. Ajoute ta première formule.</p>';
+  $('prestList').onclick = (e) => { const b = e.target.closest('[data-edit]'); if (b) openPrest(D.prestations.find(p => p.id === b.dataset.edit)); };
+  $('addPrest').onclick = () => openPrest(null);
+}
+let editing = null;
+function openPrest(p) {
+  editing = p;
+  $('pmTitle').textContent = p ? 'Modifier la prestation' : 'Nouvelle prestation';
+  $('pmDel').hidden = !p;
+  $('pmNom').value = p?.nom || ''; $('pmDesc').value = p?.description || '';
+  $('pmDs').value = p?.duree_s ?? 60; $('pmDm').value = p?.duree_m ?? 90; $('pmDl').value = p?.duree_l ?? 120;
+  $('pmPs').value = p ? p.prix_s_cts / 100 : 45; $('pmPm').value = p ? p.prix_m_cts / 100 : 55; $('pmPl').value = p ? p.prix_l_cts / 100 : 70;
+  $('pmBg').classList.add('on'); $('pmNom').focus();
+}
+$('pmCancel').onclick = () => $('pmBg').classList.remove('on');
+$('pmBg').onclick = (e) => { if (e.target === $('pmBg')) $('pmBg').classList.remove('on'); };
+$('pmForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const c = (id) => Math.round(parseFloat($(id).value) * 100);
+  const { error } = await sb.rpc('pelage_save_prestation', { p: { id: editing?.id || '', nom: $('pmNom').value.trim(), description: $('pmDesc').value.trim(), duree_s: +$('pmDs').value, duree_m: +$('pmDm').value, duree_l: +$('pmDl').value, prix_s_cts: c('pmPs'), prix_m_cts: c('pmPm'), prix_l_cts: c('pmPl') } });
+  if (error) return toast(error.message);
+  $('pmBg').classList.remove('on'); toast('Prestation enregistrée'); await refresh(); tab('prestations');
+};
+$('pmDel').onclick = async () => {
+  if (!editing || !confirm('Supprimer « ' + editing.nom + ' » ?')) return;
+  const { error } = await sb.rpc('pelage_delete_prestation', { p_id: editing.id });
+  if (error) return toast(error.message);
+  $('pmBg').classList.remove('on'); toast('Supprimée'); await refresh(); tab('prestations');
+};
+async function refresh() { const { data } = await sb.rpc('pelage_pro_dashboard'); D = data; renderPrest(); }
 
 // Parrainage
-if (profile?.code_parrainage) {
-  const url = location.origin + '/connexion.html?code=' + profile.code_parrainage;
-  const msg = encodeURIComponent(`Je t'ouvre Pelage, l'agenda pour les toiletteurs. Avec mon code ${profile.code_parrainage} tu as 60 jours gratuits au lieu de 30. Lien : ${url}`);
-  $('s-sms').href = `sms:?body=${msg}`;
-  $('s-mail').href = `mailto:?subject=${encodeURIComponent('Essaie Pelage')}&body=${msg}`;
-  $('s-wa').href = `https://wa.me/?text=${msg}`;
-  $('copyCode').onclick = () => { navigator.clipboard.writeText(profile.code_parrainage); toast('Code copié !'); };
-
-  const { data: fils } = await sbp.from('profiles').select('id,prenom,nom,cree_le,role').eq('parraine_par', profile.id);
-  const nF = fils?.length || 0;
-  const nAct = fils?.filter(f => f.role === 'toiletteur').length || 0;
-  $('r-tot').textContent = nF;
-  $('r-act').textContent = nAct;
-  $('r-gift').textContent = nAct * 30 + ' j';
-  $('fils').innerHTML = nF ? fils.map(f => `<div class="f"><div class="av">${(f.prenom || '?')[0].toUpperCase()}</div><div><b>${esc(f.prenom || 'Filleul')}</b><br><span style="color:#8A857D;font-size:12.5px">Inscrit le ${new Date(f.cree_le).toLocaleDateString('fr-FR')}</span></div><div class="tag ${f.role === 'toiletteur' ? 'on' : ''}">${f.role === 'toiletteur' ? '✓ Inscrit toiletteur' : 'En attente'}</div></div>`).join('') : '<p style="color:#8A857D">Aucun filleul pour l\'instant. Partage ton code !</p>';
+function renderParrain() {
+  const code = D.profile?.code_parrainage || '—';
+  $('refCode').textContent = code;
+  const link = location.href.replace(/pro\.html.*$/, '') + 'connexion.html?code=' + code;
+  const txt = `Je t'invite sur Pelage, l'agenda en ligne pour toiletteurs. Avec mon code ${code}, tu as 60 jours gratuits au lieu de 30 : ${link}`;
+  $('sSms').href = 'sms:?&body=' + encodeURIComponent(txt);
+  $('sMail').href = 'mailto:?subject=' + encodeURIComponent('Essaie Pelage, 60 jours offerts') + '&body=' + encodeURIComponent(txt);
+  $('sWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+  $('copyCode').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Lien copié !'); } catch { prompt('Copie ce lien :', link); } };
+  const f = D.filleuls || [];
+  const act = f.filter(x => x.role === 'toiletteur').length;
+  $('rTot').textContent = f.length; $('rAct').textContent = act; $('rGift').textContent = (act * 30) + ' j';
+  $('fils').innerHTML = f.length ? f.map(x => `<div class="rdv" style="grid-template-columns:40px 1fr auto"><div class="h" style="font-size:16px">${esc((x.prenom || '?')[0].toUpperCase())}</div><div><b>${esc(x.prenom || 'Filleul')}</b><div class="d">Inscrit le ${new Date(x.cree_le).toLocaleDateString('fr-FR')}</div></div><span class="st ${x.role === 'toiletteur' ? 'confirmee' : 'terminee'}">${x.role === 'toiletteur' ? 'Toiletteur ✓' : 'Inscrit'}</span></div>`).join('') : '<p class="muted">Pas encore de filleul. Envoie ton code à un collègue !</p>';
 }
 
-// Abonnement
-const { data: abo } = await sbp.from('abonnements').select('*').eq('salon_id', salon?.id).maybeSingle();
-$('abo').innerHTML = abo ? `
-  <p style="font-size:15px">Plan <b>${abo.plan}</b> · Statut <b style="color:${abo.statut === 'active' ? '#4F6E55' : '#8A4B2E'}">${abo.statut}</b></p>
-  ${abo.essai_jusqu_au ? `<p style="color:#6E655B">Essai gratuit jusqu'au ${new Date(abo.essai_jusqu_au).toLocaleDateString('fr-FR')}</p>` : ''}
-  ${abo.jours_offerts ? `<p style="color:#4F6E55;font-weight:600">🎁 ${abo.jours_offerts} jours offerts grâce au parrainage !</p>` : ''}
-  <a class="btn ghost" href="#" style="margin-top:8px">Gérer ma facturation</a>` : `
-  <p style="color:#6E655B">Pas d'abonnement actif. Finalise ton inscription pour activer tes 30 jours gratuits.</p>
-  <a class="btn" href="#">Activer mon essai</a>`;
+// Mon salon
+function renderSalonForm() {
+  const s = D.salon;
+  $('sNom').value = s.nom; $('sTel').value = s.tel || ''; $('sDesc').value = s.description || '';
+  $('sAdr').value = [s.adresse, s.cp, s.ville].filter(Boolean).join(', ');
+  $('salonForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const { error } = await sb.rpc('pelage_update_salon', { p: { nom: $('sNom').value.trim(), tel: $('sTel').value.trim(), description: $('sDesc').value.trim() } });
+    if (error) return toast(error.message);
+    toast('Salon mis à jour'); $('hNom').textContent = $('sNom').value.trim();
+  };
+}
+
+loadDash();
 </script>
 </body>
 </html>

@@ -6,9 +6,9 @@
 <title>Pelage · Connexion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style id="base"></style>
+<link rel="stylesheet" href="base.css?v=5">
 <style>
-.auth{max-width:440px;margin:40px auto;padding:30px 28px;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:24px}
+.auth{max-width:440px;margin:40px auto 60px;padding:30px 28px;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:24px}
 .auth h1{font:800 26px Nunito,sans-serif;margin:0 0 6px}
 .auth p.sub{color:#5A524A;margin:0 0 22px;font-size:15px}
 .google{background:#FFFFFF;color:#2E2A26;border:1.5px solid #E8DFD2;width:100%;min-height:50px;font:600 15px Inter,sans-serif;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
@@ -19,151 +19,165 @@
 .tabs{display:flex;gap:4px;padding:4px;background:#F1E8DC;border-radius:999px;margin-bottom:20px}
 .tabs button{flex:1;padding:9px;border:0;background:transparent;border-radius:999px;font:600 13.5px Inter,sans-serif;color:#2E2A26;cursor:pointer}
 .tabs button.on{background:#2E2A26;color:#FAF6F0}
-.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
-.role-pick label{border:1.5px solid #E8DFD2;border-radius:16px;padding:14px;cursor:pointer;text-align:center;font:700 14px Nunito,sans-serif;color:#5A524A;transition:border-color .15s,background .15s}
+.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.role-pick label{border:1.5px solid #E8DFD2;border-radius:16px;padding:14px;cursor:pointer;text-align:center;font:700 14px Nunito,sans-serif;color:#5A524A;margin:0}
 .role-pick label:hover{background:#F6F1EA}
 .role-pick input{display:none}
-.role-pick input:checked + span{color:#4F6E55}
-.role-pick label:has(input:checked){border-color:#4F6E55;background:#EEF3EE;color:#4F6E55;box-shadow:0 0 0 2px #EEF3EE}
+.role-pick label:has(input:checked){border-color:#4F6E55;background:#EEF3EE;color:#4F6E55}
 .role-pick .emoji{font-size:24px;display:block;margin-bottom:4px}
 .foot{text-align:center;margin-top:16px;font-size:13.5px;color:#6E655B}
-.foot a{color:#4F6E55}
+.msg{display:none;padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:14px}
+.msg.err{display:block;background:#FBF1EA;color:#8A4B2E;border:1px solid #E8CBB8}
+.msg.ok{display:block;background:#EEF3EE;color:#3E5C44;border:1px solid #D7E2D8}
+.forgot{display:block;text-align:right;font-size:13px;margin-top:-6px;margin-bottom:12px}
+@media(max-width:480px){.auth{margin:20px 12px 40px;padding:24px 20px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="hwrap">
-    <a class="logo" href="index.html" id="logo"></a>
-    <a href="index.html" style="text-decoration:none;color:#6E655B;font-size:14px">← Retour</a>
-  </div>
-</header>
+<header class="topbar"><div class="hwrap">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#4F6E55"/><g fill="#FAF6F0"><ellipse cx="17" cy="21" rx="6" ry="5"/><circle cx="10.5" cy="14" r="2.4"/><circle cx="14.5" cy="10.5" r="2.4"/><circle cx="19.5" cy="10.5" r="2.4"/><circle cx="23.5" cy="14" r="2.4"/></g></svg><span>Pelage</span></a>
+  <nav class="navlinks"><a href="index.html">← Retour</a></nav>
+</div></header>
 <main>
   <div class="auth">
     <h1 id="title">Bienvenue sur Pelage</h1>
     <p class="sub" id="sub">Connecte-toi ou crée ton compte en quelques secondes.</p>
+    <div class="msg" id="msg"></div>
 
     <div class="tabs" role="tablist">
-      <button class="on" data-mode="signin">Se connecter</button>
-      <button data-mode="signup">S'inscrire</button>
+      <button class="on" data-mode="signin" type="button">Se connecter</button>
+      <button data-mode="signup" type="button">S'inscrire</button>
     </div>
 
     <div id="roleBlock" hidden>
-      <label style="margin-bottom:8px">Tu es…</label>
+      <label>Tu es…</label>
       <div class="role-pick">
-        <label><input type="radio" name="role" value="client" checked><span><span class="emoji">🐕</span>Un client</span></label>
-        <label><input type="radio" name="role" value="toiletteur"><span><span class="emoji">✂️</span>Un toiletteur</span></label>
+        <label><input type="radio" name="role" value="client" checked><span class="emoji">🐕</span>Propriétaire de chien</label>
+        <label><input type="radio" name="role" value="toiletteur"><span class="emoji">✂️</span>Toiletteur</label>
       </div>
       <div id="codeBlock" hidden class="row">
-        <label>Code de parrainage (optionnel)</label>
+        <label for="codeParrain">Code de parrainage (optionnel)</label>
         <input id="codeParrain" placeholder="Ex. PEL7K2" autocomplete="off" style="text-transform:uppercase">
-        <small style="color:#6E655B">Utilise le code de ton ami toiletteur pour 30 jours offerts en plus.</small>
       </div>
     </div>
 
-    <button class="google" id="google">
+    <button class="google" id="google" type="button">
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.9 2.6 30.4.5 24 .5 14.6.5 6.5 5.9 2.6 13.7l7.9 6.1C12.5 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.8H24v9.1h12.7c-.6 3-2.3 5.5-4.9 7.2l7.6 5.9c4.5-4.1 7.1-10.2 7.1-17.4z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 47.5c6.4 0 11.8-2.1 15.7-5.7l-7.6-5.9c-2.1 1.4-4.8 2.3-8.1 2.3-6.3 0-11.5-4-13.5-9.8l-7.9 6.1C6.5 42.1 14.6 47.5 24 47.5z"/></svg>
       Continuer avec Google
     </button>
 
-    <div class="sep">ou</div>
+    <div class="sep">ou avec ton email</div>
 
     <form id="emailForm">
-      <div class="row"><label>Email</label><input type="email" id="email" required></div>
-      <div class="row"><label>Mot de passe</label><input type="password" id="pwd" required minlength="6"></div>
-      <button class="btn" style="width:100%;min-height:48px" id="submit">Se connecter</button>
+      <div class="row" id="prenomRow" hidden><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div>
+      <div class="row"><label for="email">Email</label><input type="email" id="email" required autocomplete="email"></div>
+      <div class="row"><label for="pwd">Mot de passe</label><input type="password" id="pwd" required minlength="6" autocomplete="current-password"></div>
+      <a href="#" class="forgot" id="forgot">Mot de passe oublié ?</a>
+      <button class="btn" style="width:100%;min-height:48px" id="submit" type="submit">Se connecter</button>
     </form>
-
-    <p class="foot" id="switchLink">Pas encore de compte ? <a href="#" data-switch>Crée-en un.</a></p>
+    <p class="foot"><a href="cgu.html">CGU et confidentialité</a></p>
   </div>
 </main>
 <script type="module">
-import { sb, sbp, toast, CSS, LOGO_SVG } from './shared.js';
-document.getElementById('base').textContent = CSS;
-document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage</span>';
-
-let mode = 'signin';
+import { sb } from './shared.js?v=5';
 const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const pageUrl = location.href.split('?')[0].split('#')[0];
+let mode = params.get('mode') === 'signup' ? 'signup' : 'signin';
 
+function msg(t, ok) { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
 function setMode(m) {
   mode = m;
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   $('title').textContent = m === 'signup' ? 'Crée ton compte Pelage' : 'Bienvenue sur Pelage';
-  $('submit').textContent = m === 'signup' ? "S'inscrire" : 'Se connecter';
+  $('submit').textContent = m === 'signup' ? 'Créer mon compte' : 'Se connecter';
   $('roleBlock').hidden = m !== 'signup';
-  $('switchLink').innerHTML = m === 'signup' ? "Déjà un compte ? <a href='#' data-switch>Se connecter.</a>" : "Pas encore de compte ? <a href='#' data-switch>Crée-en un.</a>";
+  $('prenomRow').hidden = m !== 'signup';
+  $('forgot').hidden = m === 'signup';
+  $('pwd').autocomplete = m === 'signup' ? 'new-password' : 'current-password';
 }
-
+setMode(mode);
+if (params.get('code')) { setMode('signup'); document.querySelector('input[value=toiletteur]').checked = true; $('codeBlock').hidden = false; $('codeParrain').value = params.get('code'); }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-document.addEventListener('click', e => { if (e.target.matches('[data-switch]')) { e.preventDefault(); setMode(mode === 'signin' ? 'signup' : 'signin'); } });
+document.querySelectorAll('input[name=role]').forEach(r => r.onchange = () => { $('codeBlock').hidden = document.querySelector('input[name=role]:checked').value !== 'toiletteur'; });
 
-document.querySelectorAll('input[name=role]').forEach(r => r.onchange = () => { $('codeBlock').hidden = r.value !== 'toiletteur' || !r.checked; });
+// On garde le choix (rôle, code, page de retour) le temps du détour par Google
+function savePending() {
+  const pending = {
+    role: mode === 'signup' ? document.querySelector('input[name=role]:checked').value : null,
+    code: $('codeParrain').value.trim().toUpperCase() || null,
+    after: params.get('after') || null
+  };
+  localStorage.setItem('pelage.pending', JSON.stringify(pending));
+}
 
 $('google').onclick = async () => {
-  const role = mode === 'signup' ? document.querySelector('input[name=role]:checked').value : null;
-  const code = $('codeParrain').value.trim().toUpperCase();
-  const base = window.location.href.split('?')[0].split('#')[0];
-  const { error } = await sb.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: base + '?r=' + (role || '') + '&code=' + encodeURIComponent(code) }
-  });
-  if (error) toast(error.message);
+  savePending();
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: pageUrl } });
+  if (error) msg(error.message.includes('provider is not enabled') ? "La connexion Google n'est pas encore activée côté Supabase." : error.message);
 };
 
-$('emailForm').onsubmit = async e => {
+$('forgot').onclick = async (e) => {
   e.preventDefault();
-  const email = $('email').value, pwd = $('pwd').value;
-  if (mode === 'signup') {
-    const role = document.querySelector('input[name=role]:checked').value;
-    const code = $('codeParrain').value.trim().toUpperCase();
-    const { data, error } = await sb.auth.signUp({ email, password: pwd, options: { data: { role } } });
-    if (error) return toast(error.message);
-    if (data.user) {
-      await sbp.from('profiles').update({ role }).eq('id', data.user.id);
-      if (code) await applyCode(data.user.id, code);
-    }
-    toast('Compte créé — vérifie tes emails.');
-    setTimeout(() => location.href = role === 'toiletteur' ? 'pro.html' : 'index.html', 1200);
-  } else {
-    const { error } = await sb.auth.signInWithPassword({ email, password: pwd });
-    if (error) return toast(error.message);
-    toast('Connecté !');
-    await route();
-  }
+  const email = $('email').value.trim();
+  if (!email) return msg('Tape ton email au-dessus, puis reclique.');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: pageUrl });
+  error ? msg(error.message) : msg('Email de réinitialisation envoyé.', true);
 };
 
-async function applyCode(userId, code) {
-  const { data: parrain } = await sbp.from('profiles').select('id').eq('code_parrainage', code).maybeSingle();
-  if (parrain) {
-    await sbp.from('profiles').update({ parraine_par: parrain.id }).eq('id', userId);
-    await sbp.from('parrainages').insert({ parrain_id: parrain.id, filleul_id: userId, code, utilise_le: new Date().toISOString() });
-    toast('Code accepté ✨ 30 jours offerts en plus !');
-  }
-}
-
-async function route() {
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return;
-  const { data: p } = await sbp.from('profiles').select('role').eq('id', user.id).maybeSingle();
-  if (p?.role === 'admin') location.href = 'admin.html';
-  else if (p?.role === 'toiletteur') location.href = 'pro.html';
-  else location.href = 'index.html';
-}
-
-// Au retour de Google, applique le rôle + le code
-(async () => {
-  const p = new URLSearchParams(location.search);
-  if (p.get('r') || p.get('code')) {
-    const { data: { user } } = await sb.auth.getUser();
-    if (user) {
-      if (p.get('r')) await sbp.from('profiles').update({ role: p.get('r') }).eq('id', user.id);
-      if (p.get('code')) await applyCode(user.id, p.get('code'));
-      await route();
+$('emailForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const email = $('email').value.trim(), pwd = $('pwd').value;
+  $('submit').disabled = true;
+  try {
+    if (mode === 'signup') {
+      savePending();
+      const { data, error } = await sb.auth.signUp({ email, password: pwd, options: { emailRedirectTo: pageUrl, data: { given_name: $('prenom').value.trim() } } });
+      if (error) return msg(traduire(error.message));
+      if (!data.session) return msg('Compte créé ! Clique sur le lien reçu par email pour l\'activer.', true);
+      await finish();
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pwd });
+      if (error) return msg(traduire(error.message));
+      await finish();
     }
-  } else {
-    const { data: { session } } = await sb.auth.getSession();
-    if (session) await route();
+  } finally { $('submit').disabled = false; }
+};
+
+function traduire(m) {
+  if (/Invalid login credentials/i.test(m)) return 'Email ou mot de passe incorrect.';
+  if (/Email not confirmed/i.test(m)) return 'Confirme d\'abord ton email (regarde tes spams).';
+  if (/already registered/i.test(m)) return 'Un compte existe déjà avec cet email. Connecte-toi.';
+  if (/Password should be/i.test(m)) return 'Mot de passe trop court (6 caractères minimum).';
+  return m;
+}
+
+// Finalise : applique rôle + code, puis redirige
+let finishing = false;
+async function finish() {
+  if (finishing) return; finishing = true;
+  const pending = JSON.parse(localStorage.getItem('pelage.pending') || '{}');
+  localStorage.removeItem('pelage.pending');
+  const { data: p, error } = await sb.rpc('pelage_finish_signup', { p_role: pending.role || 'keep', p_code: pending.code || null });
+  if (error) { finishing = false; msg('Connecté, mais erreur profil : ' + error.message); return; }
+  const after = pending.after || params.get('after');
+  if (after && after.startsWith('/') ) { location.href = after; return; }
+  if (after && !after.includes('//')) { location.href = after; return; }
+  location.href = p?.role === 'admin' ? 'admin.html' : p?.role === 'toiletteur' ? 'pro.html' : 'compte.html';
+}
+
+// Retour de Google / lien email : la session est détectée automatiquement
+sb.auth.onAuthStateChange((evt, session) => {
+  if (evt === 'PASSWORD_RECOVERY') {
+    const np = prompt('Choisis ton nouveau mot de passe (6 caractères min.)');
+    if (np) sb.auth.updateUser({ password: np }).then(({ error }) => error ? msg(error.message) : msg('Mot de passe mis à jour.', true));
+    return;
   }
-})();
+  if (evt === 'SIGNED_IN' && session) finish();
+});
+const { data: { session } } = await sb.auth.getSession();
+if (session && !params.get('error')) finish();
+if (params.get('error_description')) msg(params.get('error_description'));
 </script>
 </body>
 </html>

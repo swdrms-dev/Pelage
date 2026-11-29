@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="leaflet.css">
-<style id="base"></style>
+<link rel="stylesheet" href="base.css?v=5">
 <style>
 .hero{padding:30px 0 10px}
 .search{display:grid;grid-template-columns:1fr 160px 160px auto;gap:10px;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:18px;padding:12px;margin-top:18px}
@@ -50,10 +50,10 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;p
 <body>
 <header class="topbar">
   <div class="hwrap">
-    <a class="logo" href="index.html" id="logo"></a>
+    <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#4F6E55"/><g fill="#FAF6F0"><ellipse cx="17" cy="21" rx="6" ry="5"/><circle cx="10.5" cy="14" r="2.4"/><circle cx="14.5" cy="10.5" r="2.4"/><circle cx="19.5" cy="10.5" r="2.4"/><circle cx="23.5" cy="14" r="2.4"/></g></svg><span>Pelage</span></a>
     <nav class="navlinks">
       <a href="pro.html">Je suis toiletteur</a>
-      <a href="connexion.html" class="btn ghost">Se connecter</a>
+      <span id="compte"></span>
     </nav>
   </div>
 </header>
@@ -86,10 +86,9 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;p
   <div class="mapwrap"><div id="map"></div></div>
 </main>
 <script type="module">
-import { sb, toast, km, kmStr, esc, CSS, LOGO_SVG } from './shared.js';
+import { sb, toast, km, kmStr, esc, headerCompte } from './shared.js?v=5';
+headerCompte();
 import * as L from 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/+esm';
-document.getElementById('base').textContent = CSS;
-document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage</span>';
 
 const $ = (id) => document.getElementById(id);
 let origin = null, radius = 25, salons = [], selected = null, pins = [], meMarker, circle;
@@ -139,11 +138,18 @@ $('geoloc').addEventListener('click', () => {
 });
 
 $('go').addEventListener('click', rechercher);
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); rechercher(); } });
 $('rad').addEventListener('change', () => { if (origin) rechercher(); });
 $('filt').addEventListener('change', () => { if (origin) rechercher(); });
 
 async function rechercher() {
-  if (!origin) { toast('Choisis un lieu d\'abord'); return; }
+  const typed = $('q').value.trim();
+  if ((!origin || origin.label !== typed) && typed.length >= 2) {
+    const res = await geocode(typed).catch(() => []);
+    if (res.length) { origin = res[0]; $('q').value = origin.label; }
+  }
+  $('suggs').hidden = true;
+  if (!origin) { toast('Tape une ville ou un code postal'); return; }
   radius = +$('rad').value;
   const latD = radius / 111, lngD = radius / (111 * Math.cos(origin.lat * Math.PI / 180));
   let q = sb.from('pelage_salons')
@@ -152,7 +158,7 @@ async function rechercher() {
     .gte('longitude', origin.lng - lngD).lte('longitude', origin.lng + lngD);
   if ($('filt').value === 'pelage') q = q.eq('pelage', true);
   const { data, error } = await q;
-  if (error) { console.error(error); toast('Erreur chargement'); return; }
+  if (error) { console.error(error); toast('Erreur : ' + error.message); return; }
   salons = (data || []).map(s => ({ ...s, dist: km(origin, { lat: s.latitude, lng: s.longitude }) }))
     .filter(s => s.dist <= radius)
     .sort((a, b) => a.dist - b.dist);

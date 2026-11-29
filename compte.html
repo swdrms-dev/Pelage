@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelage · Mon compte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=5">
+<style>
+.hd{padding:26px 0 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.hd h1{font-size:28px}
+.grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;padding-bottom:40px}
+.block{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:20px}
+.block h2{font:800 18px Nunito,sans-serif;margin:0 0 12px}
+.rdv{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #F1E8DC}
+.rdv:last-child{border-bottom:0}
+.rdv .h{text-align:center;background:#EEF3EE;border-radius:14px;padding:8px 4px;color:#4F6E55}
+.rdv .h b{display:block;font:800 20px/1 Nunito,sans-serif}
+.rdv .h small{font-size:11px;font-weight:600;text-transform:uppercase}
+.rdv .t{font:800 15px Nunito,sans-serif}
+.rdv .d{color:#6E655B;font-size:13.5px}
+.chien{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #F1E8DC}
+.chien:last-child{border-bottom:0}
+.chien .av{width:40px;height:40px;border-radius:999px;background:#F1E8DC;color:#4F6E55;display:flex;align-items:center;justify-content:center;font:800 15px Nunito,sans-serif}
+.muted{color:#6E655B;font-size:14px}
+.annule{opacity:.5}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="hwrap">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#4F6E55"/><g fill="#FAF6F0"><ellipse cx="17" cy="21" rx="6" ry="5"/><circle cx="10.5" cy="14" r="2.4"/><circle cx="14.5" cy="10.5" r="2.4"/><circle cx="19.5" cy="10.5" r="2.4"/><circle cx="23.5" cy="14" r="2.4"/></g></svg><span>Pelage</span></a>
+  <nav class="navlinks"><a href="index.html">Trouver un toiletteur</a><span id="compte"></span><button class="btn ghost" id="logout" type="button">Déconnexion</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="hd"><div><h1 id="hi">Mon compte</h1><p class="muted" style="margin:6px 0 0">Tes rendez-vous et tes chiens.</p></div><a class="btn" href="index.html">Réserver un toilettage</a></div>
+  <div class="grid">
+    <div class="block"><h2>Mes rendez-vous</h2><div id="rdv" class="muted">Chargement…</div></div>
+    <div class="block"><h2>Mes chiens</h2><div id="chiens" class="muted">Chargement…</div>
+      <p class="muted" style="margin:14px 0 0;font-size:13px">Tu es toiletteur ? <a href="pro.html">Crée ton salon</a>.</p></div>
+  </div>
+</main>
+<script type="module">
+import { sb, toast, esc, euros, headerCompte, logout } from './shared.js?v=5';
+const $ = (id) => document.getElementById(id);
+$('logout').onclick = logout;
+const me = await headerCompte();
+if (!me) { location.href = 'connexion.html?after=' + encodeURIComponent(location.pathname); throw 0; }
+if (me.prenom) $('hi').textContent = 'Salut ' + me.prenom + ' 👋';
+
+async function load() {
+  const { data: rdv } = await sb.rpc('pelage_mes_rdv');
+  $('rdv').innerHTML = rdv?.length ? rdv.map(r => { const d = new Date(r.debut); return `
+    <div class="rdv ${r.statut === 'annulee' ? 'annule' : ''}">
+      <div class="h"><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR', { month: 'short' })}</small></div>
+      <div><div class="t">${esc(r.salon)} <span class="muted">· ${esc(r.ville || '')}</span></div>
+        <div class="d">${d.toLocaleDateString('fr-FR', { weekday: 'long' })} à ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} · ${esc(r.prestation || '')} · ${esc(r.chien || '')} · ${euros(r.prix_cts)}</div></div>
+      ${r.statut === 'confirmee' && d > new Date() ? `<button class="btn ghost" data-cancel="${r.id}" type="button">Annuler</button>` : `<span class="pill">${({ annulee: 'Annulé', terminee: 'Terminé', no_show: 'Absent', confirmee: 'Confirmé' })[r.statut]}</span>`}
+    </div>`; }).join('') : 'Aucun rendez-vous pour le moment. <a href="index.html">Trouve un toiletteur près de chez toi</a>.';
+  const { data: ch } = await sb.from('pelage_mes_chiens').select('*').order('cree_le');
+  $('chiens').innerHTML = ch?.length ? ch.map(c => `<div class="chien"><div class="av">${esc((c.nom || '?')[0].toUpperCase())}</div><div><b style="font:800 15px Nunito">${esc(c.nom)}</b><div class="muted" style="font-size:13px">${esc(c.race || 'Race non précisée')}${c.taille ? ' · taille ' + c.taille : ''}${c.allergies ? ' · ⚠️ ' + esc(c.allergies) : ''}</div></div></div>`).join('') : 'Tu ajouteras ton chien lors de ta première réservation.';
+}
+$('rdv').onclick = async (e) => {
+  const b = e.target.closest('[data-cancel]'); if (!b) return;
+  if (!confirm('Annuler ce rendez-vous ?')) return;
+  const { error } = await sb.rpc('pelage_resa_statut', { p_id: b.dataset.cancel, p_statut: 'annulee' });
+  if (error) return toast(error.message);
+  toast('Rendez-vous annulé'); load();
+};
+load();
+</script>
+</body>
+</html>

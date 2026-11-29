@@ -3,250 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pelage · Dashboard admin</title>
+<meta name="robots" content="noindex">
+<title>Pelage · Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style id="base"></style>
+<link rel="stylesheet" href="base.css?v=5">
 <style>
-.pageh{padding:24px 0 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.pageh{padding:26px 0 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .pageh h1{font-size:28px}
 .pageh p{color:#6E655B;font-size:14px;margin:4px 0 0}
 .period{display:flex;gap:4px;padding:4px;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:999px}
 .period button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font:600 13px Inter,sans-serif;color:#2E2A26;cursor:pointer}
 .period button.on{background:#2E2A26;color:#FAF6F0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 28px}
-.kpi{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}
-.kpi .label{font-size:12.5px;color:#6E655B;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
-.kpi .val{font:800 32px/1.1 Nunito,sans-serif;color:#2E2A26;margin:6px 0 2px;letter-spacing:-.5px}
-.kpi .delta{font-size:12.5px;font-weight:600}
-.kpi .delta.up{color:#4F6E55}
-.kpi .delta.down{color:#8A4B2E}
-.kpi.green{background:linear-gradient(135deg,#4F6E55 0%,#3E5C44 100%);color:#FAF6F0;border-color:#3E5C44}
-.kpi.green .label{color:rgba(250,246,240,.75)}
-.kpi.green .val{color:#FAF6F0}
-.grid-2{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px}
-.block{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:20px}
-.block h2{font:800 17px Nunito,sans-serif;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0 22px}
+.kpi{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:18px;padding:16px 18px}
+.kpi .label{font-size:12px;color:#6E655B;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.kpi .val{font:800 30px/1.1 Nunito,sans-serif;color:#2E2A26;margin:6px 0 2px}
+.kpi .sub{font-size:12.5px;color:#6E655B;font-weight:500}
+.kpi.green{background:#4F6E55;border-color:#4F6E55}.kpi.green .label,.kpi.green .sub{color:rgba(250,246,240,.8)}.kpi.green .val{color:#FAF6F0}
+.grid-2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.block{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:20px;min-width:0}
+.block h2{font:800 17px Nunito,sans-serif;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .block h2 small{font:500 12px Inter,sans-serif;color:#6E655B}
-#chart{width:100%;height:220px}
-.feed{display:flex;flex-direction:column;gap:2px;max-height:360px;overflow-y:auto;margin:0 -20px -20px;padding:0 20px 20px}
-.ev{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F1E8DC;font-size:13.5px;align-items:center}
+.chartwrap{position:relative;height:240px}
+#chart{width:100%;height:100%;display:block}
+.legend{display:flex;gap:16px;font-size:12.5px;color:#5A524A;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.feed{max-height:330px;overflow-y:auto}
+.ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F1E8DC;font-size:13.5px;align-items:center}
 .ev:last-child{border-bottom:0}
 .ev .dot{width:8px;height:8px;border-radius:999px;background:#4F6E55;flex-shrink:0}
-.ev .dot.b{background:#D98E6B}
-.ev .dot.c{background:#8A4B2E}
+.ev .dot.resa{background:#D98E6B}.ev .dot.parrainage_used{background:#8A4B2E}
 .ev .t{color:#8A857D;font-size:12px;margin-left:auto;white-space:nowrap}
 .tabl{width:100%;border-collapse:collapse;font-size:14px}
-.tabl th{text-align:left;color:#6E655B;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;padding:8px 8px;border-bottom:1.5px solid #E8DFD2}
-.tabl td{padding:12px 8px;border-bottom:1px solid #F1E8DC}
+.tabl th{text-align:left;color:#6E655B;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;padding:8px;border-bottom:1.5px solid #E8DFD2}
+.tabl td{padding:11px 8px;border-bottom:1px solid #F1E8DC;vertical-align:middle}
 .tabl tr:last-child td{border-bottom:0}
-.tabl tr:hover td{background:#FBF7EF}
-.tabl .pel{color:#4F6E55;font-weight:600}
-@media(max-width:860px){.grid-2{grid-template-columns:1fr}.pageh{flex-direction:column;align-items:flex-start}}
+.switch{position:relative;display:inline-block;width:38px;height:22px;cursor:pointer}
+.switch input{display:none}
+.switch span{position:absolute;inset:0;background:#E3D8C8;border-radius:999px;transition:.15s}
+.switch span::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;background:#FFFFFF;border-radius:999px;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.switch input:checked+span{background:#4F6E55}.switch input:checked+span::after{transform:translateX(16px)}
+.bar{height:6px;background:#F1E8DC;border-radius:999px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#4F6E55}
+.denied{max-width:520px;margin:80px auto;text-align:center}
+.denied h1{margin-bottom:10px}
+.search-s{max-width:280px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="hwrap">
-    <a class="logo" href="index.html" id="logo"></a>
-    <nav class="navlinks">
-      <a href="salons-admin.html">Salons</a>
-      <a href="index.html">Site public</a>
-      <button class="btn ghost" id="logout">Déconnexion</button>
-    </nav>
+<header class="topbar"><div class="hwrap">
+  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#4F6E55"/><g fill="#FAF6F0"><ellipse cx="17" cy="21" rx="6" ry="5"/><circle cx="10.5" cy="14" r="2.4"/><circle cx="14.5" cy="10.5" r="2.4"/><circle cx="19.5" cy="10.5" r="2.4"/><circle cx="23.5" cy="14" r="2.4"/></g></svg><span>Pelage <span style="font-weight:600;color:#6E655B;font-size:15px">Admin</span></span></a>
+  <nav class="navlinks"><a href="index.html">Site public</a><span id="compte"></span><button class="btn ghost" id="logout" type="button">Déconnexion</button></nav>
+</div></header>
+
+<main class="wrap" id="app"><p class="muted" style="padding:40px 0;color:#6E655B">Vérification de l'accès…</p></main>
+
+<template id="tplDenied">
+  <div class="denied block">
+    <h1>Accès réservé</h1>
+    <p style="color:#5A524A">Cet espace est réservé à l'administrateur de Pelage.</p>
+    <a class="btn" href="index.html">Retour au site</a>
   </div>
-</header>
-<main class="wrap">
+</template>
+
+<template id="tplAdmin">
   <div class="pageh">
-    <div>
-      <h1>Pilote Pelage</h1>
-      <p>Tableau de bord temps réel · <span id="hello"></span></p>
-    </div>
-    <div class="period" id="period">
-      <button data-d="7">7 j</button>
-      <button data-d="30" class="on">30 j</button>
-      <button data-d="90">90 j</button>
-      <button data-d="365">1 an</button>
-    </div>
+    <div><h1>Pilote Pelage</h1><p id="hello"></p></div>
+    <div class="period" id="period"><button data-d="7">7 j</button><button data-d="30" class="on">30 j</button><button data-d="90">90 j</button><button data-d="365">1 an</button></div>
   </div>
-
   <div class="kpis">
-    <div class="kpi green"><div class="label">MRR estimé</div><div class="val" id="mrr">—</div><div class="delta up" id="mrrDelta">—</div></div>
-    <div class="kpi"><div class="label">Salons sur Pelage</div><div class="val" id="paying">—</div><div class="delta" id="payingDelta">—</div></div>
-    <div class="kpi"><div class="label">Salons référencés</div><div class="val" id="total">—</div><div class="delta" id="totalDelta">—</div></div>
-    <div class="kpi"><div class="label">Réservations période</div><div class="val" id="resas">—</div><div class="delta" id="resasDelta">—</div></div>
-    <div class="kpi"><div class="label">Taux de conversion</div><div class="val" id="conv">—</div><div class="delta" id="convSub">—</div></div>
+    <div class="kpi green"><div class="label">MRR potentiel</div><div class="val" id="kMrr">—</div><div class="sub" id="kMrrSub"></div></div>
+    <div class="kpi"><div class="label">Comptes</div><div class="val" id="kComptes">—</div><div class="sub" id="kComptesSub"></div></div>
+    <div class="kpi"><div class="label">Salons sur Pelage</div><div class="val" id="kPel">—</div><div class="sub" id="kPelSub"></div></div>
+    <div class="kpi"><div class="label">Réservations</div><div class="val" id="kResa">—</div><div class="sub" id="kResaSub"></div></div>
+    <div class="kpi"><div class="label">Abonnements</div><div class="val" id="kAbo">—</div><div class="sub" id="kAboSub"></div></div>
   </div>
-
   <div class="grid-2">
-    <div class="block">
-      <h2>Croissance des inscriptions <small id="chartSub"></small></h2>
-      <canvas id="chart"></canvas>
-    </div>
-    <div class="block">
-      <h2>Activité en direct <small>live</small></h2>
-      <div class="feed" id="feed"></div>
-    </div>
+    <div class="block"><h2>Inscriptions et réservations <small id="chartSub"></small></h2><div class="chartwrap"><canvas id="chart"></canvas></div>
+      <div class="legend"><span><i style="background:#4F6E55"></i>Nouveaux comptes</span><span><i style="background:#D98E6B"></i>Réservations</span></div></div>
+    <div class="block"><h2>Activité <small>en direct</small></h2><div class="feed" id="feed"></div></div>
   </div>
-
-  <div class="block" style="margin-bottom:28px">
-    <h2>Derniers salons inscrits <small><a href="salons-admin.html">Tout voir →</a></small></h2>
-    <div style="overflow-x:auto">
-      <table class="tabl">
-        <thead><tr><th>Salon</th><th>Ville</th><th>Statut</th><th>Téléphone</th><th>Inscrit</th></tr></thead>
-        <tbody id="lastRows"></tbody>
-      </table>
-    </div>
-  </div>
-
   <div class="grid-2">
-    <div class="block">
-      <h2>Top villes</h2>
-      <div id="topVilles"></div>
-    </div>
-    <div class="block">
-      <h2>Top parrains</h2>
-      <div id="topParrains"></div>
-    </div>
+    <div class="block"><h2>Derniers comptes</h2><div style="overflow-x:auto"><table class="tabl"><thead><tr><th>Prénom</th><th>Email</th><th>Rôle</th><th>Inscrit</th></tr></thead><tbody id="comptes"></tbody></table></div></div>
+    <div class="block"><h2>Top parrains</h2><div id="parrains"></div></div>
   </div>
-</main>
+  <div class="block" style="margin-bottom:16px">
+    <h2>Salons <input class="search-s" id="sq" placeholder="Rechercher un salon, une ville…"></h2>
+    <div style="overflow-x:auto"><table class="tabl"><thead><tr><th>Salon</th><th>Ville</th><th>Téléphone</th><th>Sur Pelage</th><th></th></tr></thead><tbody id="salons"></tbody></table></div>
+  </div>
+  <div class="block" style="margin-bottom:40px"><h2>Top villes</h2><div id="villes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px"></div></div>
+</template>
+
 <script type="module">
-import { sb, sbp, toast, CSS, LOGO_SVG } from './shared.js';
-document.getElementById('base').textContent = CSS;
-document.getElementById('logo').innerHTML = LOGO_SVG + '<span>Pelage · Admin</span>';
+import { sb, toast, esc, euros, headerCompte, logout } from './shared.js?v=5';
 const $ = (id) => document.getElementById(id);
-const PRICE_CTS = 2900; // 29 €/mois par défaut
-let days = 30;
+$('logout').onclick = logout;
+const PRIX_ABO_CTS = 2900;
 
-const { data: { user } } = await sb.auth.getUser();
-if (!user) { location.href = 'connexion.html'; throw 0; }
-const { data: profile } = await sbp.from('profiles').select('role,prenom').eq('id', user.id).maybeSingle();
-if (!profile || profile.role !== 'admin') {
-  // mode démo si pas encore admin : on affiche quand même les chiffres publics
-  $('hello').textContent = 'Mode démo (connecte-toi en tant qu\'admin pour tout voir)';
-} else {
-  $('hello').textContent = 'Salut ' + (profile.prenom || 'patron') + ' 👋';
-}
+const me = await headerCompte();
+if (!me) { location.href = 'connexion.html?after=' + encodeURIComponent(location.pathname); throw 0; }
+if (me.role !== 'admin') { $('app').innerHTML = $('tplDenied').innerHTML; throw 0; }
 
-$('logout').onclick = async () => { await sb.auth.signOut(); location.href = 'connexion.html'; };
+$('app').innerHTML = $('tplAdmin').innerHTML;
+$('hello').textContent = 'Salut ' + (me.prenom || 'patron') + ' 👋 · tableau de bord en temps réel';
+let days = 30, S = null;
 $('period').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; days = +b.dataset.d; document.querySelectorAll('#period button').forEach(x => x.classList.toggle('on', x === b)); load(); };
 
 async function load() {
-  const since = new Date(Date.now() - days * 86400000).toISOString();
-  const prevSince = new Date(Date.now() - 2 * days * 86400000).toISOString();
-
-  // KPIs
-  const [t, p, r, pPrev, rPrev] = await Promise.all([
-    sbp.from('salons').select('id', { count: 'exact', head: true }),
-    sbp.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true),
-    sbp.from('salons').select('id', { count: 'exact', head: true }).gte('cree_le', since),
-    sbp.from('salons').select('id', { count: 'exact', head: true }).eq('pelage', true).lt('cree_le', since).gte('cree_le', prevSince),
-    sbp.from('salons').select('id', { count: 'exact', head: true }).lt('cree_le', since).gte('cree_le', prevSince),
-  ]);
-  const mrr = (p.count || 0) * PRICE_CTS;
-  $('mrr').textContent = (mrr / 100).toLocaleString('fr-FR', { minimumFractionDigits: 0 }) + ' €';
-  $('mrrDelta').textContent = `base d'abonnements`;
-  $('paying').textContent = p.count || 0;
-  $('payingDelta').textContent = ((t.count ? (100 * p.count / t.count) : 0).toFixed(0)) + '% des salons';
-  $('total').textContent = t.count || 0;
-  $('totalDelta').textContent = '+' + (r.count || 0) + ' sur ' + days + ' j';
-  // Réservations (fictif sur schéma pas encore peuplé — sinon depuis table reservations)
-  const { count: nRes } = await sbp.from('reservations').select('id', { count: 'exact', head: true }).gte('cree_le', since);
-  $('resas').textContent = nRes || 0;
-  $('resasDelta').textContent = nRes ? '+' + nRes + ' en ' + days + ' j' : 'aucune encore';
-  const conv = t.count ? (100 * p.count / t.count) : 0;
-  $('conv').textContent = conv.toFixed(1) + '%';
-  $('convSub').textContent = 'salons inscrits → payants';
-
-  // Graph croissance
-  const { data: growth } = await sbp.from('salons').select('cree_le,pelage').gte('cree_le', new Date(Date.now() - days * 86400000).toISOString()).order('cree_le');
-  drawChart(growth || []);
+  const { data, error } = await sb.rpc('pelage_admin_stats', { p_days: days });
+  if (error) { $('app').innerHTML = error.message.includes('not_admin') ? $('tplDenied').innerHTML : `<div class="block" style="margin-top:30px">Erreur : ${esc(error.message)}</div>`; return; }
+  S = data;
+  $('kMrr').textContent = euros(S.salons_pelage * PRIX_ABO_CTS);
+  $('kMrrSub').textContent = `${S.abos_actifs} payants · ${S.abos_essai} en essai`;
+  $('kComptes').textContent = S.comptes; $('kComptesSub').textContent = `+${S.comptes_nouveaux} sur ${days} j · ${S.toiletteurs} toiletteurs`;
+  $('kPel').textContent = S.salons_pelage; $('kPelSub').textContent = `sur ${S.salons_total} référencés`;
+  $('kResa').textContent = S.resas; $('kResaSub').textContent = euros(S.ca_resas_cts) + ' de prestations';
+  $('kAbo').textContent = S.abos_actifs + S.abos_essai; $('kAboSub').textContent = `${S.abos_essai} essais en cours`;
   $('chartSub').textContent = days + ' derniers jours';
+  draw();
+  const lab = { signup: 'Nouveau compte', salon_create: 'Nouveau salon', reservation: 'Réservation', parrainage_used: 'Code parrainage utilisé', subscription_start: 'Abonnement payant 💚', subscription_cancel: 'Désabonnement' };
+  $('feed').innerHTML = S.events.length ? S.events.map(e => `<div class="ev"><span class="dot ${e.type === 'reservation' ? 'resa' : e.type}"></span><span>${lab[e.type] || e.type}${e.salon ? ' · ' + esc(e.salon) : ''}${e.montant_cts ? ' · ' + euros(e.montant_cts) : ''}</span><span class="t">${ago(e.cree_le)}</span></div>`).join('') : '<p style="color:#8A857D;font-size:13.5px">Pas encore d\'activité.</p>';
+  const roles = { admin: 'Admin', toiletteur: 'Toiletteur', client: 'Client' };
+  $('comptes').innerHTML = S.derniers_comptes.map(c => `<tr><td><b>${esc(c.prenom || '—')}</b></td><td style="color:#5A524A">${esc(c.email)}</td><td>${roles[c.role] || c.role}</td><td style="color:#8A857D">${ago(c.cree_le)}</td></tr>`).join('');
+  $('parrains').innerHTML = S.top_parrains.length ? S.top_parrains.map(p => `<div class="ev"><span><b>${esc(p.prenom || '—')}</b> <span style="color:#8A857D">${esc(p.code_parrainage)}</span></span><b class="t" style="color:#4F6E55;font-size:13.5px">${p.n} filleul${p.n > 1 ? 's' : ''}</b></div>`).join('') : '<p style="color:#8A857D;font-size:13.5px">Aucun parrainage utilisé pour l\'instant.</p>';
+  const max = S.top_villes[0]?.n || 1;
+  $('villes').innerHTML = S.top_villes.map(v => `<div><div style="display:flex;justify-content:space-between;font-size:13.5px"><b>${esc(v.ville)}</b><span style="color:#8A857D">${v.n}</span></div><div class="bar"><i style="width:${100 * v.n / max}%"></i></div></div>`).join('');
+  loadSalons();
+}
 
-  // Derniers inscrits
-  const { data: last } = await sbp.from('salons').select('nom,ville,cp,tel,pelage,cree_le').order('cree_le', { ascending: false }).limit(8);
-  $('lastRows').innerHTML = (last || []).map(s => `
-    <tr>
-      <td><b>${s.nom}</b></td>
-      <td>${s.ville || ''} <span style="color:#8A857D">${s.cp || ''}</span></td>
-      <td>${s.pelage ? '<span class="pel">✓ Sur Pelage</span>' : '<span style="color:#8A857D">Référencé</span>'}</td>
-      <td style="color:#5A524A">${s.tel || '—'}</td>
-      <td style="color:#8A857D">${timeAgo(s.cree_le)}</td>
-    </tr>`).join('');
+async function loadSalons(q = '') {
+  let req = sb.from('pelage_salons').select('id,nom,ville,cp,tel,pelage').order('pelage', { ascending: false }).order('nom').limit(60);
+  if (q) req = req.or(`nom.ilike.%${q}%,ville.ilike.%${q}%,cp.ilike.${q}%`);
+  const { data } = await req;
+  $('salons').innerHTML = (data || []).map(s => `<tr><td><b>${esc(s.nom)}</b></td><td>${esc(s.ville || '')} <span style="color:#8A857D">${esc(s.cp || '')}</span></td><td style="color:#5A524A">${esc(s.tel || '—')}</td>
+    <td><label class="switch"><input type="checkbox" data-id="${s.id}" ${s.pelage ? 'checked' : ''}><span></span></label></td>
+    <td><a href="salon.html?id=${s.id}" target="_blank" rel="noopener" style="font-size:13px">Voir →</a></td></tr>`).join('');
+}
+let tq; document.addEventListener('input', (e) => { if (e.target.id === 'sq') { clearTimeout(tq); tq = setTimeout(() => loadSalons(e.target.value.replace(/[%,()]/g, '').trim()), 250); } });
+document.addEventListener('change', async (e) => {
+  const c = e.target.closest('input[data-id]'); if (!c) return;
+  const { error } = await sb.rpc('pelage_admin_set_pelage', { p_salon: c.dataset.id, p_val: c.checked });
+  if (error) { c.checked = !c.checked; return toast(error.message); }
+  toast(c.checked ? 'Salon affiché sur Pelage' : 'Salon retiré de Pelage');
+});
 
-  // Feed
-  const { data: ev } = await sbp.from('events').select('*').order('cree_le', { ascending: false }).limit(20);
-  $('feed').innerHTML = (ev || []).length ? ev.map(e => `
-    <div class="ev"><span class="dot ${e.type.includes('resa') ? 'b' : e.type.includes('canc') ? 'c' : ''}"></span>
-      <span>${labelEvent(e)}</span>
-      <span class="t">${timeAgo(e.cree_le)}</span>
-    </div>`).join('') : '<p style="color:#8A857D;font-size:13px">Pas d\'activité récente.</p>';
+function ago(d) { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return "à l'instant"; if (s < 3600) return Math.floor(s / 60) + ' min'; if (s < 86400) return Math.floor(s / 3600) + ' h'; if (s < 2592000) return Math.floor(s / 86400) + ' j'; return new Date(d).toLocaleDateString('fr-FR'); }
 
-  // Top villes
-  const { data: villes } = await sbp.rpc('top_villes').select ? { data: null } : await sbp.from('salons').select('ville, cree_le');
-  const byV = {};
-  (villes || []).forEach(s => { byV[s.ville] = (byV[s.ville] || 0) + 1; });
-  const top = Object.entries(byV).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const maxV = top[0]?.[1] || 1;
-  $('topVilles').innerHTML = top.map(([v, n]) => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:3px"><b>${v}</b><span style="color:#8A857D">${n} salons</span></div><div style="height:6px;background:#F1E8DC;border-radius:999px;overflow:hidden"><div style="height:100%;width:${100 * n / maxV}%;background:#4F6E55"></div></div></div>`).join('') || '<p style="color:#8A857D">—</p>';
-
-  // Top parrains
-  const { data: parr } = await sbp.from('parrainages').select('parrain_id, utilise_le, parrain:parrain_id(prenom,nom,code_parrainage)').not('utilise_le', 'is', null);
-  const byP = {};
-  (parr || []).forEach(p => {
-    const k = p.parrain?.code_parrainage || p.parrain_id;
-    byP[k] = byP[k] || { n: 0, label: p.parrain ? (p.parrain.prenom || '') + ' ' + (p.parrain.nom || '') + ' · ' + p.parrain.code_parrainage : k };
-    byP[k].n++;
+function draw() {
+  const c = $('chart'); if (!c || !S) return;
+  const dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  const ctx = c.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, W, H);
+  const pts = S.serie, L = 34, B = 22, T = 10, R = 8;
+  const max = Math.max(4, ...pts.map(p => Math.max(p.comptes, p.resas)));
+  const step = Math.ceil(max / 4);
+  const top = step * 4;
+  ctx.font = '11px Inter, sans-serif'; ctx.fillStyle = '#8A857D'; ctx.strokeStyle = '#F1E8DC'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = H - B - (H - B - T) * i / 4; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R, y); ctx.stroke(); ctx.fillText(String(step * i), 6, y + 4); }
+  const bw = Math.max(2, ((W - L - R) / pts.length) * 0.36);
+  pts.forEach((p, i) => {
+    const x = L + (W - L - R) * (i + 0.5) / pts.length;
+    const h1 = (H - B - T) * p.comptes / top, h2 = (H - B - T) * p.resas / top;
+    ctx.fillStyle = '#4F6E55'; ctx.fillRect(x - bw - 1, H - B - h1, bw, h1);
+    ctx.fillStyle = '#D98E6B'; ctx.fillRect(x + 1, H - B - h2, bw, h2);
   });
-  const tp = Object.values(byP).sort((a, b) => b.n - a.n).slice(0, 6);
-  $('topParrains').innerHTML = tp.length ? tp.map(p => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F1E8DC;font-size:13.5px"><span>${p.label}</span><b style="color:#4F6E55">${p.n} filleul${p.n > 1 ? 's' : ''}</b></div>`).join('') : '<p style="color:#8A857D">Aucun parrainage utilisé pour l\'instant.</p>';
+  ctx.fillStyle = '#8A857D';
+  const every = Math.ceil(pts.length / 6);
+  pts.forEach((p, i) => { if (i % every) return; const x = L + (W - L - R) * (i + 0.5) / pts.length; const d = new Date(p.jour); ctx.fillText(d.getDate() + '/' + (d.getMonth() + 1), x - 10, H - 6); });
 }
-
-function labelEvent(e) {
-  const m = { signup: 'Nouveau compte', salon_create: 'Nouveau salon', subscription_start: 'Nouvel abonnement 💚', subscription_cancel: 'Désabonnement', reservation: 'Réservation', parrainage_used: 'Parrainage utilisé' };
-  return (m[e.type] || e.type) + (e.meta?.nom ? ' — ' + e.meta.nom : '');
-}
-function timeAgo(d) {
-  const s = (Date.now() - new Date(d).getTime()) / 1000;
-  if (s < 60) return 'à l\'instant';
-  if (s < 3600) return Math.floor(s / 60) + ' min';
-  if (s < 86400) return Math.floor(s / 3600) + ' h';
-  if (s < 2592000) return Math.floor(s / 86400) + ' j';
-  return new Date(d).toLocaleDateString('fr-FR');
-}
-function drawChart(data) {
-  const c = document.getElementById('chart');
-  const dpr = devicePixelRatio || 1;
-  c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
-  const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
-  const W = c.clientWidth, H = c.clientHeight;
-  ctx.clearRect(0, 0, W, H);
-  // Bucket par jour
-  const buckets = new Array(days).fill(0).map((_, i) => ({ d: new Date(Date.now() - (days - 1 - i) * 86400000).toISOString().slice(0, 10), n: 0, pel: 0 }));
-  data.forEach(s => { const k = s.cree_le.slice(0, 10); const b = buckets.find(x => x.d === k); if (b) { b.n++; if (s.pelage) b.pel++; } });
-  const cum = []; let acc = 0, accP = 0;
-  buckets.forEach(b => { acc += b.n; accP += b.pel; cum.push({ ...b, acc, accP }); });
-  const max = Math.max(1, ...cum.map(x => x.acc)) * 1.1;
-  // Axes
-  ctx.strokeStyle = '#E8DFD2'; ctx.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) { const y = H - 20 - (H - 40) * i / 4; ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(W - 10, y); ctx.stroke(); ctx.fillStyle = '#8A857D'; ctx.font = '10px Inter'; ctx.fillText(Math.round(max * i / 4), 2, y + 3); }
-  // Ligne totale
-  function line(key, color, fill) {
-    ctx.beginPath();
-    cum.forEach((b, i) => { const x = 30 + (W - 40) * i / (cum.length - 1 || 1); const y = H - 20 - (H - 40) * (b[key] / max); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    if (fill) { ctx.lineTo(W - 10, H - 20); ctx.lineTo(30, H - 20); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.beginPath(); cum.forEach((b, i) => { const x = 30 + (W - 40) * i / (cum.length - 1 || 1); const y = H - 20 - (H - 40) * (b[key] / max); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); }
-    ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.stroke();
-  }
-  line('acc', '#4F6E55', '#EEF3EE');
-  line('accP', '#8A4B2E', null);
-  // Légende
-  ctx.font = '11px Inter'; ctx.fillStyle = '#4F6E55'; ctx.fillText('● Référencés', W - 160, 14); ctx.fillStyle = '#8A4B2E'; ctx.fillText('● Sur Pelage', W - 75, 14);
-}
-window.addEventListener('resize', load);
+addEventListener('resize', draw);
 load();
-// Realtime : rafraîchit sur ajout de salon
-sbp.channel('salons').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'salons' }, () => load()).subscribe();
-sbp.channel('events').on('postgres_changes', { event: 'INSERT', schema: 'pelage', table: 'events' }, () => load()).subscribe();
+setInterval(load, 60000);
 </script>
 </body>
 </html>

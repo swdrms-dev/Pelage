@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelage · Réserver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=5">
+<style>
+.hero{padding:26px 0 12px}
+.breadcrumb{color:#8A857D;font-size:13.5px;margin-bottom:10px}
+.breadcrumb a{color:#5A524A}
+.salon-hd{display:grid;grid-template-columns:1fr auto;gap:22px;margin-bottom:22px;align-items:start}
+.salon-hd h1{margin:0 0 6px;font:800 30px/1.1 Nunito;color:#2E2A26}
+.salon-hd .addr{color:#5A524A;font-size:15px;margin-bottom:12px}
+.salon-hd .meta{display:flex;gap:10px;flex-wrap:wrap}
+.pill-big{background:#EEF3EE;color:#4F6E55;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13.5px}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:22px;padding-bottom:40px}
+.step{background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:22px;margin-bottom:16px}
+.step h2{font:800 17px Nunito;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.step h2 .n{width:26px;height:26px;border-radius:999px;background:#4F6E55;color:#fff;font:800 13px Nunito;display:inline-flex;align-items:center;justify-content:center}
+.step h2.done .n{background:#4F6E55}
+.step h2.done .n::after{content:"✓"}
+.step p.sub{color:#6E655B;font-size:14px;margin:0 0 14px}
+.prest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.prest{border:1.5px solid #E8DFD2;border-radius:16px;padding:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.prest:hover{background:#FBF7EF}
+.prest.sel{border-color:#4F6E55;background:#EEF3EE;box-shadow:0 0 0 2px #EEF3EE}
+.prest h3{font:800 15px Nunito;margin:0 0 4px}
+.prest p{color:#6E655B;font-size:13px;margin:0 0 10px}
+.prest .price-row{display:flex;justify-content:space-between;font-size:13px;color:#5A524A}
+.prest .price-row b{color:#4F6E55}
+.taille-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:12px}
+.taille{border:1.5px solid #E8DFD2;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s}
+.taille:hover{background:#FBF7EF}
+.taille.sel{border-color:#4F6E55;background:#EEF3EE;color:#4F6E55}
+.taille b{display:block;font:800 16px Nunito}
+.taille span{display:block;font-size:11.5px;color:#6E655B;margin-top:2px}
+.taille.sel span{color:#4F6E55}
+.dates{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:0 -4px 14px}
+.day{flex-shrink:0;border:1.5px solid #E8DFD2;border-radius:14px;padding:10px 12px;text-align:center;cursor:pointer;background:#FFFFFF;min-width:62px;transition:all .15s}
+.day:hover{background:#FBF7EF}
+.day.sel{border-color:#4F6E55;background:#2E2A26;color:#FAF6F0}
+.day .dow{font-size:11px;text-transform:uppercase;color:#8A857D;font-weight:600}
+.day.sel .dow{color:rgba(250,246,240,.7)}
+.day .dnum{font:800 18px Nunito;margin:2px 0}
+.day .m{font-size:11px;color:#8A857D}
+.day.sel .m{color:rgba(250,246,240,.7)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.slot{border:1.5px solid #E8DFD2;border-radius:10px;padding:10px;text-align:center;font:600 14px Inter;cursor:pointer;transition:all .15s;background:#FFFFFF}
+.slot:hover{background:#FBF7EF}
+.slot.sel{background:#4F6E55;color:#FFFFFF;border-color:#4F6E55}
+.slot.taken{color:#C9BFB2;cursor:not-allowed;background:#F6F1EA}
+.chien-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.chien{display:flex;align-items:center;gap:12px;border:1.5px solid #E8DFD2;border-radius:14px;padding:12px 14px;cursor:pointer;transition:all .15s}
+.chien:hover{background:#FBF7EF}
+.chien.sel{border-color:#4F6E55;background:#EEF3EE}
+.chien .av{width:40px;height:40px;border-radius:999px;background:#F1E8DC;color:#4F6E55;display:flex;align-items:center;justify-content:center;font:800 15px Nunito}
+.chien.sel .av{background:#4F6E55;color:#FFFFFF}
+.chien b{font:700 15px Nunito;color:#2E2A26}
+.chien small{color:#6E655B;font-size:12px;display:block;margin-top:2px}
+.chien-add{border:1.5px dashed #D9CDBD;color:#6E655B;text-align:center;padding:14px;border-radius:14px;cursor:pointer;font-weight:600;font-size:14px}
+.chien-add:hover{border-color:#4F6E55;color:#4F6E55}
+.aside{position:sticky;top:76px;align-self:start;background:#FFFFFF;border:1.5px solid #E8DFD2;border-radius:20px;padding:20px}
+.aside h3{font:800 17px Nunito;margin:0 0 14px}
+.recap{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.recap .l{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#5A524A;padding-bottom:10px;border-bottom:1px solid #F1E8DC}
+.recap .l:last-child{border-bottom:0;padding-bottom:0}
+.recap .l b{color:#2E2A26}
+.recap .l .v{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1.5px solid #E8DFD2;margin-top:4px}
+.total b{font:800 24px Nunito;color:#4F6E55}
+.total small{font-size:11px;color:#6E655B;margin-left:2px}
+.aside .btn{width:100%;min-height:50px;font-size:15px}
+.aside .btn.disabled{background:#D9CDBD;cursor:not-allowed;opacity:.6}
+.need-auth{background:#FBF1EA;border:1px solid #E8CBB8;padding:12px 14px;border-radius:12px;color:#8A4B2E;font-size:13.5px;margin-bottom:10px}
+.need-auth a{color:#8A4B2E;font-weight:600}
+.success{background:#EEF3EE;border:1.5px solid #4F6E55;color:#3E5C44;padding:16px 20px;border-radius:16px;margin:16px 0;display:none}
+.success.show{display:block}
+.success h3{margin:0 0 6px;font:800 16px Nunito;color:#4F6E55}
+/* Mobile */
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .aside{position:static}
+  .salon-hd{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="hwrap">
+    <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#4F6E55"/><g fill="#FAF6F0"><ellipse cx="17" cy="21" rx="6" ry="5"/><circle cx="10.5" cy="14" r="2.4"/><circle cx="14.5" cy="10.5" r="2.4"/><circle cx="19.5" cy="10.5" r="2.4"/><circle cx="23.5" cy="14" r="2.4"/></g></svg><span>Pelage</span></a>
+    <nav class="navlinks">
+      <a href="index.html">← Retour à la recherche</a>
+      <span id="compte"></span>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <p class="breadcrumb"><a href="index.html">Toiletteurs</a> · <span id="crumbVille">—</span> · <span id="crumbNom">—</span></p>
+    <div class="salon-hd">
+      <div>
+        <h1 id="nom">—</h1>
+        <p class="addr" id="addr">—</p>
+        <div class="meta">
+          <span class="pill-big" id="pelageBadge" hidden>✓ Sur Pelage · réservation instantanée</span>
+          <span class="pill-big" style="background:#F1E8DC;color:#6E655B" id="avis" hidden>★ — (— avis)</span>
+          <span class="pill-big" style="background:#F1E8DC;color:#6E655B" id="telPill" hidden></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <!-- Étape 1 : prestation -->
+      <section class="step">
+        <h2><span class="n">1</span>Choisis ta prestation</h2>
+        <p class="sub">Les durées et prix changent selon la taille de ton chien.</p>
+        <div class="prest-grid" id="prests">Chargement…</div>
+      </section>
+
+      <!-- Étape 2 : taille -->
+      <section class="step" id="stepTaille" hidden>
+        <h2><span class="n">2</span>Taille de ton chien</h2>
+        <p class="sub">Tu pourras préciser son nom, sa race et ses particularités juste après.</p>
+        <div class="taille-grid">
+          <div class="taille" data-t="S"><b>S</b><span>&lt; 10 kg</span></div>
+          <div class="taille" data-t="M"><b>M</b><span>10–25 kg</span></div>
+          <div class="taille" data-t="L"><b>L</b><span>&gt; 25 kg</span></div>
+        </div>
+      </section>
+
+      <!-- Étape 3 : créneau -->
+      <section class="step" id="stepSlot" hidden>
+        <h2><span class="n">3</span>Date et créneau</h2>
+        <p class="sub">Les créneaux déjà pris sont grisés.</p>
+        <div class="dates" id="days"></div>
+        <div class="slots" id="slots">Choisis un jour.</div>
+      </section>
+
+      <!-- Étape 4 : chien -->
+      <section class="step" id="stepChien" hidden>
+        <h2><span class="n">4</span>Ton chien</h2>
+        <div id="chienBlock">
+          <p class="sub">Connecte-toi pour utiliser une fiche existante, ou crée-en une.</p>
+          <div class="chien-list" id="chienList"></div>
+          <div class="chien-add" id="newChien">+ Nouveau chien</div>
+          <div id="newChienForm" hidden style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div><label>Nom</label><input id="cn" placeholder="Ex. Noisette"></div>
+            <div><label>Race</label><input id="cr" placeholder="Ex. Caniche"></div>
+            <div><label>Allergies (optionnel)</label><input id="ca" placeholder="Ex. shampoing parfumé"></div>
+            <div style="align-self:end"><button class="btn" id="cSave">Enregistrer</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <h3>Récapitulatif</h3>
+      <div class="recap">
+        <div class="l"><span>Salon</span><span class="v" id="rSalon">—</span></div>
+        <div class="l"><span>Prestation</span><b class="v" id="rPrest">—</b></div>
+        <div class="l"><span>Taille</span><b class="v" id="rTaille">—</b></div>
+        <div class="l"><span>Date</span><b class="v" id="rDate">—</b></div>
+        <div class="l"><span>Créneau</span><b class="v" id="rSlot">—</b></div>
+        <div class="l"><span>Durée</span><span class="v" id="rDuree">—</span></div>
+        <div class="l"><span>Chien</span><b class="v" id="rChien">—</b></div>
+      </div>
+      <div class="total"><span>Total</span><div><b id="rTotal">—</b><small>à régler sur place</small></div></div>
+      <div class="need-auth" id="needAuth" hidden>Pour finaliser, <a href="connexion.html">connecte-toi</a> ou crée un compte en 20 secondes.</div>
+      <button class="btn disabled" id="confirm" disabled>Confirmer la réservation</button>
+      <div class="success" id="success">
+        <h3>🎉 Rendez-vous confirmé !</h3>
+        <p id="successMsg" style="margin:0;font-size:13.5px"></p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script type="module">
+import { sb, toast, esc, headerCompte } from './shared.js?v=5';
+const $ = (id) => document.getElementById(id);
+
+const salonId = new URLSearchParams(location.search).get('id');
+if (!salonId) { location.href = 'index.html'; throw 0; }
+
+// Session user
+const user = await headerCompte();
+
+// Charger salon
+const { data: salon, error: eS } = await sb.from('pelage_salons').select('*').eq('id', salonId).maybeSingle();
+if (!salon) { toast('Salon introuvable'); setTimeout(() => location.href = 'index.html', 1200); throw 0; }
+$('nom').textContent = salon.nom;
+$('addr').textContent = (salon.adresse || '') + ', ' + (salon.cp || '') + ' ' + (salon.ville || '');
+$('crumbVille').textContent = salon.ville || '—';
+$('crumbNom').textContent = salon.nom;
+$('rSalon').textContent = salon.nom;
+if (salon.pelage) $('pelageBadge').hidden = false;
+if (salon.avis_moyenne) { $('avis').hidden = false; $('avis').textContent = `★ ${salon.avis_moyenne} (${salon.avis_nombre} avis)`; }
+if (salon.tel) { $('telPill').hidden = false; $('telPill').innerHTML = `☎ <a href="tel:${esc(salon.tel.replace(/\s/g,''))}" style="color:inherit;text-decoration:none">${esc(salon.tel)}</a>`; }
+if (!salon.pelage) {
+  document.querySelector('.layout > div').innerHTML = `<div class="step"><h2>Ce salon n'est pas encore sur Pelage</h2><p style="color:#5A524A">La réservation en ligne n'est pas encore disponible ici. Contacte-les directement par téléphone${salon.tel ? ` au <b>${esc(salon.tel)}</b>` : ''}, ou consulte d'autres toiletteurs sur Pelage.</p><a class="btn" href="index.html">Voir d'autres salons</a></div>`;
+  throw 0;
+}
+
+// Charger prestations
+const { data: prests } = await sb.from('pelage_prestations').select('*').eq('salon_id', salonId).order('ordre');
+let state = { prest: null, taille: null, date: null, slot: null, chien: null };
+
+$('prests').innerHTML = (prests || []).map(p => `
+  <div class="prest" data-id="${p.id}">
+    <h3>${esc(p.nom)}</h3>
+    <p>${esc(p.description || '')}</p>
+    <div class="price-row"><span>S · ${p.duree_s} min</span><b>${(p.prix_s_cts/100).toFixed(0)} €</b></div>
+    <div class="price-row"><span>M · ${p.duree_m} min</span><b>${(p.prix_m_cts/100).toFixed(0)} €</b></div>
+    <div class="price-row"><span>L · ${p.duree_l} min</span><b>${(p.prix_l_cts/100).toFixed(0)} €</b></div>
+  </div>`).join('') || '<p style="color:#8A857D">Aucune prestation disponible.</p>';
+
+$('prests').onclick = (e) => {
+  const c = e.target.closest('.prest'); if (!c) return;
+  state.prest = prests.find(p => p.id === c.dataset.id);
+  document.querySelectorAll('.prest').forEach(x => x.classList.toggle('sel', x === c));
+  $('rPrest').textContent = state.prest.nom;
+  $('stepTaille').hidden = false;
+  updateUI();
+};
+
+document.querySelectorAll('.taille').forEach(t => t.onclick = () => {
+  state.taille = t.dataset.t;
+  document.querySelectorAll('.taille').forEach(x => x.classList.toggle('sel', x === t));
+  $('rTaille').textContent = state.taille;
+  $('stepSlot').hidden = false;
+  renderDays();
+  updateUI();
+});
+
+function renderDays() {
+  const days = [];
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
+    if (d.getDay() === 0) continue; // ferme dimanche
+    days.push(d);
+  }
+  const months = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const dows = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  $('days').innerHTML = days.map(d => `<div class="day" data-d="${d.toISOString()}"><div class="dow">${dows[d.getDay()]}</div><div class="dnum">${d.getDate()}</div><div class="m">${months[d.getMonth()]}</div></div>`).join('');
+  $('days').onclick = (e) => {
+    const d = e.target.closest('.day'); if (!d) return;
+    document.querySelectorAll('.day').forEach(x => x.classList.toggle('sel', x === d));
+    state.date = new Date(d.dataset.d); state.slot = null;
+    $('rDate').textContent = state.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    renderSlots();
+    updateUI();
+  };
+}
+
+async function renderSlots() {
+  const dayStart = new Date(state.date); dayStart.setHours(0, 0, 0, 0);
+  const dayEnd = new Date(state.date); dayEnd.setHours(23, 59, 59);
+  const { data: taken } = await sb.rpc('pelage_creneaux_pris', { p_salon: salonId, p_from: dayStart.toISOString(), p_to: dayEnd.toISOString() });
+  const duree = state.prest['duree_' + state.taille.toLowerCase()] || 60;
+  const openH = state.date.getDay() === 6 ? 17 : 18; // samedi ferme à 17h
+  const slots = [];
+  for (let h = 9; h < openH; h++) {
+    for (let m = 0; m < 60; m += 30) {
+      if (h * 60 + m + duree > openH * 60) continue;
+      const d = new Date(state.date); d.setHours(h, m, 0, 0);
+      if (d < new Date()) continue;
+      const end = new Date(d.getTime() + duree * 60000);
+      const busy = (taken || []).some(t => (new Date(t.debut) < end && new Date(t.fin) > d));
+      slots.push({ d, busy, label: `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}` });
+    }
+  }
+  $('slots').innerHTML = slots.map(s => `<div class="slot ${s.busy ? 'taken' : ''}" data-t="${s.d.toISOString()}">${s.label}</div>`).join('');
+  $('slots').onclick = (e) => {
+    const s = e.target.closest('.slot:not(.taken)'); if (!s) return;
+    state.slot = new Date(s.dataset.t);
+    document.querySelectorAll('.slot').forEach(x => x.classList.toggle('sel', x === s));
+    $('rSlot').textContent = s.textContent;
+    $('rDuree').textContent = duree + ' min';
+    $('stepChien').hidden = false;
+    if (user) loadChiens();
+    updateUI();
+  };
+}
+
+async function loadChiens() {
+  const { data } = await sb.from('pelage_mes_chiens').select('*');
+  if (!data || !data.length) { $('chienList').innerHTML = '<p style="color:#8A857D;font-size:13px;margin:0 0 6px">Aucun chien enregistré.</p>'; return; }
+  $('chienList').innerHTML = data.map(c => `<div class="chien" data-id="${c.id}" data-nom="${esc(c.nom)}"><div class="av">${(c.nom || '?')[0].toUpperCase()}</div><div><b>${esc(c.nom)}</b><small>${esc(c.race || '—')} · ${c.taille || '—'}</small></div></div>`).join('');
+  $('chienList').onclick = (e) => {
+    const c = e.target.closest('.chien'); if (!c) return;
+    document.querySelectorAll('.chien').forEach(x => x.classList.toggle('sel', x === c));
+    state.chien = { id: c.dataset.id, nom: c.dataset.nom };
+    $('rChien').textContent = state.chien.nom;
+    updateUI();
+  };
+}
+
+$('newChien').onclick = () => { $('newChienForm').hidden = !$('newChienForm').hidden; };
+$('cSave').onclick = async () => {
+  if (!user) { toast('Connecte-toi d\'abord'); return; }
+  const nom = $('cn').value.trim(); if (!nom) { toast('Un nom pour ton chien ?'); return; }
+  const { data, error } = await sb.rpc('pelage_create_chien', { p_nom: nom, p_race: $('cr').value, p_taille: state.taille, p_allergies: $('ca').value });
+  if (error) { toast(error.message); return; }
+  state.chien = { id: data, nom };
+  $('rChien').textContent = nom;
+  toast('Chien enregistré ✓');
+  $('newChienForm').hidden = true;
+  loadChiens();
+  updateUI();
+};
+
+function updateUI() {
+  if (state.prest && state.taille) {
+    const prix = state.prest['prix_' + state.taille.toLowerCase() + '_cts'];
+    $('rTotal').textContent = (prix / 100).toFixed(0) + ' €';
+  }
+  const ok = state.prest && state.taille && state.date && state.slot && (user ? state.chien : true);
+  $('confirm').disabled = !ok;
+  $('confirm').classList.toggle('disabled', !ok);
+  if (!user) { $('needAuth').hidden = false; $('confirm').textContent = 'Se connecter pour réserver'; }
+}
+
+$('confirm').onclick = async () => {
+  if (!user) { location.href = 'connexion.html?after=' + encodeURIComponent(location.pathname + location.search); return; }
+  if (!state.chien) { toast('Choisis ou ajoute ton chien'); return; }
+  const { data, error } = await sb.rpc('pelage_create_reservation', {
+    p_salon_id: salonId, p_chien_id: state.chien.id, p_prestation_id: state.prest.id,
+    p_debut: state.slot.toISOString(), p_taille: state.taille
+  });
+  if (error) { toast('Erreur : ' + error.message); return; }
+  $('confirm').hidden = true;
+  $('success').classList.add('show');
+  $('successMsg').innerHTML = `Rendez-vous le <b>${state.date.toLocaleDateString('fr-FR')}</b> à <b>${state.slot.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</b> chez ${salon.nom}. Un email de confirmation t'a été envoyé.`;
+  toast('Réservation confirmée ✓');
+};
+
+// Si retour de connexion, on remet l'utilisateur sur cette page après login : déjà géré par ?after=
+</script>
+</body>
+</html>
