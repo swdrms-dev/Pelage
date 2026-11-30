@@ -89,7 +89,7 @@ function setMode(m) {
   $('pwd').autocomplete = m === 'signup' ? 'new-password' : 'current-password';
 }
 setMode(mode);
-if (params.get('role') === 'toiletteur') { document.querySelector('input[value=toiletteur]').checked = true; $('codeBlock').hidden = false; $('sub').textContent = 'Crée ton compte toiletteur : 30 jours gratuits, sans carte bancaire.'; }
+if (params.get('role') === 'toiletteur') { document.querySelector('input[value=toiletteur]').checked = true; $('codeBlock').hidden = false; $('sub').textContent = 'Crée ton compte toiletteur : 14 jours gratuits, sans carte bancaire.'; }
 if (params.get('code')) { setMode('signup'); document.querySelector('input[value=toiletteur]').checked = true; $('codeBlock').hidden = false; $('codeParrain').value = params.get('code'); }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 document.querySelectorAll('input[name=role]').forEach(r => r.onchange = () => { $('codeBlock').hidden = document.querySelector('input[name=role]:checked').value !== 'toiletteur'; });

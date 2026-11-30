@@ -45,7 +45,7 @@ Connexion par email et mot de passe (Supabase Auth). Dans Supabase → Authentic
 ## 💳 Configurer Stripe (quand prêt)
 
 1. [stripe.com](https://stripe.com) → mode **test**
-2. **Products → Add product** → "Abonnement Pelage Toiletteur", 29 €/mois récurrent, trial 30 jours
+2. **Products → Add product** → "Abonnement Pelage Toiletteur", 29 €/mois récurrent, trial 14 jours
 3. **Developers → API keys** → copier `pk_test_…` et `sk_test_…`
 4. **Developers → Webhooks** → endpoint : `https://cncjihvrhkprqwbbyxst.supabase.co/functions/v1/stripe-webhook`
 5. Événements : `customer.subscription.created/updated/deleted`, `invoice.payment_succeeded/failed`
@@ -72,8 +72,8 @@ Row-level security activée partout. Détails de la structure : voir les migrati
 - Chaque profil reçoit un code à 6 caractères à l'inscription (trigger auto)
 - Un toiletteur peut partager son code via SMS, email, WhatsApp depuis `pro.html`
 - Un filleul qui s'inscrit avec ce code :
-  - Obtient **60 jours** d'essai au lieu de 30
-  - Fait gagner **30 jours offerts** au parrain quand son abonnement devient payant
+  - Profite des **14 jours** d'essai classiques
+  - Fait gagner **14 jours offerts** au parrain dès qu'il crée son salon (essai prolongé, ou jours déduits de la facturation)
 
 ## 📬 Flyer imprimable
 

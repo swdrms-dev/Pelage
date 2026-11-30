@@ -95,7 +95,7 @@
 <template id="tplOnboard">
   <div class="onboard">
     <h1>Bienvenue sur Pelage ✂️</h1>
-    <p class="muted" style="font-size:16px;margin:0 0 20px">Crée ton salon en 1 minute. Tu commences avec <b id="obJours">30 jours</b> gratuits, sans carte bancaire.</p>
+    <p class="muted" style="font-size:16px;margin:0 0 20px">Crée ton salon en 1 minute. Tu commences avec <b>14 jours</b> gratuits, sans carte bancaire. Chaque collègue toiletteur que tu invites t'en rajoute 14.</p>
     <form class="block" id="obForm">
       <div class="form-grid">
         <div class="full"><label for="obNom">Nom du salon</label><input id="obNom" required placeholder="Ex. Toutou Tounet"></div>
@@ -156,15 +156,15 @@
   <section class="pane" id="p-parrainage">
     <div class="ref-card">
       <div>
-        <h2>1 mois offert par toiletteur parrainé</h2>
-        <p>Ton collègue obtient <b>60 jours gratuits</b> au lieu de 30. Toi, tu gagnes <b>1 mois d'abonnement offert</b> dès qu'il passe à l'abonnement payant.</p>
+        <h2>+2 semaines gratuites par toiletteur parrainé</h2>
+        <p>Envoie ton code à un collègue toiletteur. Dès qu'il crée son salon sur Pelage, <b>tu gagnes 2 semaines gratuites</b>. Sans limite : 4 collègues invités, c'est 2 mois offerts.</p>
         <div class="share"><a href="#" id="sSms">📱 SMS</a><a href="#" id="sMail">✉️ Email</a><a href="#" id="sWa" target="_blank" rel="noopener">💬 WhatsApp</a></div>
       </div>
       <div class="ref-code"><div class="lbl">Ton code</div><div class="code" id="refCode">—</div><button id="copyCode" type="button">Copier le lien d'invitation</button></div>
     </div>
     <div class="kpis">
       <div class="kpi"><div class="l">Filleuls</div><div class="v" id="rTot">0</div></div>
-      <div class="kpi"><div class="l">Toiletteurs inscrits</div><div class="v" id="rAct">0</div></div>
+      <div class="kpi"><div class="l">Salons créés</div><div class="v" id="rAct">0</div></div>
       <div class="kpi"><div class="l">Jours gagnés</div><div class="v" id="rGift">0</div></div>
     </div>
     <div class="block"><h2>Mes filleuls</h2><div id="fils"></div></div>
@@ -227,8 +227,7 @@ async function loadDash() {
 // ---------- Onboarding ----------
 function renderOnboard() {
   $('app').innerHTML = $('tplOnboard').innerHTML;
-  if (me.parraine_par) $('obJours').textContent = '60 jours';
-  let place = null, t;
+    let place = null, t;
   $('obAdr').oninput = (e) => {
     clearTimeout(t); place = null; $('obVille').value = '';
     const v = e.target.value.trim(); if (v.length < 4) { $('obSuggs').hidden = true; return; }
@@ -385,15 +384,15 @@ function renderParrain() {
   const code = D.profile?.code_parrainage || '—';
   $('refCode').textContent = code;
   const link = location.href.replace(/pro\.html.*$/, '') + 'connexion.html?code=' + code;
-  const txt = `Je t'invite sur Pelage, l'agenda en ligne pour toiletteurs. Avec mon code ${code}, tu as 60 jours gratuits au lieu de 30 : ${link}`;
+  const txt = `Je t'invite sur Pelage, l'agenda en ligne pour toiletteurs. Inscris-toi avec mon code ${code}, c'est 14 jours gratuits pour tester : ${link}`;
   $('sSms').href = 'sms:?&body=' + encodeURIComponent(txt);
-  $('sMail').href = 'mailto:?subject=' + encodeURIComponent('Essaie Pelage, 60 jours offerts') + '&body=' + encodeURIComponent(txt);
+  $('sMail').href = 'mailto:?subject=' + encodeURIComponent('Essaie Pelage, l\'agenda des toiletteurs') + '&body=' + encodeURIComponent(txt);
   $('sWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
   $('copyCode').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Lien copié !'); } catch { prompt('Copie ce lien :', link); } };
   const f = D.filleuls || [];
-  const act = f.filter(x => x.role === 'toiletteur').length;
-  $('rTot').textContent = f.length; $('rAct').textContent = act; $('rGift').textContent = (act * 30) + ' j';
-  $('fils').innerHTML = f.length ? f.map(x => `<div class="rdv" style="grid-template-columns:40px 1fr auto"><div class="h" style="font-size:16px">${esc((x.prenom || '?')[0].toUpperCase())}</div><div><b>${esc(x.prenom || 'Filleul')}</b><div class="d">Inscrit le ${new Date(x.cree_le).toLocaleDateString('fr-FR')}</div></div><span class="st ${x.role === 'toiletteur' ? 'confirmee' : 'terminee'}">${x.role === 'toiletteur' ? 'Toiletteur ✓' : 'Inscrit'}</span></div>`).join('') : '<p class="muted">Pas encore de filleul. Envoie ton code à un collègue !</p>';
+  const act = f.filter(x => x.a_salon).length;
+  $('rTot').textContent = f.length; $('rAct').textContent = act; $('rGift').textContent = (D.jours_gagnes || 0) + ' j';
+  $('fils').innerHTML = f.length ? f.map(x => `<div class="rdv" style="grid-template-columns:40px 1fr auto"><div class="h" style="font-size:16px">${esc((x.prenom || '?')[0].toUpperCase())}</div><div><b>${esc(x.prenom || 'Filleul')}</b><div class="d">Inscrit le ${new Date(x.cree_le).toLocaleDateString('fr-FR')}</div></div><span class="st ${x.a_salon ? 'confirmee' : 'terminee'}">${x.a_salon ? '+14 jours ✓' : 'Pas encore de salon'}</span></div>`).join('') : '<p class="muted">Pas encore de filleul. Envoie ton code à un collègue !</p>';
 }
 
 // Mon salon
