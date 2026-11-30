@@ -16,7 +16,7 @@ Utilisation (Python 3.8+, rien à installer) :
     python3 recolte_toiletteurs.py --sans-sites    # n'explore pas les sites web (plus rapide)
 
 Résultats dans le dossier courant :
-    toiletteurs_emails_brevo.csv   -> à importer dans Brevo (Contacts > Importer)
+    toiletteurs_emails.csv   -> la liste pour envoi_campagne.py
     toiletteurs_sans_email.csv     -> salons sans email public (flyers, téléphone)
     toiletteurs_entreprises.csv    -> annuaire officiel des salons déclarés (flyers)
     .cache_recolte.json            -> cache pour reprendre là où ça s'est arrêté
@@ -35,7 +35,13 @@ FREE = ("gmail.", "hotmail.", "yahoo.", "outlook.", "live.", "orange.fr", "wanad
 
 
 def log(*a):
-    print(*a, flush=True)
+    msg = " ".join(str(x) for x in a)
+    print(msg, flush=True)
+    try:
+        with open("recolte_log.txt", "a", encoding="utf-8") as f:
+            f.write(time.strftime("%H:%M:%S ") + msg + "\n")
+    except OSError:
+        pass
 
 
 def load_cache():
@@ -229,7 +235,7 @@ def main():
         elif not e:
             sans.append(s)
 
-    with open("toiletteurs_emails_brevo.csv", "w", newline="", encoding="utf-8-sig") as f:
+    with open("toiletteurs_emails.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["EMAIL", "NOM_SALON", "VILLE", "CODE_POSTAL", "TELEPHONE", "SITE", "TYPE_ADRESSE", "SOURCE"])
         for s in avec:
@@ -252,7 +258,7 @@ def main():
 
     log("")
     log(f"Terminé : {len(avec)} emails publics trouvés, {len(sans)} salons sans email.")
-    log("-> toiletteurs_emails_brevo.csv   (à importer dans Brevo)")
+    log("-> toiletteurs_emails.csv   (liste pour l'envoi)")
     log("-> toiletteurs_sans_email.csv     (flyers / téléphone)")
     if not a.sans_annuaire:
         log("-> toiletteurs_entreprises.csv    (annuaire officiel, pour les flyers)")
