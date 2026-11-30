@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pelage · L'agenda des toiletteurs</title>
-<meta name="description" content="Pelage, l'agenda en ligne des toiletteurs : réservation, rappels « prochaine coupe » par SMS, acompte anti-lapins. 14 jours gratuits, +2 semaines par toiletteur parrainé.">
+<meta name="description" content="Pelage, l'agenda en ligne des toiletteurs : réservation, rappels « prochaine coupe » par SMS, acompte anti-lapins, et 10 % sur les achats de tes clients. 14 jours gratuits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +75,7 @@ details[open] .plus{transform:rotate(45deg)}
 <button onClick="{{openDemo}}" style="cursor: pointer; background: transparent; color: #2E2A26; padding: 15px 24px; border-radius: 999px; font: 600 17px Inter, sans-serif; border: 1.5px solid #D9CDBD">Voir la vidéo (35 s)</button>
 <a href="pro.html" style="color: #2E2A26; font-weight: 600; font-size: 15px">Déjà inscrit ? Mon espace</a>
 </div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #6E655B">14 jours gratuits · Sans carte bancaire · +2 semaines par toiletteur parrainé</p>
+<p style="margin: 16px 0 0; font-size: 14px; color: #6E655B">14 jours gratuits · Sans carte bancaire · 10 % sur les achats de tes clients</p>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; display: flex; justify-content: center">
 <button onClick="{{openDemo}}" aria-label="Lire la vidéo de présentation" style="position: relative; width: 100%; max-width: 560px; padding: 0; border: 3px solid #2E2A26; border-radius: 28px; overflow: hidden; cursor: pointer; background: #F1E8DC; box-shadow: 0 24px 50px rgba(46,42,38,0.16)">
@@ -135,6 +135,24 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 </section>
 
+<section class="pad" id="boutique" style="padding: 0 24px 96px">
+<div style="max-width: 1160px; margin: 0 auto; background: {{accent}}; border-radius: 32px; padding: 56px 40px; color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85">En plus de tes rendez-vous</p>
+<h2 style="margin: 0 0 16px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 40px); line-height: 1.12">Pelage te rapporte aussi de l'argent</h2>
+<p style="margin: 0 0 18px; font-size: 18px; line-height: 1.6; opacity: 0.95">Tes clients trouvent sur Pelage une petite boutique pour leur chien : jouets, brosses d'entretien, bandanas, gamelles… jamais de quoi remplacer ton travail. <b>Sur chaque achat d'un de tes clients, tu touches 10 %.</b></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; opacity: 0.9">Tu n'as rien à faire : pas de stock, pas de colis, pas de caisse. Pelage s'occupe de tout et te verse ta part chaque mois.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #FAF6F0; color: #2E2A26; border-radius: 24px; padding: 26px">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 600; color: #6E655B; text-transform: uppercase; letter-spacing: 0.5px">Exemple</p>
+<p style="margin: 0 0 16px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 21px; line-height: 1.3">Julie, ta cliente, achète un os à mâcher pour Rocky.</p>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #E8DFD2"><span>Os à mâcher <span style="color: #8A857D">(10 € HT)</span></span><b>12,00 € TTC</b></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #E8DFD2; color: {{accent}}"><span style="font-weight: 600">Ta part : 10 % du prix HT</span><b style="font-family: Nunito, sans-serif; font-size: 22px">+ 1,00 €</b></div>
+<p style="margin: 10px 0 0; font-size: 14px; color: #6E655B">Sans avoir rien vendu toi-même. Et ça s'additionne avec chaque client, chaque mois.</p>
+</div>
+</div>
+</section>
+
 <section class="pad" style="background: #F1E8DC; padding: 88px 24px">
 <div style="max-width: 1160px; margin: 0 auto">
 <h2 style="margin: 0 0 44px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 38px); text-align: center">Prêt en 10 minutes</h2>
@@ -152,8 +170,8 @@ details[open] .plus{transform:rotate(45deg)}
 
 <section class="pad" style="max-width: 860px; margin: 0 auto; padding: 88px 24px; text-align: center">
 <p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #8A4B2E; text-transform: uppercase; letter-spacing: 1px">Construit avec des toiletteurs</p>
-<h2 style="margin: 0 0 16px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(26px, 5vw, 34px); line-height: 1.2">47 toiletteurs testent déjà Pelage et nous aident à le façonner</h2>
-<p style="margin: 0; color: #5A524A; font-size: 17px">[Emplacement pour 2 ou 3 vrais témoignages de premiers clients, avec photo de leur salon.]</p>
+<h2 style="margin: 0 0 16px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(26px, 5vw, 34px); line-height: 1.2">Pensé avec des toiletteurs, amélioré avec toi</h2>
+<p style="margin: 0; color: #5A524A; font-size: 17px">Pelage est né des journées des toiletteurs : la table, le séchoir et le téléphone qui sonne. Les premiers salons inscrits nous disent ce qui leur manque, et on l'ajoute. Une idée ? Tu nous écris, on te répond.</p>
 </section>
 
 <section class="pad" id="tarifs" style="background: #FFFFFF; padding: 96px 24px">
@@ -162,7 +180,7 @@ details[open] .plus{transform:rotate(45deg)}
 <p style="margin: 0 0 40px; text-align: center; color: #5A524A">Sans engagement. Pas de crédits SMS cachés.</p>
 <div style="background: #F1E8DC; border-radius: 18px; padding: 18px 22px; margin-bottom: 28px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
 <span style="font-weight: 600">Offre Fondateur : 19 € HT/mois à vie pour les 50 premiers inscrits</span>
-<span style="font-size: 14px; color: #8A4B2E; font-weight: 600">13 places restantes</span>
+<span style="font-size: 14px; color: #8A4B2E; font-weight: 600">Prix garanti tant que tu restes abonné</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px">
 <sc-for list="{{formules}}" as="f" hint-placeholder-count="2">
@@ -208,7 +226,7 @@ details[open] .plus{transform:rotate(45deg)}
 <section id="essai" style="padding: 0 24px 96px">
 <div style="max-width: 1160px; margin: 0 auto; background: {{accent}}; border-radius: 32px; padding: 64px 32px; text-align: center; color: #FFFFFF">
 <h2 style="margin: 0 0 14px; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 6vw, 40px); line-height: 1.15">Ton prochain chien réserve déjà en ligne ?</h2>
-<p style="margin: 0 0 30px; font-size: 18px; opacity: 0.92">Crée ton compte, ajoute tes prestations, partage ton lien.<br>2 semaines offertes, et 2 semaines de plus pour chaque collègue toiletteur que tu invites.</p>
+<p style="margin: 0 0 30px; font-size: 18px; opacity: 0.92">Crée ton compte, ajoute tes prestations, partage ton lien.<br>2 semaines offertes, 2 semaines de plus par collègue invité, et 10 % sur les achats de tes clients.</p>
 <a href="connexion.html?mode=signup&amp;role=toiletteur" data-cta style="display: inline-block; text-decoration: none; background: #FFFFFF; color: #2E2A26; padding: 16px 30px; border-radius: 999px; font-weight: 600; font-size: 17px">Essayer 14 jours gratuitement</a>
 </div>
 </section>
@@ -232,8 +250,8 @@ details[open] .plus{transform:rotate(45deg)}
 <div style="position: fixed; inset: 0; z-index: 60; background: rgba(30,27,24,0.82); display: flex; align-items: center; justify-content: center; padding: 16px">
 <div style="position: relative; width: {{videoW}}; max-width: 100%">
 <button onClick="{{closeDemo}}" aria-label="Fermer la vidéo" style="position: absolute; right: 0; top: -54px; width: 44px; height: 44px; border-radius: 999px; border: 0; cursor: pointer; background: #FAF6F0; color: #2E2A26; font: 700 22px Inter, sans-serif">×</button>
-<sc-if value="{{mob}}" hint-placeholder-val="{{ false }}"><video src="assets/demo_9x16.mp4?v=6" poster="assets/poster_9x16.jpg?v=2" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; max-height: 80vh; border-radius: 20px; background: #000"></video></sc-if>
-<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}"><video src="assets/demo_16x9.mp4?v=6" poster="assets/poster_16x9.jpg?v=2" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; border-radius: 20px; background: #000"></video></sc-if>
+<sc-if value="{{mob}}" hint-placeholder-val="{{ false }}"><video src="assets/demo_9x16.mp4?v=7" poster="assets/poster_9x16.jpg?v=3" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; max-height: 80vh; border-radius: 20px; background: #000"></video></sc-if>
+<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}"><video src="assets/demo_16x9.mp4?v=7" poster="assets/poster_16x9.jpg?v=3" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; border-radius: 20px; background: #000"></video></sc-if>
 </div>
 </div>
 </sc-if>
@@ -305,7 +323,7 @@ faq: [
 { q: 'Les SMS sont-ils vraiment inclus ?', r: 'Oui : 200 SMS par mois dans Solo, 500 dans Salon, sans crédits à racheter.' },
 { q: 'Puis-je importer mon fichier clients ?', r: 'Oui. Envoie-nous ton fichier Excel ou ton carnet exporté, on s\'occupe de l\'import.' },
 { q: 'Est-ce conforme à la facture électronique ?', r: 'Les factures sont prévues pour l\'obligation de facturation électronique de septembre 2027.' },
-{ q: 'Comment gagner des semaines gratuites ?', r: 'Invite un collègue toiletteur avec ton code de parrainage : dès qu\'il crée son salon sur Pelage, tu gagnes 2 semaines gratuites. Sans limite.' }, { q: 'Puis-je arrêter quand je veux ?', r: 'Oui, sans engagement. Tu peux exporter tes données à tout moment.' },
+{ q: 'Comment Pelage me rapporte de l\'argent ?', r: 'Tes clients peuvent acheter des petits produits pour leur chien sur Pelage (jouets, brosses, accessoires). Sur chaque achat d\'un de tes clients, tu touches 10 % du prix hors taxes, versés chaque mois. Exemple : ton client achète un os à 12 € TTC, tu touches 1 €.' }, { q: 'Comment gagner des semaines gratuites ?', r: 'Invite un collègue toiletteur avec ton code de parrainage : dès qu\'il crée son salon sur Pelage, tu gagnes 2 semaines gratuites. Sans limite.' }, { q: 'Puis-je arrêter quand je veux ?', r: 'Oui, sans engagement. Tu peux exporter tes données à tout moment.' },
 { q: 'Ça marche pour un toiletteur mobile ?', r: 'Oui. Un mode tournée avec zones de déplacement arrive dans une prochaine version.' }
 ]
 };

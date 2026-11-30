@@ -96,9 +96,10 @@ if (me.role !== 'admin') { $('app').innerHTML = '<div class="panel" style="margi
 $('app').innerHTML = $('tplApp').innerHTML;
 
 const MODELES = [
-  { nom: 'Présentation', texte: "Bonjour {salon} ! Je suis {prenom}, je lance Pelage, l'agenda en ligne des toiletteurs : tes clients réservent seuls pendant que tu toilettes, rappels SMS et acompte inclus. 14 jours gratuits : {lien}\n(STOP pour ne plus recevoir)" },
-  { nom: 'Question', texte: "Bonjour {salon}, petite question : combien d'appels tu prends par jour avec un chien sur la table ? J'ai créé Pelage pour ça : réservation en ligne, rappels et acompte. 14 jours offerts : {lien}\n{prenom}, Pelage\n(STOP pour ne plus recevoir)" },
-  { nom: 'Court', texte: "Bonjour {salon} ! {prenom} de Pelage, l'agenda en ligne des toiletteurs{à ville}. On t'aide à remplir ton agenda sans décrocher le téléphone. Je t'envoie la présentation ? Réponds OUI !\n(STOP pour ne plus recevoir)" },
+  { nom: 'Présentation', texte: "Bonjour {salon} ! Je suis {prenom}, je lance Pelage : tes clients réservent en ligne pendant que tu toilettes, et tu touches 10 % sur leurs achats dans notre boutique. 14 jours gratuits : {lien}\n(STOP pour ne plus recevoir)" },
+  { nom: 'Argent', texte: "Bonjour {salon} ! {prenom} de Pelage. Un agenda en ligne qui te rapporte : quand tes clients achètent un jouet ou un os sur Pelage, tu touches 10 %. 14 jours gratuits : {lien}\n(STOP pour ne plus recevoir)" },
+  { nom: 'Question', texte: "Bonjour {salon}, petite question : combien d'appels tu prends par jour avec un chien sur la table ? Pelage gère tes réservations en ligne, et te verse 10 % des achats de tes clients. 14 jours offerts : {lien}\n{prenom}\n(STOP pour ne plus recevoir)" },
+  { nom: 'Court', texte: "Bonjour {salon} ! {prenom} de Pelage, l'agenda en ligne des toiletteurs{à ville}. On remplit ton agenda sans décrocher le téléphone, et tu touches 10 % sur les achats de tes clients. Je t'envoie la présentation ? Réponds OUI !\n(STOP pour ne plus recevoir)" },
 ];
 const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem('pelage.sms.' + k); localStorage.setItem('pelage.sms.' + k, v); } catch { return null; } };
 let modele = +(LS('modele') || 0);

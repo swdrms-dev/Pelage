@@ -89,3 +89,11 @@ Code privé © 2026 Pelage. Tous droits réservés.
 
 - Musique : « Go to the Picnic », Loyalty Freak Music (domaine public).
 - Voix : ElevenLabs.
+
+## Boutique : 10 % pour les toiletteurs
+
+Argument commercial affiché partout (landing toiletteurs, espace pro, emails, SMS, flyers, vidéo) :
+les clients d'un salon achètent des produits pour leur chien sur la boutique Pelage, et le salon touche
+**10 % du prix HT** de chaque achat (hors livraison, après le délai de rétractation, versé chaque mois).
+Exemple : un os à 12 € TTC (10 € HT) → 1 € pour le salon. Conditions : CGU, article 3.2 bis.
+Le détail du modèle est dans `pelage-dossier-boutique.pdf`.
