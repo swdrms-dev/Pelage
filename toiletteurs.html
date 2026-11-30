@@ -232,8 +232,8 @@ details[open] .plus{transform:rotate(45deg)}
 <div style="position: fixed; inset: 0; z-index: 60; background: rgba(30,27,24,0.82); display: flex; align-items: center; justify-content: center; padding: 16px">
 <div style="position: relative; width: {{videoW}}; max-width: 100%">
 <button onClick="{{closeDemo}}" aria-label="Fermer la vidéo" style="position: absolute; right: 0; top: -54px; width: 44px; height: 44px; border-radius: 999px; border: 0; cursor: pointer; background: #FAF6F0; color: #2E2A26; font: 700 22px Inter, sans-serif">×</button>
-<sc-if value="{{mob}}" hint-placeholder-val="{{ false }}"><video src="assets/demo_9x16.mp4?v=6" poster="assets/poster_9x16.jpg" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; max-height: 80vh; border-radius: 20px; background: #000"></video></sc-if>
-<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}"><video src="assets/demo_16x9.mp4?v=6" poster="assets/poster_16x9.jpg" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; border-radius: 20px; background: #000"></video></sc-if>
+<sc-if value="{{mob}}" hint-placeholder-val="{{ false }}"><video src="assets/demo_9x16.mp4?v=6" poster="assets/poster_9x16.jpg?v=2" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; max-height: 80vh; border-radius: 20px; background: #000"></video></sc-if>
+<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}"><video src="assets/demo_16x9.mp4?v=6" poster="assets/poster_16x9.jpg?v=2" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; border-radius: 20px; background: #000"></video></sc-if>
 </div>
 </div>
 </sc-if>
