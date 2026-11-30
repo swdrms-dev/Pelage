@@ -84,3 +84,8 @@ Deux versions du flyer à glisser dans les boîtes aux lettres des toiletteurs d
 ## 📝 Licence
 
 Code privé © 2026 Pelage. Tous droits réservés.
+
+## Crédits vidéo
+
+- Musique : « Go to the Picnic », Loyalty Freak Music (domaine public).
+- Voix : ElevenLabs.
